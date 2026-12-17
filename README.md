@@ -39,7 +39,7 @@ Finished games, best first-try counts and Skill Keys are saved in your browser's
 
 ## Quick Start
 
-Play at [strongtype.org](https://strongtype.org), or run it locally. You need Node 24, npm and a POSIX shell. No account, domain or Cloudflare login is needed.
+Play at [strongtype.org](https://strongtype.org), or run it locally. You need Node 24, npm and a POSIX shell. No account, domain or backend is needed.
 
 ```sh
 npm ci
@@ -50,25 +50,26 @@ Open the printed address, then choose **Start** for the first guided warm-up or 
 
 ## Privacy
 
-Practice runs in the tab. The site sends no keystrokes or results and has no accounts, ads or rankings. Cloudflare hosts it and receives request details, such as IP addresses, to deliver and protect the site. Read the [privacy notice](public/privacy.html) and [PRIVACY.md](PRIVACY.md) for what is stored and for how long.
+Practice runs in the tab. The site sends no keystrokes or results and has no accounts, ads or rankings. The static host receives request details, such as IP addresses, to deliver the site. Read the [privacy notice](public/privacy.html) and [PRIVACY.md](PRIVACY.md) for what is stored and for how long.
 
 ## Documentation
 
-- [Development notes](docs/development.md) - local harness, journey adapter contract, shared keyboard deck, private progress storage, local ranking rehearsal, deployment and release checklist.
+- [Development notes](docs/development.md) - local harness, journey adapter contract, shared keyboard deck, private progress storage and release checklist.
 - [PRIVACY.md](PRIVACY.md) - hosting and data handling.
 
 ## Development
 
 ```sh
 npm ci            # Install the locked tools
-npm run dev       # Local diagnostic harness on loopback, applies local migrations
+npm run dev       # Local diagnostic harness on loopback (Vite, harness mode)
 npm run build     # Build the static site into dist
-npm test          # Build, then run the progress, ranking, routing and game tests
-npm run check     # Type-check, test and run a production deploy dry run (uploads nothing)
+npm run preview   # Serve the built site on loopback
+npm test          # Build, then run the progress, routing and static-shell tests
+npm run check     # Type-check and run the tests
 npm run test:stage  # Check the first paint and walk the journey stage in headless Chrome at four window sizes
 ```
 
-Use these scripts rather than bare `wrangler dev`, which captures local request traces by default. Keep Cloudflare credentials and real player data out of development. GitHub Actions runs `npm run check` on pull requests and deploys pushes to `main`.
+GitHub Actions runs `npm run check` on pull requests and pushes to `main`.
 
 ## License
 

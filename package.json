@@ -7,16 +7,14 @@
   },
   "scripts": {
     "build": "vite build",
-    "migrate": "wrangler d1 migrations apply DB --local --persist-to .wrangler/local",
-    "dev": "npm run migrate && vite build --mode harness --outDir .wrangler/harness && X_LOCAL_OBSERVABILITY=false WRANGLER_WRITE_LOGS=false wrangler dev --local --ip 127.0.0.1 --persist-to .wrangler/local --assets .wrangler/harness --log-level error",
-    "test": "npm run build && X_LOCAL_OBSERVABILITY=false WRANGLER_WRITE_LOGS=false node --test test/*.test.mjs",
-    "check": "tsc --noEmit && npm test && wrangler deploy --env production --dry-run",
-    "dev:ranking": "npm run dev -- --config wrangler.ranking.jsonc --test-scheduled",
+    "dev": "vite --host 127.0.0.1 --mode harness",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "check": "tsc --noEmit && npm test",
     "test:stage": "npm run build && node --test test/first-paint.e2e.mjs test/stage.e2e.mjs test/stage-details.e2e.mjs"
   },
   "devDependencies": {
     "typescript": "7.0.2",
-    "vite": "8.4.2",
-    "wrangler": "4.173.1"
+    "vite": "8.4.2"
   }
 }

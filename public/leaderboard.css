@@ -1,5 +1,0 @@
-input { font: inherit; padding: .3rem .5rem; border: 1px solid #463397; border-radius: .4rem; min-width: 16rem; }
-button { font: inherit; font-weight: 600; padding: .35rem .8rem; border-radius: .4rem; border: 0; background: #463397; color: #fff; cursor: pointer; }
-button:disabled { opacity: .5; cursor: default; }
-code { overflow-wrap: anywhere; }
-ol { padding-left: 1.5rem; }
