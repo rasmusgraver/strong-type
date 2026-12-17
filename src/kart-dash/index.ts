@@ -5,7 +5,7 @@ import orange from './orange.png'
 import red from './red.png'
 import './race.css'
 
-const laps = ['red kart.', 'we go fast.', 'we go past the gate.']
+const laps = ['rød kart.', 'vi kjører fort.', 'vi passerer mål.']
 const distance = laps.join('').length
 
 type Hooks = {
@@ -24,7 +24,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     <img src="${coast}" alt="" />
     <img class="orange" src="${orange}" alt="" />
     <img class="mint" src="${mint}" alt="" />
-    <img class="driver" src="${red}" alt="Red kart on the coast road" />
+    <img class="driver" src="${red}" alt="Rød kart på kystveien" />
     <strong class="place"></strong><strong class="lap"></strong>
     <strong class="signal"></strong>`
   const driver = field.querySelector('img.driver')!
@@ -37,8 +37,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   let active = false
   let motion: Animation | undefined
   const deck = mountDeck(host, {
-    content: field, name: 'Kart Dash', tint: '#15386c', sound: 'kart-dash',
-    howTo: 'Type each lap in lowercase, including spaces and the period. Clean words give a boost. Take your time!',
+    content: field, name: 'Kartdash', tint: '#15386c', sound: 'kart-dash',
+    howTo: 'Skriv hver runde med små bokstaver, med mellomrom og punktum. Rene ord gir boost. Ta deg tid!',
     exact: { onShift: armed => field.classList.toggle('shifted', armed && positions < distance) },
     onKey: drive,
     onFocus: focused => {
@@ -78,7 +78,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
       streak = 0
       clean = false
       misses++
-      signal.textContent = `Try ${target === ' ' ? 'Space' : target === '.' ? 'period' : target}`
+      signal.textContent = `Prøv ${target === ' ' ? 'mellomrom' : target === '.' ? 'punktum' : target}`
     } else {
       if (!misses) firstTries++
       misses = 0
@@ -94,7 +94,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
         lap++
         cursor = 0
       }
-      signal.textContent = boost ? 'Boost +50' : `${positions * 10 + boosts * 50} pts`
+      signal.textContent = boost ? 'Boost +50' : `${positions * 10 + boosts * 50} poeng`
       // A clean word boosts; the final period always lands the race.
       if (boost || positions === distance) deck.payoff()
     }
@@ -107,9 +107,9 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     show()
     if (misses === 2) hooks.onRepeatedMiss?.(target)
     if (positions === distance) {
-      signal.textContent = 'Finish!'
+      signal.textContent = 'Mål!'
       host.classList.add('finished')
-      summary.textContent = `All 3 laps complete · ${firstTries}/${positions} first tries · ${boosts} boosts · ${positions * 10 + boosts * 50} points`
+      summary.textContent = `Alle 3 runder er fullført · ${firstTries}/${positions} første forsøk · ${boosts} boost · ${positions * 10 + boosts * 50} poeng`
       hooks.onFinish?.({ positions, firstTries })
     }
   }

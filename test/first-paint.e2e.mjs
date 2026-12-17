@@ -53,7 +53,7 @@ test('the first frame that shows any of the stage already has its map picture an
 
 test('the game and privacy pages carry the site title and icons', () => withPage(async (page, site) => {
   await page.goto(site.url + '/')
-  assert.equal(await page.eval(`document.title`), 'Strong Type - Learn and Practice Typing by Having Fun')
+  assert.equal(await page.eval(`document.title`), 'Strong Type – lær og øv på å skrive med spill')
   for (const path of ['/', '/privacy']) {
     await page.goto(site.url + path)
     const icons = await page.eval(`Promise.all([...document.querySelectorAll('link[rel~=icon], link[rel=apple-touch-icon]')].map(async link => {

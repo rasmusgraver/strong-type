@@ -1,7 +1,7 @@
 import { mountDeck } from '../deck'
 import './rush.css'
 
-const prompts = ['go', 'streak', 'go.', 'go, go.', 'red ring.']
+const prompts = ['gå', 'rekke', 'gå.', 'gå, gå.', 'rød ring.']
 
 type Hooks = {
   onCue?: (target: string) => void
@@ -10,9 +10,9 @@ type Hooks = {
 }
 
 const tips: Record<string, string> = {
-  '.': 'Period (.) · Reach down from L with your right ring finger.',
-  ',': 'Comma (,) · Reach down from K with your right middle finger.',
-  ' ': 'Space · Tap the long key with your thumb.',
+  '.': 'Punktum (.) · Strekk ned fra L med høyre ringfinger.',
+  ',': 'Komma (,) · Strekk ned fra K med høyre langfinger.',
+  ' ': 'Mellomrom · Trykk den lange tasten med tommelen.',
 }
 
 export function mount(root: HTMLElement, hooks: Hooks = {}) {
@@ -22,7 +22,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   field.className = 'rush-field'
   field.setAttribute('aria-hidden', 'true')
   field.innerHTML = `
-    <div class="rush-score">RINGS <b></b><br>CHAIN <b></b></div>
+    <div class="rush-score">RINGER <b></b><br>REKKE <b></b></div>
     <div class="rush-hare"></div>
     <div class="rush-trail"></div>`
   const rings = field.querySelector('b:first-of-type')!
@@ -33,15 +33,15 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   status.setAttribute('role', 'status')
   const replay = document.createElement('button')
   replay.type = 'button'
-  replay.textContent = 'Play again'
+  replay.textContent = 'Spill igjen'
   replay.hidden = true
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
   let round = 0, cursor = 0, positions = 0, attempts = 0, streak = 0, firstTries = 0, misses = 0
   let shifted = false
   const seen = new Set<string>()
   const deck = mountDeck(game, {
-    name: 'Ring Rush', tint: '#1b267d', content: field, sound: 'ring-rush',
-    howTo: 'Copy each ring in lowercase. Take your time. A miss resets only the chain.',
+    name: 'Ringrus', tint: '#1b267d', content: field, sound: 'ring-rush',
+    howTo: 'Kopier hver ring med små bokstaver. Ta deg tid. En feil nuller bare rekken.',
     exact: { onShift(active) { shifted = active; guide() } },
     onKey: type,
     onFocus(active) {
@@ -55,8 +55,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   function guide(message?: string) {
     const target = prompts[round]?.[cursor]
     if (!target) return
-    const tip = shifted ? 'Tap Shift again to turn it off.' : tips[target] ?? `Type a lowercase ${target}.`
-    status.textContent = `${round + 1} of ${prompts.length} · ${message ?? tip}`
+    const tip = shifted ? 'Trykk Shift igjen for å slå det av.' : tips[target] ?? `Skriv en liten ${target}.`
+    status.textContent = `${round + 1} av ${prompts.length} · ${message ?? tip}`
   }
 
   function draw() {
@@ -76,8 +76,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     const target = text[cursor]
     if (!target) {
       game.classList.add('rush-done')
-      trail.textContent = 'Loop complete'
-      status.textContent = `All ${positions} rings collected · ${firstTries} on the first try.`
+      trail.textContent = 'Runden er full'
+      status.textContent = `Alle ${positions} ringer er samlet · ${firstTries} på første forsøk.`
       replay.hidden = Boolean(hooks.onFinish)
       if (!replay.hidden) replay.focus({ preventScroll: true })
       hooks.onFinish?.({ positions, firstTries })
@@ -123,8 +123,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
       misses++
       chain.textContent = '00'
       deck.show(text, cursor, streak, positions, attempts)
-      guide(/[A-Z]/.test(character) ? 'Release Shift and check Caps Lock. Try lowercase.'
-        : tips[target] ?? `Try again. Find the lit ${target.toUpperCase()} key.`)
+      guide(/[A-Z]/.test(character) ? 'Slipp Shift og sjekk Caps Lock. Prøv små bokstaver.'
+        : tips[target] ?? `Prøv igjen. Finn den lysende ${target.toUpperCase()}-tasten.`)
       if (misses === 2) hooks.onRepeatedMiss?.(target)
       return
     }

@@ -20,7 +20,7 @@ function arena() {
     <div class="ink-line"></div>`
   const field = content.querySelector('.ink-field')!
   const tiles = new Map<string, HTMLElement>()
-  for (const [row, letters] of ['qwertyuiop', 'asdfghjkl;', 'zxcvbnm,./'].entries()) {
+  for (const [row, letters] of ['qwertyuiopå', 'asdfghjkløæ', 'zxcvbnm,.-'].entries()) {
     for (const [column, key] of [...letters].entries()) {
       const tile = document.createElement('b')
       tile.textContent = key.toUpperCase()
@@ -55,8 +55,8 @@ function arena() {
       tile.classList.toggle('target', key === run.next)
     }
     const remaining = [...rival].filter(key => !run.painted.has(key))
-    field.querySelector('.ink-pink')!.textContent = `${Math.round(run.painted.size / 26 * 100)}%`
-    field.querySelector('.ink-lime')!.textContent = `${Math.round(remaining.length / 26 * 100)}%`
+    field.querySelector('.ink-pink')!.textContent = `${Math.round(run.painted.size / 29 * 100)}%`
+    field.querySelector('.ink-lime')!.textContent = `${Math.round(remaining.length / 29 * 100)}%`
     symbols.forEach((symbol, i) => {
       symbol.classList.toggle('done', i < run.cursor)
       symbol.classList.toggle('next', i === run.cursor)
@@ -75,8 +75,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   const { content, paint } = arena()
   let run = new InkRun()
   const deck = mountDeck(host, {
-    name: 'Ink Turf', tint: '#261e34', content, sound: 'ink-turf',
-    howTo: 'Paint all 26 letters pink. Type the bright part. Press Space for each ␣. Rest anytime.',
+    name: 'Blekkmørje', tint: '#261e34', content, sound: 'ink-turf',
+    howTo: 'Mal alle 29 bokstaver rosa. Skriv den lyse delen. Trykk mellomrom for hver ␣. Ta pause når du vil.',
     onKey(key) {
       const hit = run.press(key)
       if (hit === undefined) return
@@ -94,17 +94,17 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   status.setAttribute('role', 'status')
   const replay = document.createElement('button')
   replay.type = 'button'
-  replay.textContent = 'Play again'
+  replay.textContent = 'Spill igjen'
   host.append(status, replay)
   function draw() {
     const { start, text } = paint(run)
     deck.show(text, run.cursor - start, run.streak, run.cursor, run.attempts)
     replay.hidden = !!run.next
     host.classList.toggle('finished', !run.next)
-    if (!run.next) status.textContent = `All 26 letters painted! ${run.firstTries} of ${run.cursor} on the first try.`
-    else if (run.misses) status.textContent = `Try ${run.next === ' ' ? 'Space with your thumb' : run.next.toUpperCase() + ' with the lit finger'} again.`
+    if (!run.next) status.textContent = `Alle 29 bokstaver er malt! ${run.firstTries} av ${run.cursor} på første forsøk.`
+    else if (run.misses) status.textContent = `Prøv ${run.next === ' ' ? 'mellomrom med tommelen' : run.next.toUpperCase() + ' med den lysende fingeren'} igjen.`
     else if (run.cursor - start === text.length - 1 && run.next === ' ') {
-      status.textContent = 'Part complete. Press Space when you’re ready.'
+      status.textContent = 'Delen er ferdig. Trykk mellomrom når du er klar.'
     } else status.textContent = ''
   }
   replay.onclick = () => {

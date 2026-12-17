@@ -11,7 +11,7 @@ type Win = { kind: 'win'; name: string; points: number }
 export type Action = Win | { kind: 'pull' | 'miss' }
 export type Effect = Action & { start: number; ms: number }
 // Portraits run left to right across three rows in the transparent sheet.
-const names = ['cod', 'tang', 'tuna', 'snapper', 'puffer', 'marlin', 'ray', 'bass', 'grouper']
+const names = ['torsk', 'tang', 'laks', 'ørret', 'sei', 'marlin', 'skate', 'steinbit', 'uer']
 const ink = '#634826',
   mint = '#168574',
   coral = '#c45132',
@@ -256,8 +256,8 @@ export function renderer(g: CanvasRenderingContext2D, lake: HTMLImageElement, sh
           paper,
         ),
       )
-      text('Caught a ' + win.name, 0, -12, win.name.length >= 6 ? 20 : 22)
-      text('+' + win.points + ' pts', 0, 15, 19, mint)
+      text('Fanget ' + win.name, 0, -12, win.name.length >= 6 ? 20 : 22)
+      text('+' + win.points + ' poeng', 0, 15, 19, mint)
       g.restore()
     }
     glint(x + 53, y - 50, 10)
@@ -276,8 +276,8 @@ export function renderer(g: CanvasRenderingContext2D, lake: HTMLImageElement, sh
       5,
     )
     const cx = 525
-    text('Catch journal', cx, 39, 26, ink)
-    text(index + ' fish  ·  ' + score + ' points  ·  ' + pct + '% first try', cx, 66, 16, mint)
+    text('Fangstjournal', cx, 39, 26, ink)
+    text(index + ' fisk  ·  ' + score + ' poeng  ·  ' + pct + '% første forsøk', cx, 66, 16, mint)
     const cols = index === 9 ? 5 : index,
       w = cols === 3 ? 105 : 71
     for (let j = 0; j < index; j++) {

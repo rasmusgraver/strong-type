@@ -1,11 +1,11 @@
 import { mountDeck } from '../deck'
 import './style.css'
 
-const seeds = ['sun', 'seed', 'pea', 'mint', 'pea pod']
+const seeds = ['sol', 'frø', 'erter', 'mynte', 'så frø']
 const fingers: Record<string, string> = {
-  s: 'left ring finger', u: 'right index', n: 'right index', e: 'left middle finger',
-  d: 'left middle finger', p: 'right pinky', a: 'left pinky', m: 'right index',
-  i: 'right middle finger', t: 'left index', ' ': 'right thumb', o: 'right ring finger',
+  s: 'venstre ringfinger', u: 'høyre pekefinger', n: 'høyre pekefinger', e: 'venstre langfinger',
+  d: 'venstre langfinger', p: 'høyre lillefinger', a: 'venstre lillefinger', m: 'høyre pekefinger',
+  i: 'høyre langfinger', t: 'venstre pekefinger', ' ': 'høyre tommel', o: 'høyre ringfinger',
 }
 
 type Hooks = {
@@ -30,7 +30,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   const drops = scene.querySelector('span:last-child')!
   const actions = document.createElement('div')
   actions.className = 'garden-actions'
-  actions.innerHTML = `<button type="button">Practice missed seeds</button><button type="button">Replay garden</button>`
+  actions.innerHTML = `<button type="button">Øv på glemte frø</button><button type="button">Spill hagen igjen</button>`
   const [practice, replay] = actions.querySelectorAll('button')
   const missed = new Set<string>()
   let words = seeds
@@ -38,8 +38,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   let hits = 0, attempts = 0, firstTries = 0, streak = 0
   let active = true
   const deck = mountDeck(root, {
-    name: 'Garden Grow', tint: '#234339', content: scene, onKey, sound: 'garden-grow',
-    howTo: 'Type the word or tap the lit keys to water each seed. Take your time.',
+    name: 'Hagevekst', tint: '#234339', content: scene, onKey, sound: 'garden-grow',
+    howTo: 'Skriv ordet eller trykk de lysende tastene for å vekke hvert frø. Ta deg tid.',
   })
   const guide = root.querySelector<HTMLElement>('.how-to')!
   guide.setAttribute('role', 'status')
@@ -59,25 +59,25 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     screen.classList.toggle('garden-done', done)
     actions.hidden = !done
     practice!.hidden = !missed.size
-    count.textContent = `${drill ? 'Practice' : 'Seed'} ${Math.min(index + 1, words.length)}/${words.length}`
-    word.textContent = done ? 'All grown!' : current
-    drops.textContent = `Water ${position}/${current.length}`
+    count.textContent = `${drill ? 'Øving' : 'Frø'} ${Math.min(index + 1, words.length)}/${words.length}`
+    word.textContent = done ? 'Alt har vokst!' : current
+    drops.textContent = `Vann ${position}/${current.length}`
     crop.style.backgroundPositionX = `${seeds.indexOf(current) * 25}%`
     crop.style.scale = String(.42 + .97 * position / current.length)
     demonstration?.cancel()
     deck.show(current, position, streak, hits, attempts)
     if (!key) {
-      guide.textContent = drill ? 'Practice complete. Your garden result stays the same.' :
-        `All five seeds planted. ${firstTries} of ${hits} right on your first try.`
+      guide.textContent = drill ? 'Øvingen er ferdig. Hageresultatet står.' :
+        `Alle fem frøene er plantet. ${firstTries} av ${hits} riktig på første forsøk.`
       return
     }
-    const label = key === ' ' ? 'Space' : key.toUpperCase()
+    const label = key === ' ' ? 'Mellomrom' : key.toUpperCase()
     const repeat = key === current[cursor - 1]
-    const move = repeat ? 'Lift your left middle finger and tap E again.' :
-      `Tap ${label} with your ${fingers[key]}.`
-    guide.textContent = (errors >= 2 ? 'Go slowly. ' : errors ? 'Try again. ' : '') + move +
-      (errors >= 2 && !drill ? ' You can practice this seed later.' : '')
-    const cue = repeat || (cursor === 0 && ['sun', 'pea', 'mint'].includes(current)) || key === ' '
+    const move = repeat ? 'Løft venstre langfinger og trykk E igjen.' :
+      `Trykk ${label} med ${fingers[key]}.`
+    guide.textContent = (errors >= 2 ? 'Ta det sakte. ' : errors ? 'Prøv igjen. ' : '') + move +
+      (errors >= 2 && !drill ? ' Du kan øve på dette frøet senere.' : '')
+    const cue = repeat || (cursor === 0 && ['sol', 'erter', 'mynte'].includes(current)) || key === ' '
     if (!reduced.matches && ((!errors && cue) || errors === 2)) {
       demonstration = deck.litCap()?.animate([
         { transform: 'translateY(0)' }, { transform: 'translateY(5px)' }, { transform: 'translateY(0)' },

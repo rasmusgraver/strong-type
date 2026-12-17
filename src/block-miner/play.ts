@@ -5,8 +5,8 @@ const replay = document.querySelector('button')!
 let cleanup: (() => void) | undefined
 function start() {
   cleanup?.()
-  replay.textContent = 'Restart'
-  cleanup = mount(mine, { onFinish: () => { replay.textContent = 'Play again' } })
+  replay.textContent = 'Start igjen'
+  cleanup = mount(mine, { onFinish: () => { replay.textContent = 'Spill igjen' } })
 }
 replay.onclick = start
 start()

@@ -25,11 +25,11 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   let armed = false
   let disposed = false
   const deck = mountDeck(root, {
-    name: 'Beam Clash',
+    name: 'Strålekamp',
     tint: '#30234a',
     sound: 'beam-clash',
     content: arena,
-    howTo: 'Type the four bursts or tap the keys below. Take your time. Quick hits earn bonus points.',
+    howTo: 'Skriv de fire bølgene eller trykk på tastene nedenfor. Ta deg tid. Raske treff gir bonuspoeng.',
     exact: { onShift(active) {
       armed = active
       if (active && round.won) deck.clearShift()
@@ -53,25 +53,25 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   const replay = document.createElement('button')
   replay.type = 'button'
   replay.className = 'beam-replay'
-  replay.textContent = 'Play again'
+  replay.textContent = 'Spill igjen'
   root.append(replay)
 
   function showCall() {
     const next = round.target
     const key = next === ' ' ? 'Space' : next && baseKey(next).toUpperCase()
     let message = ''
-    if (!next) message = 'You win!'
-    else if (armed && !needsShift(next)) message = 'Tap Shift to turn it off'
-    else if (needsShift(next)) message = armed ? `Tap ${next}` : `Shift + ${key}`
-    else if (next === ' ') message = 'Space'
-    else if (round.misses) message = next !== key ? `Try lowercase ${next}` : `Try ${key}`
+    if (!next) message = 'Du vinner!'
+    else if (armed && !needsShift(next)) message = 'Trykk Shift for å slå det av'
+    else if (needsShift(next)) message = armed ? `Trykk ${next}` : `Shift + ${key}`
+    else if (next === ' ') message = 'Mellomrom'
+    else if (round.misses) message = next !== key ? `Prøv liten ${next}` : `Prøv ${key}`
     call.textContent = message
   }
 
   function draw() {
     const text = round.won ? `${round.firstTries}/${positions} first tries` : round.prompt
     deck.show(text, round.won ? text.length : round.cursor, round.streak, round.hits, round.attempts)
-    meter.previousElementSibling!.textContent = `Bursts ${round.banked}/4`
+    meter.previousElementSibling!.textContent = `Bølger ${round.banked}/4`
     meter.nextElementSibling!.textContent = `Bonus +${round.bonus}`
     meter.style.setProperty('--lead', `${100 * round.hits / positions}%`)
     // Anchor the tapered beams at the two palms in the 750-unit illustration.
@@ -91,7 +91,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
       deck.clearShift()
     }
     hint.hidden = round.won || active
-    hint.textContent = round.attempts ? 'Paused · Click to resume' : 'Click to type'
+    hint.textContent = round.attempts ? 'Pause · Klikk for å fortsette' : 'Klikk for å skrive'
     call.hidden = !round.won && !active
   }
 

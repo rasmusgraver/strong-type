@@ -5,7 +5,7 @@ import { CourseRun } from '../src/beat-jump/run.ts'
 test('Beat Jump: all sixteen eight-finger jumps on consecutive beats earn fifteen bonuses', () => {
   const run = new CourseRun(8)
   const period = 60000 / 90
-  for (const [i, key] of [...'fjdksla;jfkdls;a'].entries()) run.press(key, i * period, period)
+  for (const [i, key] of [...'fjdkslaøjfkdlsøa'].entries()) run.press(key, i * period, period)
   assert.equal(run.pts, 1975)
   assert.equal(run.onBeats, 15)
   assert.equal(run.beat(11000, period), null)
@@ -38,5 +38,5 @@ test('Beat Jump: include both fifth-beat boundaries, break timing on a miss, blu
   run.quiet()
   assert.equal(hit('a', 6100).start, true)
   assert.equal(run.beat(10100, 1000), null)
-  assert.equal(hit(';', 15000).start, true)
+  assert.equal(hit('ø', 15000).start, true)
 })

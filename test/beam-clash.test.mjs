@@ -1,9 +1,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { Round } from '../src/beam-clash/round.ts'
+import { Round, bursts } from '../src/beam-clash/round.ts'
 
 // Level 24's beginner route: no separator keys, speed gate or lost progress on correction.
-const bursts = ['go', 'your power', 'Go, team!', 'We win, 2 to 1!']
 
 test('Beam Clash banks each burst even after slow corrections at every position', () => {
   const round = new Round()
@@ -22,7 +21,7 @@ test('Beam Clash banks each burst even after slow corrections at every position'
   }
   assert.equal(round.won, true)
   assert.equal(round.firstTries, 0)
-  assert.equal(round.hits, 36)
+  assert.equal(round.hits, bursts.join('').length)
   assert.equal(round.bonus, 0)
 })
 
@@ -35,6 +34,6 @@ test('Beam Clash gives fast typing only a bonus and ignores input after the last
   assert.equal(round.won, true)
   assert.ok(round.bonus > 0)
   round.press('!', 4500)
-  assert.equal(round.attempts, 36)
-  assert.equal(round.firstTries, 36)
+  assert.equal(round.attempts, bursts.join('').length)
+  assert.equal(round.firstTries, bursts.join('').length)
 })

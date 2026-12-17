@@ -35,7 +35,7 @@ type Scene = {
 export function mountDeck(main: HTMLElement, scene: Scene) {
   const stage = scene.keys ?? shared
   main.innerHTML = `
-    <section class="deck${stage ? ' staged' : ''}" aria-label="Typing keyboard">
+    <section class="deck${stage ? ' staged' : ''}" aria-label="Skrivetastatur">
       <div class="screen" tabindex="0" role="application">
         <span class="focus-hint"></span>
       </div>
@@ -45,7 +45,7 @@ export function mountDeck(main: HTMLElement, scene: Scene) {
         <div class="prompt"><i></i><b></b><span></span></div>
         <span class="stats"></span>
       </div>
-      ${stage ? '' : '<svg class="keyboard" viewBox="0 0 750 312" role="img" aria-label="US keyboard with guide hands"></svg>'}
+      ${stage ? '' : '<svg class="keyboard" viewBox="0 0 750 312" role="img" aria-label="Norsk tastatur med veiledende hender"></svg>'}
     </section>
     <p class="how-to"></p>`
   const deck = main.querySelector<HTMLElement>('.deck')!
@@ -86,7 +86,7 @@ export function mountDeck(main: HTMLElement, scene: Scene) {
   let started = false
   let previousAttempts: number | undefined
   function focus(active: boolean) {
-    hint.textContent = active ? 'Type the lit key to start' : started ? 'Paused. Click here to keep typing' : 'Click here, then type'
+    hint.textContent = active ? 'Skriv den lysende tasten for å starte' : started ? 'Pause. Klikk her for å skrive videre' : 'Klikk her, og skriv'
     hint.toggleAttribute('hidden', (active && started) || cue === '')
     scene.onFocus?.(active)
   }
@@ -135,8 +135,8 @@ export function mountDeck(main: HTMLElement, scene: Scene) {
       observer?.target(preview ? '' : scene.exact ? next : next.toLowerCase(),
         previousAttempts === undefined || attempts < previousAttempts)
       previousAttempts = attempts
-      const key = scene.exact && needsShift(next) ? `Shift plus ${baseKey(next)}` : next
-      const instruction = !preview && key ? `Type ${key === ' ' ? 'space' : key}.` : ''
+      const key = scene.exact && needsShift(next) ? `Shift + ${baseKey(next)}` : next
+      const instruction = !preview && key ? `Skriv ${key === ' ' ? 'mellomrom' : key}.` : ''
       if (instruction !== cue) {
         cue = instruction
         screen.setAttribute('aria-description', `${cue} ${scene.howTo}`)
@@ -147,7 +147,7 @@ export function mountDeck(main: HTMLElement, scene: Scene) {
       current.style.textDecorationColor = keys.guide(scene.exact ? next : next.toLowerCase())
       prompt.querySelector('span')!.textContent = text.slice(cursor + 1)
       prompt.scrollLeft = current.offsetLeft - prompt.clientWidth / 2
-      stats.textContent = `Streak ${streak}` + (attempts ? ` · ${Math.round(hits / attempts * 100)}% right` : '')
+      stats.textContent = `Rekke ${streak}` + (attempts ? ` · ${Math.round(hits / attempts * 100)} % riktig` : '')
     },
     payoff: (variant?: SceneCue) => cues?.payoff(variant),
     feedback(character: string, correct: boolean) {
@@ -156,7 +156,7 @@ export function mountDeck(main: HTMLElement, scene: Scene) {
       started = true
       hint.toggleAttribute('hidden', true)
       if (correct) cue = undefined
-      else guidance.replaceChildren(`Miss. ${cue ?? ''}`)
+      else guidance.replaceChildren(`Feil. ${cue ?? ''}`)
       keys.tap(character, correct)
       if (correct) celebrate()
     },

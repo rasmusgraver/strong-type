@@ -1,14 +1,14 @@
 import { mountDeck } from '../deck'
 import './mine.css'
 
-const layers = ['slsl', 'a;a;', 'ghgh', 'ded', 'kik']
-const sheet = 'sla;ghdeki'
+const layers = ['slsl', 'aøaø', 'ghgh', 'ded', 'kik']
+const sheet = 'slaøghdeki'
 const instructions: Record<string, string> = {
-  s: 'Left ring finger on S', l: 'Right ring finger on L',
-  a: 'Left little finger on A', ';': 'Right little finger on ; (semicolon)',
-  g: 'Left index finger in from F to G', h: 'Right index finger in from J to H',
-  d: 'Left middle finger on D', e: 'Reach up from D to E',
-  k: 'Right middle finger on K', i: 'Reach up from K to I',
+  s: 'Venstre ringfinger på S', l: 'Høyre ringfinger på L',
+  a: 'Venstre lillefinger på A', 'ø': 'Høyre lillefinger på Ø',
+  g: 'Venstre pekefinger inn fra F til G', h: 'Høyre pekefinger inn fra J til H',
+  d: 'Venstre langfinger på D', e: 'Strekk opp fra D til E',
+  k: 'Høyre langfinger på K', i: 'Strekk opp fra K til I',
 }
 
 type Cue = { key: string; position: number; instruction: string }
@@ -29,8 +29,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   let layer = 0, cursor = 0, positions = 0, firstTries = 0, misses = 0, attempts = 0, streak = 0
   let active = true
   const deck = mountDeck(root, {
-    name: 'Block Miner', tint: '#242729', content: field, sound: 'block-miner',
-    howTo: 'Type the gold block or tap its key below. Take your time. A miss leaves the block in place.',
+    name: 'Blokkminer', tint: '#242729', content: field, sound: 'block-miner',
+    howTo: 'Skriv den gylne blokken eller trykk på tasten under. Ta deg tid. En feil lar blokken stå.',
     onKey(key) {
       if (!active) return
       const correct = key === layers[layer]![cursor]
@@ -86,7 +86,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     deck.show(prompt, group ? cursor : prompt.length, streak, positions, attempts)
     if (!group) {
       active = false
-      label.textContent = `Mine cleared · ${positions} blocks!`
+      label.textContent = `Gruven er klar · ${positions} blokker!`
       root.querySelector('.focus-hint')!.remove()
       hooks.onFinish?.({ positions, firstTries })
       return
@@ -94,8 +94,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     row.children[cursor]!.className = 'gold'
     const key = group[cursor]!
     const instruction = cursor === 2 && group.length === 3
-      ? `Back home to ${key.toUpperCase()}` : instructions[key]!
-    label.textContent = `${misses ? 'Try again' : `${layer + 1}/${layers.length}`} · ${instruction}`
+      ? `Tilbake til ${key.toUpperCase()}` : instructions[key]!
+    label.textContent = `${misses ? 'Prøv igjen' : `${layer + 1}/${layers.length}`} · ${instruction}`
     const cue = { key, position: positions, instruction }
     if (!introduced.has(key)) {
       introduced.add(key)

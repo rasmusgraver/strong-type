@@ -2,7 +2,7 @@ import { mountDeck } from '../deck'
 import { baseKey, needsShift } from '../keyboard'
 import './game.css'
 
-const orders = ['Milk?', '2 pies.', '2 Kelp Fries, no salt!']
+const orders = ['Melk?', '2 paier.', '2 Tangfries, ikke salt!']
 const positions = orders.join('').length
 
 type Hooks = {
@@ -38,11 +38,11 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   let shifted = false
   let disposed = false
   const deck = mountDeck(board, {
-    name: 'Order Up',
+    name: 'Bestilling',
     tint: '#085063',
     sound: 'order-up',
     content: diner,
-    howTo: 'Copy each ticket exactly. Hold Shift for the lit key, or tap Shift once on the drawn keyboard.',
+    howTo: 'Kopier hvert bilag presist. Hold Shift for den lysende tasten, eller trykk Shift én gang på tastaturet.',
     exact: { onShift(active) {
       shifted = active
       if (orders[index]) guide()
@@ -57,10 +57,10 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
 
   function guide() {
     const next = orders[index]![cursor]!
-    const key = next === ' ' ? 'Space' : next
-    const cue = shifted ? (needsShift(next) ? `Shift on · tap ${key}` : 'Tap Shift to turn it off')
+    const key = next === ' ' ? 'Mellomrom' : next
+    const cue = shifted ? (needsShift(next) ? `Shift på · trykk ${key}` : 'Trykk Shift for å slå det av')
       : needsShift(next) ? `Shift + ${baseKey(next).toUpperCase()}` : key
-    status.textContent = `${misses ? 'Try again' : `Ticket ${index + 1} of 3`} · ${cue}`
+    status.textContent = `${misses ? 'Prøv igjen' : `Bilag ${index + 1} av 3`} · ${cue}`
   }
 
   function showPrompt() {
@@ -77,15 +77,15 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     tickets.forEach((ticket, i) => {
       ticket.classList.toggle('current', i === index)
       ticket.classList.toggle('served', i < index)
-      ticket.textContent = i < index ? 'Served!' : orders[i]!.replace(',', ',\n')
+      ticket.textContent = i < index ? 'Servert!' : orders[i]!.replace(',', ',\n')
     })
     showPrompt()
     if (order) {
       guide()
       hooks.onCue?.(order[cursor]!)
     } else {
-      status.textContent = `All three served! ${firstTries} of ${positions} first try`
-      restart.textContent = 'Play again'
+      status.textContent = `Alle tre er servert! ${firstTries} av ${positions} på første forsøk`
+      restart.textContent = 'Spill igjen'
       hooks.onFinish?.({ positions, firstTries })
     }
   }
@@ -120,7 +120,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   restart.onclick = () => {
     deck.clearShift()
     index = cursor = misses = hits = attempts = streak = firstTries = 0
-    restart.textContent = 'Restart'
+    restart.textContent = 'Start igjen'
     screen.focus({ preventScroll: true })
     render()
   }

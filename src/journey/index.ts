@@ -107,14 +107,14 @@ export async function mountJourney(root: HTMLElement, games: Games) {
   let skip: (() => void) | undefined
 
   const stage = node('section', '', 'sky sky-arriving')
-  stage.setAttribute('aria-label', 'Strong Type')
+  stage.setAttribute('aria-label', 'Strong Type på norsk')
   stage.innerHTML = `
     <header class="sky-band">
       <div class="sky-start"><span class="sky-brand"><span class="sky-bolt">S</span>Strong Type</span></div>
       <h1 class="sky-title" tabindex="-1"><small></small><span></span></h1>
       <div class="sky-wallet">
-        <span class="sky-tally sky-warning" role="note" title="Playing in this tab only. Keep it open to keep your place."
-          aria-label="Playing in this tab only. Keep it open to keep your place.">${icon('spark')}This tab only</span>
+        <span class="sky-tally sky-warning" role="note" title="Spiller bare i denne fanen. Hold den åpen for å beholde plassen."
+          aria-label="Spiller bare i denne fanen. Hold den åpen for å beholde plassen.">${icon('spark')}Bare denne fanen</span>
         <button type="button" class="sky-tally sky-keys">${icon('key')}<span><b></b>/12</span></button>
         <span class="sky-tally sky-done">${icon('flag')}<span><b></b>/24</span></span>
       </div>
@@ -123,7 +123,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
       <div class="sky-cue sky-row"></div>
       <div class="sky-deckrow">
         <div class="sky-view sky-row"></div>
-        <div class="sky-kb"><svg class="keyboard" viewBox="0 0 750 312" role="img" aria-label="US keyboard with guide hands"></svg></div>
+        <div class="sky-kb"><svg class="keyboard" viewBox="0 0 750 312" role="img" aria-label="Norsk tastatur med veiledende hender"></svg></div>
       </div>
       <div class="sky-actions sky-row"></div>
     </div>
@@ -144,7 +144,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
   const veil = stage.querySelector<HTMLElement>('.sky-veil')!
   const live = stage.querySelector<HTMLElement>('.sky-live')!
   const fx = confetti(stage.querySelector('canvas')!)
-  const mapButton = button('Map', () => map(), 'sky-act sky-back', 'map')
+  const mapButton = button('Kart', () => map(), 'sky-act sky-back', 'map')
   start.prepend(mapButton)
   keysButton.onclick = () => {
     sound.play(controls.select)
@@ -215,11 +215,11 @@ export async function mountJourney(root: HTMLElement, games: Games) {
 
   function wallet(count = skillCount(progress)) {
     keysButton.querySelector('b')!.textContent = String(count)
-    keysButton.setAttribute('aria-label', `Your Skill Keys: ${count} of 12`)
+    keysButton.setAttribute('aria-label', `Dine ferdighetsnøkler: ${count} av 12`)
     const done = Object.keys(progress.best).length
     const finished = stage.querySelector('.sky-done')!
     finished.querySelector('b')!.textContent = String(done)
-    finished.setAttribute('aria-label', `${done} of 24 games finished`)
+    finished.setAttribute('aria-label', `${done} av 24 spill fullført`)
     warning.hidden = store.saved
   }
   function heading(kicker: string, text: string, onMap = false) {
@@ -397,7 +397,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
       markLabel.append(level.name)
       stop.append(markLabel)
       const best = progress.best[level.id]
-      stop.setAttribute('aria-label', `Game ${route.indexOf(level) + 1}, ${level.name}, ${done ? `replay, best ${best} of ${level.positions}` : up ? 'up next' : 'locked'}`)
+      stop.setAttribute('aria-label', `Spill ${route.indexOf(level) + 1}, ${level.name}, ${done ? `spill igjen, rekord ${best} av ${level.positions}` : up ? 'neste' : 'låst'}`)
       stop.onclick = tapped(() => lesson(level, 'push'))
       scene.append(stop)
     }
@@ -405,11 +405,11 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     const browse = (to: number) => () => map(to, 'fade')
     if (shown > 0) element.append(button('', browse(shown - 1), 'sky-chapter-nav sky-prev', 'back'))
     if (shown < 5) element.append(button('', browse(shown + 1), 'sky-chapter-nav sky-next', 'arrow'))
-    element.querySelector('.sky-prev')?.setAttribute('aria-label', `Chapter ${shown}: ${chapters[shown - 1]}`)
-    element.querySelector('.sky-next')?.setAttribute('aria-label', `Chapter ${shown + 2}: ${chapters[shown + 1]}`)
+    element.querySelector('.sky-prev')?.setAttribute('aria-label', `Kapittel ${shown}: ${chapters[shown - 1]}`)
+    element.querySelector('.sky-next')?.setAttribute('aria-label', `Kapittel ${shown + 2}: ${chapters[shown + 1]}`)
     if (finished) {
       const banner = node('p', '', 'sky-banner')
-      banner.innerHTML = `${icon('spark')}<span>All six chapters lit. Replay any game.</span>`
+      banner.innerHTML = `${icon('spark')}<span>Alle seks kapitler er tent. Spill et spill igjen.</span>`
       element.append(banner)
     }
 
@@ -417,16 +417,16 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     const goal = goalFor(progress.skills, focus)
     const lead = node('strong', '', 'sky-up')
     lead.innerHTML = icon(finished ? 'spark' : 'play')
-    lead.append(finished ? 'Journey complete' : `Up next · ${focus.name}`)
-    const cue = row('sky-cue-map', lead, node('span', finished ? `24 of 24 games · ${skillCount(progress)} of 12 Skill Keys` :
+    lead.append(finished ? 'Reisen er fullført' : `Neste · ${focus.name}`)
+    const cue = row('sky-cue-map', lead, node('span', finished ? `24 av 24 spill · ${skillCount(progress)} av 12 ferdighetsnøkler` :
       goal ? `${goal.name} · ${goal.goal}` : focus.tip, 'sky-muted'))
-    const privacy = node('a', 'Privacy', 'sky-link')
+    const privacy = node('a', 'Personvern', 'sky-link')
     privacy.href = '/privacy'
-    const links = side('sky-left', button('Keyboard check', checkKeyboard, 'sky-link'), privacy)
+    const links = side('sky-left', button('Tastatursjekk', checkKeyboard, 'sky-link'), privacy)
     const go = next
-      ? primary(Object.keys(progress.best).length ? 'Continue' : 'Start', tapped(() => lesson(next, 'push')), 'play', Object.keys(progress.best).length ? 'continue' : 'start')
-      : primary('Replay Beam Clash', tapped(() => lesson(focus, 'push')), 'retry', 'replay')
-    const actions = row('sky-actions-map', links, side('sky-right', ...(next ? [button('Free practice', () => play(next, true), 'sky-act', 'coach')] : []), go.item))
+      ? primary(Object.keys(progress.best).length ? 'Fortsett' : 'Start', tapped(() => lesson(next, 'push')), 'play', Object.keys(progress.best).length ? 'continue' : 'start')
+      : primary('Spill Strålekamp igjen', tapped(() => lesson(focus, 'push')), 'retry', 'replay')
+    const actions = row('sky-actions-map', links, side('sky-right', ...(next ? [button('Fri øving', () => play(next, true), 'sky-act', 'coach')] : []), go.item))
 
     const from = current?.origin ?? '50% 50%'
     show({ area: element, cue, actions }, undefined, kind, from)
@@ -451,7 +451,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
   // ---- Warm-up coach ----
   function lesson(level: Level, kind: 'push' | 'fade' | 'none' = 'fade', groups?: string[]) {
     const index = route.indexOf(level)
-    heading(`Game ${index + 1} · ${chapters[chapterOf(level)]}`, level.name)
+    heading(`Spill ${index + 1} · ${chapters[chapterOf(level)]}`, level.name)
     const [x, bottom] = islandOf(level)
     const origin = `${x * 100}% ${(bottom - .25) * 100}%`
     const goal = goalFor(progress.skills, level)
@@ -464,7 +464,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     // The previous game's follow-up lesson opens this stop, so it never covers that game's landing.
     const warm = unique(groups ?? [...bridge, ...level.guide])
     const game = games[level.id]
-    const go = primary('Play now', () => game && play(level), 'play', 'play')
+    const go = primary('Spill nå', () => game && play(level), 'play', 'play')
     go.item.disabled = !game
     const backdrop = () => {
       const art = node('div', '', 'sky-backdrop')
@@ -479,12 +479,12 @@ export async function mountJourney(root: HTMLElement, games: Games) {
         onDone: () => animate(go.item, [{ transform: 'scale(1)' }, { transform: 'scale(1.08)' }, { transform: 'scale(1)' }], 420, 0, spring),
       })
     }
-    const examples = side('sky-left sky-chips', node('span', 'Show me', 'sky-chip-label'))
+    const examples = side('sky-left sky-chips', node('span', 'Vis meg', 'sky-chip-label'))
     for (const group of unique([...bridge, ...level.guide])) {
       examples.append(button(group.replaceAll(' ', '␣'), () => run([group]), 'sky-chip'))
     }
-    const actions = row('sky-actions-lesson', examples, side('sky-right', button('Restart warm-up', () => run(warm), 'sky-act', 'retry'),
-      button('Free practice', () => game && play(level, true), 'sky-act', 'coach'), go.item))
+    const actions = row('sky-actions-lesson', examples, side('sky-right', button('Start oppvarmingen igjen', () => run(warm), 'sky-act', 'retry'),
+      button('Fri øving', () => game && play(level, true), 'sky-act', 'coach'), go.item))
     show({ area: host, cue, actions }, undefined, kind, origin)
     run(warm)
     setEnter(go.enter)
@@ -496,23 +496,23 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     const game = games[level.id]
     if (!game) return
     const index = route.indexOf(level)
-    heading(`Game ${index + 1} · ${free ? 'Free practice · no unlocks' : chapters[chapterOf(level)]}`, level.name)
+    heading(`Spill ${index + 1} · ${free ? 'Fri øving · ingen opplåsing' : chapters[chapterOf(level)]}`, level.name)
     const hint = node('p', '', 'sky-hint')
     hint.setAttribute('role', 'status')
     const goal = free ? undefined : goalFor(progress.skills, level)
-    const goalText = goal ? `${goal.name} · ${goal.goal}` : level.id === 'rhythm-duel' ? 'Listen first, then echo the keys on your turn.' : ''
-    hint.textContent = free ? 'Free practice runs this game with its own options. It cannot unlock games.' : goalText
+    const goalText = goal ? `${goal.name} · ${goal.goal}` : level.id === 'rhythm-duel' ? 'Hør først, og gjenta tastene på din tur.' : ''
+    hint.textContent = free ? 'Fri øving kjører spillet med egne valg. Det låser ikke opp spill.' : goalText
     const pill = node('span', '', 'sky-pill')
     pill.hidden = true
     let difficult = ''
-    const tryKey = button('Practice', () => drill(), 'sky-act sky-drill', 'coach')
+    const tryKey = button('Øv', () => drill(), 'sky-act sky-drill', 'coach')
     tryKey.hidden = true
     const cue = row('sky-cue-play', hint, tryKey, pill)
     const howTo = node('span', '', 'sky-howto')
-    const actions = row('sky-actions-play', side('sky-left', howTo), ...(free ? [side('sky-right', button('Back to warm-up', () => lesson(level), 'sky-act', 'back'))] : []))
+    const actions = row('sky-actions-play', side('sky-left', howTo), ...(free ? [side('sky-right', button('Til oppvarmingen', () => lesson(level), 'sky-act', 'back'))] : []))
     const element = node('div', '', 'sky-scene')
     const loading = node('div', '', 'sky-loading')
-    loading.append(node('p', `Loading ${level.name}…`))
+    loading.append(node('p', `Laster ${level.name}…`))
     const token = generation + 1
     let target = '', started = false
     let frameCleanup: (() => void) | undefined
@@ -524,7 +524,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
       practising?.()
       const cover = node('div', '', 'sky-drillview')
       const host = node('div', '', 'sky-deck')
-      const back = button('Return to game', () => practising?.(), 'sky-act sky-return', 'back')
+      const back = button('Til spillet', () => practising?.(), 'sky-act sky-return', 'back')
       cover.append(host, back)
       element.append(cover)
       const deck = practice(host, [difficult], exact(level), true, { keys })
@@ -540,13 +540,13 @@ export async function mountJourney(root: HTMLElement, games: Games) {
       reveal()
       frame()?.remove()
       loading.replaceChildren(node('p', `Could not load ${level.name}.`))
-      const retry = primary('Try again', () => play(level, free), 'retry', 'retry')
-      loading.append(row('sky-loading-actions', retry.item, button('Map', () => map(), 'sky-act', 'map')))
+      const retry = primary('Prøv igjen', () => play(level, free), 'retry', 'retry')
+      loading.append(row('sky-loading-actions', retry.item, button('Kart', () => map(), 'sky-act', 'map')))
       loading.classList.add('sky-failed')
       setEnter(retry.enter)
     }
     const slow = setTimeout(() => {
-      if (generation === token && !element.classList.contains('sky-ready')) loading.append(button('Back to map', () => map(), 'sky-act', 'map'))
+      if (generation === token && !element.classList.contains('sky-ready')) loading.append(button('Til kartet', () => map(), 'sky-act', 'map'))
     }, 12000)
     // Keep the warm-up's last picture until the game has drawn, with a way back on a slow or failed load.
     const reveal = show({ area: element, cue, actions }, () => {
@@ -590,7 +590,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
         difficult = target
         if (misses === 2) {
           demonstrate(hint, target)
-          tryKey.lastChild!.textContent = `Practice ${label(target)}`
+          tryKey.lastChild!.textContent = `Øv på ${label(target)}`
           tryKey.hidden = false
         }
       },
@@ -636,7 +636,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     const total = level.positions
     const previous = before.best[level.id]
     const setting = settingOf(level)
-    heading(`Game ${index + 1} · Complete`, level.name)
+    heading(`Spill ${index + 1} · Fullført`, level.name)
     wallet(skillCount(before))
 
     // Keep the scene; its prompt strip steps away and the keyboard retracts to give the medal room.
@@ -658,12 +658,12 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     medal.innerHTML = wings
     const badge = emblem(level)
     medal.append(badge)
-    const victory = node('h2', next || !opened ? finales[level.id].title : 'You finished the journey!', 'sky-victory')
+    const victory = node('h2', next || !opened ? finales[level.id].title : 'Du fullførte reisen!', 'sky-victory')
     victory.tabIndex = -1
     const score = node('p', '', 'sky-scoreline')
     const value = node('span', '', 'sky-val')
     const best = progress.best[level.id]!
-    score.append(value, ' first tries', node('span', `Best ${best} / ${total}`, 'sky-best'))
+    score.append(value, ' første forsøk', node('span', `Rekord ${best} / ${total}`, 'sky-best'))
     const reward = node('div', '', 'sky-reward')
     const content = node('div', '', 'sky-won-content')
     content.append(medal, victory, score, reward)
@@ -680,39 +680,39 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     let spoken = ''
     if (skill && key) {
       const pair = progress.skills[key]!.map(nameOf).join(' + ')
-      ribbons.push(node('span', `${skill.name} earned`, 'sky-ribbon'), node('span', `2/2 · ${pair}`, 'sky-ribbon sky-blue'))
-      spoken = `Skill Key earned: ${skill.name}, in ${pair}.`
+      ribbons.push(node('span', `${skill.name} oppnådd`, 'sky-ribbon'), node('span', `2/2 · ${pair}`, 'sky-ribbon sky-blue'))
+      spoken = `Ferdighetsnøkkel oppnådd: ${skill.name}, i ${pair}.`
     } else if (skill && half) {
       const chance = nextOpportunity(progress.skills, half, unlocked, level)
-      const where = chance.level ? `${chance.open ? 'Try' : 'Next chance:'} ${chance.level.name}` : ''
+      const where = chance.level ? `${chance.open ? 'Prøv' : 'Neste mulighet:'} ${chance.level.name}` : ''
       ribbons.push(node('span', `${skill.name} · 1/2`, 'sky-ribbon'))
       if (where) ribbons.push(node('span', where, 'sky-ribbon sky-blue'))
-      spoken = `${skill.name}: 1 of 2. ${where}.`
+      spoken = `${skill.name}: 1 av 2. ${where}.`
     } else if (previous !== undefined && result.firstTries > previous) {
-      ribbons.push(node('span', 'New best', 'sky-ribbon'), node('span', `${previous} → ${result.firstTries} first tries`, 'sky-ribbon sky-blue'))
-      spoken = `New best: ${result.firstTries}.`
+      ribbons.push(node('span', 'Ny rekord', 'sky-ribbon'), node('span', `${previous} → ${result.firstTries} første forsøk`, 'sky-ribbon sky-blue'))
+      spoken = `Ny rekord: ${result.firstTries}.`
     } else {
-      const tip = difficult ? `Next time: ${movement(difficult).replace(/\. (Lift after each tap|Release Shift)\.$/, '')}` :
-        result.firstTries === total ? 'Every key on the first try' : 'Every correction counted'
+      const tip = difficult ? `Neste gang: ${movement(difficult).replace(/\. (Løft mellom hvert trykk|Slipp Shift)\.$/, '')}` :
+        result.firstTries === total ? 'Alle taster på første forsøk' : 'Hver korrigering teller'
       ribbons.push(node('span', tip, 'sky-ribbon sky-blue'))
       spoken = `${tip}.`
     }
     const others = [...outcome.earned, ...outcome.advanced].filter(id => id !== shownSkill).length
     if (others) {
-      const more = button(`+${others} more`, () => collection(), 'sky-ribbon sky-more')
-      more.setAttribute('aria-label', `${others} more Skill Key ${others === 1 ? 'change' : 'changes'}. Open Your Skill Keys`)
+      const more = button(`+${others} mer`, () => collection(), 'sky-ribbon sky-more')
+      more.setAttribute('aria-label', `${others} flere ${others === 1 ? 'endring' : 'endringer'} i ferdighetsnøkler. Åpne dine ferdighetsnøkler`)
       ribbons.push(more)
     }
     reward.append(...ribbons)
 
     const advance = next
-      ? primary(`Next · ${next.name}`, () => travel(next), 'arrow', 'next', true)
-      : primary('See the finished map', () => map(), 'arrow', 'map', true)
-    const actions = row('sky-actions-won', button('Map', () => map(), 'sky-act', 'map'), button('Replay', () => play(level), 'sky-act', 'retry'),
-      button('Practice', () => lesson(level), 'sky-act', 'coach'), advance.item)
-    const opener = node('strong', `${level.name} complete.`, 'sky-up')
-    const cue = row('sky-cue-won', opener, node('span', opened && next ? `${next.name} is open.` : next ? `Next: ${next.name}` : 'All six chapters are finished.', 'sky-muted'),
-      node('span', `Best ${best} / ${total}`, 'sky-pill'))
+      ? primary(`Neste · ${next.name}`, () => travel(next), 'arrow', 'next', true)
+      : primary('Se det ferdige kartet', () => map(), 'arrow', 'map', true)
+    const actions = row('sky-actions-won', button('Kart', () => map(), 'sky-act', 'map'), button('Spill igjen', () => play(level), 'sky-act', 'retry'),
+      button('Øv', () => lesson(level), 'sky-act', 'coach'), advance.item)
+    const opener = node('strong', `${level.name} fullført.`, 'sky-up')
+    const cue = row('sky-cue-won', opener, node('span', opened && next ? `${next.name} er åpnet.` : next ? `Neste: ${next.name}` : 'Alle seks kapitler er fullført.', 'sky-muted'),
+      node('span', `Rekord ${best} / ${total}`, 'sky-pill'))
     scene.append(won)
     rows(cue, actions)
 
@@ -795,7 +795,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     skip = finishNow
     setTimeout(cleanupHurry, t + 2200)
     setEnter({ word: advance.enter.word, run: () => revealing ? finishNow() : advance.enter.run() })
-    const nextText = next ? ` Next: ${next.name}.` : ' All six chapters are finished.'
+    const nextText = next ? ` Neste: ${next.name}.` : ' Alle seks kapitler er fullført.'
     announce(`${level.name} complete. ${result.firstTries} of ${total} first tries. Best ${best}. ${spoken}${opened && next ? ` ${next.name} is open.` : ''}${nextText}`)
     victory.focus({ preventScroll: true })
     if (hurried) finishNow()
@@ -858,7 +858,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     view.append(passage)
     const lead = node('strong', '', 'sky-up')
     lead.innerHTML = icon('play')
-    lead.append(`Next stop · ${level.name}`)
+    lead.append(`Neste stopp · ${level.name}`)
     rows(row('sky-cue-travel', lead), current?.actions ?? node('div'))
     picture.style.transformOrigin = origin
     passage.animate([{ opacity: 0 }, { opacity: 1, offset: .25 }, { opacity: 1, offset: .75 }, { opacity: 0 }], { duration: 1000, fill: 'forwards' })
@@ -904,10 +904,10 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     book.className = 'sky-book'
     book.setAttribute('aria-labelledby', 'sky-book-title')
     const head = node('div', '', 'sky-book-head')
-    const name = node('h2', `Your Skill Keys · ${count} / 12`)
+    const name = node('h2', `Dine ferdighetsnøkler · ${count} / 12`)
     name.id = 'sky-book-title'
     name.tabIndex = -1
-    const close = button('Close', () => shut(), 'sky-act', 'close')
+    const close = button('Lukk', () => shut(), 'sky-act', 'close')
     head.append(name, close)
     const rack = node('div', '', 'sky-rack')
     const detail = node('div', '', 'sky-detail')
@@ -922,7 +922,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
       tile.querySelector('span')!.textContent = skill.name
       tile.dataset.count = String(games.length)
       tile.setAttribute('aria-pressed', 'false')
-      tile.setAttribute('aria-label', `${skill.name}, ${games.length} of 2`)
+      tile.setAttribute('aria-label', `${skill.name}, ${games.length} av 2`)
       rack.append(tile)
       return tile
     })
@@ -931,28 +931,28 @@ export async function mountJourney(root: HTMLElement, games: Games) {
       const games = progress.skills[id] ?? []
       tiles.forEach((tile, i) => tile.setAttribute('aria-pressed', String(skills[i]!.id === id)))
       const sample = example(id)
-      detail.replaceChildren(node('strong', `${skill.name} · ${games.length}/2`), node('p', `${skill.rule} Get it right on the first try in two different games.`))
-      if (games.length) detail.append(node('p', `${games.length === 2 ? 'Earned in' : 'Counted in'} ${games.map(nameOf).join(' and ')}.`))
-      detail.append(node('p', `Example from ${sample.level.name}: “${sample.text}”`))
+      detail.replaceChildren(node('strong', `${skill.name} · ${games.length}/2`), node('p', `${skill.rule} Få det riktig på første forsøk i to ulike spill.`))
+      if (games.length) detail.append(node('p', `${games.length === 2 ? 'Oppnådd i' : 'Telt i'} ${games.map(nameOf).join(' og ')}.`))
+      detail.append(node('p', `Eksempel fra ${sample.level.name}: «${sample.text}»`))
       if (games.length < 2) {
         const chance = nextOpportunity(progress.skills, id, unlocked)
         if (chance.level && chance.open) {
           const target = chance.level
-          detail.append(button(`Try ${target.name}`, () => { leaving = true; shut(); lesson(target, 'push') }, 'sky-act sky-primary', 'play'))
-        } else if (chance.level) detail.append(node('p', `Opens at game ${route.indexOf(chance.level) + 1}, ${chance.level.name}.`))
+          detail.append(button(`Prøv ${target.name}`, () => { leaving = true; shut(); lesson(target, 'push') }, 'sky-act sky-primary', 'play'))
+        } else if (chance.level) detail.append(node('p', `Åpnes ved spill ${route.indexOf(chance.level) + 1}, ${chance.level.name}.`))
       }
-      detail.append(node('small', `${opportunities(id).length} games can count toward it.`))
+      detail.append(node('small', `${opportunities(id).length} spill kan telle mot den.`))
     }
     book.append(head, rack, detail)
     const { stars, badges } = progress.records
     if (stars.length || badges.length) {
       const records = node('details', '', 'sky-records')
-      records.append(node('summary', 'Records from before Skill Keys'))
-      if (stars.length) records.append(node('p', `Stars: ${stars.map(nameOf).join(', ')}`))
-      if (badges.length) records.append(node('p', `Chapter badges: ${badges.join(', ')}`))
+      records.append(node('summary', 'Rekorder fra før ferdighetsnøkler'))
+      if (stars.length) records.append(node('p', `Stjerner: ${stars.map(nameOf).join(', ')}`))
+      if (badges.length) records.append(node('p', `Kapittelmerker: ${badges.join(', ')}`))
       book.append(records)
     }
-    book.append(node('p', 'Finishing at any pace still opens the next game. Skill Keys replace new stars and badges.', 'sky-note'))
+    book.append(node('p', 'Du åpner neste spill uansett hvor fort du skriver. Ferdighetsnøkler erstatter nye stjerner og merker.', 'sky-note'))
     const first = skills.find(skill => (progress.skills[skill.id]?.length ?? 0) === 1) ?? skills.find(skill => !progress.skills[skill.id]?.length) ?? skills[0]
     select(first.id)
     stage.append(book)
@@ -971,10 +971,10 @@ export async function mountJourney(root: HTMLElement, games: Games) {
   }
 
   async function checkKeyboard() {
-    heading('Strong Type', 'Keyboard check')
+    heading('Strong Type', 'Tastatursjekk')
     const host = node('div', '', 'sky-deck')
-    const howTo = 'Follow the coloured fingertip. Type on your keyboard or click the keys below.'
-    const reveal = show({ area: host, cue: row('sky-cue-check', node('strong', 'Type strong type, one key at a time.', 'sky-up')),
+    const howTo = 'Følg den fargede fingertuppen. Skriv på tastaturet eller trykk på tastene nedenfor.'
+    const reveal = show({ area: host, cue: row('sky-cue-check', node('strong', 'Skriv strong type, én tast om gangen.', 'sky-up')),
       actions: row('sky-actions-play', side('sky-left', node('span', howTo, 'sky-howto'))) }, undefined, 'fade', undefined, true)
     const token = generation
     const { mount } = await import('../shell')

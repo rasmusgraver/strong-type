@@ -39,8 +39,8 @@ c.lineCap = 'round'
 const forms: [Form, Form, Form, Form] = [
   {
     id: 'water',
-    name: 'Water',
-    row: 'Top row',
+    name: 'Vann',
+    row: 'Øverste rad',
     face: [350, 129],
     tint: '#075f86',
     pale: '#83e6f8',
@@ -53,13 +53,13 @@ const forms: [Form, Form, Form, Form] = [
       [615, 85],
       [698, 65],
     ],
-    basic: ['pour', 'wet', 'yiq'],
+    basic: ['vann', 'fukt', 'yiq'],
     marks: '[]\\',
   },
   {
     id: 'earth',
-    name: 'Earth',
-    row: 'Home row',
+    name: 'Jord',
+    row: 'Hjemmerad',
     face: [267, 105],
     tint: '#515e2b',
     pale: '#edbd67',
@@ -72,13 +72,13 @@ const forms: [Form, Form, Form, Form] = [
       [594, 88],
       [686, 57],
     ],
-    basic: ['dash', 'flg', 'jk'],
+    basic: ['jord', 'flg', 'jk'],
     marks: ";'",
   },
   {
     id: 'fire',
-    name: 'Fire',
-    row: 'Bottom row',
+    name: 'Ild',
+    row: 'Nederste rad',
     face: [335, 159],
     tint: '#922e1b',
     pale: '#ff9339',
@@ -91,13 +91,13 @@ const forms: [Form, Form, Form, Form] = [
       [620, 94],
       [700, 64],
     ],
-    basic: ['vbnm', 'cxz'],
+    basic: ['ild', 'cxz'],
     marks: ',./',
   },
   {
     id: 'air',
-    name: 'Air',
-    row: 'Number row',
+    name: 'Luft',
+    row: 'Tallrad',
     face: [273, 167],
     tint: '#2a716d',
     pale: '#cef0e3',
@@ -351,12 +351,12 @@ function hud(s: Frame) {
   }
   let msg = !focused
     ? s.solved || s.miss
-      ? 'Click to resume'
-      : 'Click to type'
+      ? 'Klikk for å fortsette'
+      : 'Klikk for å skrive'
     : s.miss
-      ? `Try ${s.text[s.pos]} again`
+      ? `Prøv ${s.text[s.pos]} igjen`
       : s.solved === 0
-        ? 'Type the lit key'
+        ? 'Skriv den lysende tasten'
         : `${s.solved} / ${prefs.roundKeys} seals`
   label(
     msg,
@@ -535,9 +535,9 @@ function victory() {
     disc(x, 150, 20, forms[i].tint, gold, 2)
     sigil(i, x, 150, 14, cream)
   })
-  label('All four elements mastered', 375, 197, 'bold 29px ' + serif, cream)
+  label('Alle fire elementer er samlet', 375, 197, 'bold 29px ' + serif, cream)
   label(
-    `${points} points   ·   ${first}/${prefs.roundKeys} first try   ·   +${bonus} for speed`,
+    `${points} poeng   ·   ${first}/${prefs.roundKeys} første forsøk   ·   +${bonus} for fart`,
     375,
     233,
     `600 ${root.clientWidth < 535 ? 24 : 19}px ` + sans,
@@ -596,17 +596,17 @@ function update() {
   const current = pages[Math.min(page, pages.length - 1)]!
   deck.show(done ? '' : current.text, pos, streak, solved, attempts)
   if (done) {
-    host.querySelector('.prompt b')!.textContent = inRound() ? '' : 'Play again'
+    host.querySelector('.prompt b')!.textContent = inRound() ? '' : 'Spill igjen'
     screen.setAttribute(
       'aria-description',
-      `All four elements mastered. ${points} points. ${first} of ${prefs.roundKeys} first try. ${bonus} speed bonus.${inRound() ? '' : ' Press Enter for another round.'}`,
+      `Alle fire elementer er samlet. ${points} poeng. ${first} av ${prefs.roundKeys} på første forsøk. ${bonus} fartspoeng.${inRound() ? '' : ' Trykk Enter for en ny runde.'}`,
     )
     host.querySelector('.guidance')!.textContent = screen.getAttribute('aria-description')
-    again.querySelector('span')!.textContent = 'Play again'
+    again.querySelector('span')!.textContent = 'Spill igjen'
   } else
     screen.setAttribute(
       'aria-description',
-      `${forms[current.i].name}, ${forms[current.i].row}. ${miss ? 'Try again. ' : ''}Type ${current.text[pos]}. ${solved} of ${prefs.roundKeys} seals.`,
+      `${forms[current.i].name}, ${forms[current.i].row}. ${miss ? 'Prøv igjen. ' : ''}Skriv ${current.text[pos]}. ${solved} av ${prefs.roundKeys} segl.`,
     )
   paint()
 }
@@ -659,7 +659,7 @@ function start(focus = false) {
   missAt = -1e5
   teachers.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.form === prefs.firstElement)))
   courses.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.len) === prefs.roundKeys)))
-  again.querySelector('span')!.textContent = 'Restart'
+  again.querySelector('span')!.textContent = 'Start igjen'
   host.querySelector('.guidance')!.textContent = ''
   if (focus) screen.focus({ preventScroll: true })
   update()
@@ -685,9 +685,9 @@ function restore() {
   }
 }
 const deck = mountDeck(host, {
-  name: 'Four Elements',
-  reference: 'Stage 4',
-  howTo: 'Click the scene and type the lit key or tap a key below.',
+  name: 'Fire elementer',
+  reference: 'Bane 4',
+  howTo: 'Klikk på scenen og skriv den lysende tasten, eller trykk på en tast nedenfor.',
   tint: '#17333a',
   content: view,
   onKey: pressKey,

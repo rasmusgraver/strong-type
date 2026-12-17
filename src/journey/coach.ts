@@ -5,23 +5,23 @@ import { positionScore } from './progress.ts'
 import { sound } from '../sound'
 import { controls } from '../sound/cues'
 
-const fingers = ['Left little', 'Left ring', 'Left middle', 'Left index', 'Left thumb',
-  'Right thumb', 'Right index', 'Right middle', 'Right ring', 'Right little']
-const home = 'ASDF  JKL;'
-export const label = (key: string) => key === ' ' ? 'Space' : key
+const fingers = ['Venstre lillefinger', 'Venstre ringfinger', 'Venstre langfinger', 'Venstre pekefinger', 'Venstre tommel',
+  'Høyre tommel', 'Høyre pekefinger', 'Høyre langfinger', 'Høyre ringfinger', 'Høyre lillefinger']
+const home = 'ASDF  JKLØ'
+export const label = (key: string) => key === ' ' ? 'Mellomrom' : key
 
 export function movement(key: string) {
   const base = baseKey(key)
   const finger = fingerFor(base)
   const start = home[finger]
-  const shift = needsShift(key) ? `Hold ${finger < 5 ? 'right' : 'left'} Shift. ` : ''
-  const move = base === ' ' ? 'Thumb → Space' : `${fingers[finger]} finger · ${start === base.toUpperCase() ? 'tap' : start + ' →'} ${base.toUpperCase()}`
-  return `${shift}${move}. ${shift ? 'Release Shift.' : 'Lift after each tap.'}`
+  const shift = needsShift(key) ? `Hold ${finger < 5 ? 'høyre' : 'venstre'} Shift. ` : ''
+  const move = base === ' ' ? 'Tommel → Mellomrom' : `${fingers[finger]} · ${start === base.toUpperCase() ? 'trykk' : start + ' →'} ${base.toUpperCase()}`
+  return `${shift}${move}. ${shift ? 'Slipp Shift.' : 'Løft mellom hvert trykk.'}`
 }
 
 export function demonstrate(node: HTMLElement, key: string) {
   const finger = fingerFor(baseKey(key))
-  const steps = [key === ' ' ? 'Rest your thumb' : `Start on ${home[finger]}`, movement(key), `Lift and try ${label(key)} again`]
+  const steps = [key === ' ' ? 'Hvil tommelen' : `Start på ${home[finger]}`, movement(key), `Løft og prøv ${label(key)} igjen`]
   node.replaceChildren(...steps.map(text => {
     const step = document.createElement('span')
     step.textContent = text
@@ -44,7 +44,7 @@ export function practice(host: HTMLElement, groups: string[], exact: boolean, di
     const text = groups[group]!
     const key = text[cursor]!
     const title = document.createElement('strong')
-    title.textContent = difficult ? `Two first tries · ${score.result().firstTries} of 2` : `Warm-up ${group + 1} of ${groups.length}`
+    title.textContent = difficult ? `To første forsøk · ${score.result().firstTries} av 2` : `Oppvarming ${group + 1} av ${groups.length}`
     const example = document.createElement('b')
     example.textContent = label(key)
     const cue = document.createElement('span')
@@ -53,13 +53,13 @@ export function practice(host: HTMLElement, groups: string[], exact: boolean, di
     deck.show(text, cursor, streak, hits, attempts)
   }
   const deck = mountDeck(host, {
-    name: 'Practice', content: panel, howTo: 'Try the lit key or skip practice. No points or time limit.', keys: lesson.keys,
+    name: 'Øving', content: panel, howTo: 'Prøv den lysende tasten eller hopp over øvingen. Ingen poeng eller tidsfrist.', keys: lesson.keys,
     exact: exact ? { onShift(active) {
       if (group < groups.length) {
         show()
         if (active) {
           const target = groups[group]![cursor]!
-          words.lastElementChild!.textContent = needsShift(target) ? `Shift is on for one tap. Tap ${target}.` : 'Tap Shift again to turn it off.'
+          words.lastElementChild!.textContent = needsShift(target) ? `Shift er på for ett trykk. Trykk ${target}.` : 'Trykk Shift igjen for å slå det av.'
         }
       }
     } } : undefined,
@@ -76,7 +76,7 @@ export function practice(host: HTMLElement, groups: string[], exact: boolean, di
         deck.show(text, cursor, streak, hits, attempts)
         if (help) demonstrate(words, key)
         else if (exact && key !== character && key === character.toLowerCase()) {
-          words.lastElementChild!.textContent = 'For lowercase, release Shift and check Caps Lock.'
+          words.lastElementChild!.textContent = 'For små bokstaver: slipp Shift og sjekk Caps Lock.'
         }
         return
       }
@@ -90,7 +90,7 @@ export function practice(host: HTMLElement, groups: string[], exact: boolean, di
       else {
         const done = document.createElement('strong')
         done.className = 'trail-done'
-        done.textContent = difficult ? 'Two first tries. Nicely done!' : 'Warm-up complete. Ready to play?'
+        done.textContent = difficult ? 'To første forsøk. Godt gjort!' : 'Oppvarmingen er ferdig. Klar til å spille?'
         words.replaceChildren(done)
         deck.show(text, text.length, streak, hits, attempts)
         // One soft completion for the whole exercise, never a note per letter.

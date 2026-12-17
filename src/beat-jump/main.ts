@@ -20,7 +20,7 @@ export function mount(main: HTMLElement) {
     <button type="button" id="music" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 15V5L17 3V13M8 8L17 6"/><ellipse cx="5" cy="15.5" rx="3" ry="2.2"/><ellipse cx="14" cy="13.5" rx="3" ry="2.2"/></svg><span>Sound on</span></button>
     <button type="button" id="again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8A7 7 0 1 1 5 15M3 3V8H8"/></svg><span>Restart</span></button>
   </div>
-  <p id="info" role="status">Click the course and type F, or tap F below. Match the next key as its yellow ring closes.</p>
+  <p id="info" role="status">Klikk på banen og skriv F, eller trykk F nedenfor. Treff neste tast når den gule ringen lukker seg.</p>
 </div>
 `
   const root = main.querySelector<HTMLElement>('#pulsePlay')!
@@ -61,7 +61,7 @@ export function mount(main: HTMLElement) {
     if (travel === 16 && endedAt === null) {
       endedAt = time
       host.classList.add('cleared')
-      q('#again span').textContent = 'Replay'
+      q('#again span').textContent = 'Spill igjen'
       screen.setAttribute('aria-description', inRound() ? 'Course clear.' : 'Course clear. Click the course or press Enter to replay.')
     }
     draw({
@@ -102,19 +102,19 @@ export function mount(main: HTMLElement) {
     if (!result.correct) {
       tone(153, 68, 0.07, 0.15, 'triangle')
       q('#info').textContent =
-        `Stay on jump ${step + 1}. Press ${route[step] === ';' ? 'semicolon' : route[step]!.toUpperCase()} when you’re ready.`
+        `Bli på hopp ${step + 1}. Trykk ${route[step]!.toUpperCase()} når du er klar.`
     } else {
       if (result.start) {
         lastTick = 0
         kick(0)
       }
-      feedback = result.bonus ? 'ON BEAT +125' : '+100'
+      feedback = result.bonus ? 'PÅ SLAGET +125' : '+100'
       feedbackAt = t
       playNote(step)
       q('#info').textContent =
         step === 16
-          ? `Course clear · ${pts} points · ${onBeats} rhythm bonuses · ${firstTry}/16 right on the first try.`
-          : 'Hit two beats in a row for 25 extra points. A late key still clears the jump.'
+          ? `Banen er klar · ${pts} poeng · ${onBeats} rytmebonuser · ${firstTry}/16 riktig på første forsøk.`
+          : 'Ta to slag på rad for 25 ekstra poeng. En sen tast klarar hoppet likevel.'
     }
     updateDeck()
     animate()
@@ -130,14 +130,14 @@ export function mount(main: HTMLElement) {
     feedback = ''
     focused = false
     host.classList.remove('cleared')
-    q('#again span').textContent = 'Restart'
+    q('#again span').textContent = 'Start igjen'
     q('#info').textContent =
-      'Click the course and type F, or tap F below. Match the next key as its yellow ring closes.'
+      'Klikk på banen og skriv F, eller trykk F nedenfor. Treff neste tast når den gule ringen lukker seg.'
     deck = mountDeck(host, {
-      name: 'Stage 2 · Finger rhythm',
+      name: 'Bane 2 · Fingerrytme',
       tint: '#111b50',
       content: canvas,
-      howTo: 'One jump per lit key. Aim for the pulse or take your time.',
+      howTo: 'Ett hopp per lysende tast. Treff pulsen, eller ta deg tid.',
       onKey: key,
       onFocus(active) {
         focused = active
@@ -168,7 +168,7 @@ export function mount(main: HTMLElement) {
     for (const b of root.querySelectorAll<HTMLButtonElement>('[data-shift]'))
       b.disabled =
         settings.tempoBpm + Number(b.dataset.shift) > 132 || settings.tempoBpm + Number(b.dataset.shift) < 60
-    q('#music span').textContent = settings.sound ? 'Sound on' : 'Sound off'
+    q('#music span').textContent = settings.sound ? 'Lyd på' : 'Lyd av'
     q('#music').setAttribute('aria-pressed', String(settings.sound))
   }
   for (const b of root.querySelectorAll<HTMLButtonElement>('[data-count]'))

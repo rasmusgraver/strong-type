@@ -7,11 +7,11 @@ const root = document.getElementById('tile-drop')!,
 
 let active = false
 const game = mountDeck(mount, {
-  name: 'Tile Drop',
-  reference: 'Stage 1',
+  name: 'Brikkefall',
+  reference: 'Bane 1',
   content: art,
   tint: '#211f50',
-  howTo: 'Type the letter on the tile or tap its lit key. Take as long as you like.',
+  howTo: 'Skriv bokstaven på brikken eller trykk den lysende tasten. Ta deg tid.',
   onKey: input,
   onFocus: focusChanged,
   sound: 'tile-drop',
@@ -97,9 +97,9 @@ function begin(advance = false) {
   hits = attempts = streak = first = rows = score = elapsed = 0
   start = null
   missed = false
-  action.textContent = 'Restart'
+  action.textContent = 'Start igjen'
   game.show(sequence, 0, 0, 0, 0)
-  screen.setAttribute('aria-label', 'Tile Drop. Find the lit key to place each tile.')
+  screen.setAttribute('aria-label', 'Brikkefall. Finn den lysende tasten for å plassere hver brikke.')
   render()
 }
 
@@ -132,11 +132,11 @@ function input(ch: string) {
     // A cleared row and the last piece lock flush; every other piece only slides in.
     if (cleared || hits === pieces.length) game.payoff()
     if (hits === pieces.length) {
-      action.textContent = 'Play again'
+      action.textContent = 'Spill igjen'
       start = null
       screen.setAttribute(
         'aria-label',
-        `All ${rows} rows clear. Score ${score}. ${first} of ${hits} on the first try.${inRound() ? '' : ' Press Enter to play again.'}`,
+        `Alle ${rows} rader klare. ${score} poeng. ${first} av ${hits} på første forsøk.${inRound() ? '' : ' Trykk Enter for å spille igjen.'}`,
       )
     }
   } else {
@@ -186,13 +186,13 @@ function halo(tile: Tile, shake: number) {
     const cx = ax < 375 ? 457 : 289
     px(cx - 42, 35, 84, 32, '#711e47')
     frame(cx - 42, 35, 84, 32, 2, '#ff8296')
-    stamp('TRY ' + tile.letter, cx, 44, 2, white, 1)
+    stamp('PRØV ' + tile.letter, cx, 44, 2, white, 1)
   }
   piece(tile, top, shake)
 }
 
 function next() {
-  stamp('NEXT', 650, 24, 2, '#fff0ad', 1)
+  stamp('NESTE', 650, 24, 2, '#fff0ad', 1)
   if (hits + 1 < pieces.length) {
     const [, color, cells] = pieces[hits + 1]!
     const w = 1 + Math.max(...cells.map((p) => p[0])),
@@ -206,13 +206,13 @@ function next() {
         i ? '' : sequence.charAt(hits + 1).toUpperCase(),
       ),
     )
-  } else stamp(hits < pieces.length ? 'LAST' : 'DONE', 650, 56, 2, white, 1)
+  } else stamp(hits < pieces.length ? 'SISTE' : 'FERDIG', 650, 56, 2, white, 1)
 }
 
 function hud() {
-  stamp('PTS', 57, 221, 2, '#95eaff', 1)
+  stamp('POENG', 57, 221, 2, '#95eaff', 1)
   stamp(String(score).padStart(4, '0'), 128, 217, 3, white)
-  stamp('ROWS', 614, 221, 2, '#95eaff', 1)
+  stamp('RADER', 614, 221, 2, '#95eaff', 1)
   stamp(rows + '/4', 683, 217, 3, white)
   next()
 }
@@ -250,19 +250,19 @@ function finish() {
   starArt.forEach((row, y) => {
     for (let x = 0; x < row.length; x++) if (row[x] === 'X') gem(339 + x * 8, 25 + y * 8, 8, gold ? 'Y' : 'C')
   })
-  stamp('ALL CLEAR', 375, 103, 4, '#412278', 1, 1, 4)
+  stamp('ALT KLART', 375, 103, 4, '#412278', 1, 1, 4)
   stamp(
-    'ALL CLEAR',
+    'ALT KLART',
     375,
     103,
     4,
     ['#fff9d4', '#fff786', '#ffec56', '#ffdc29', '#ffcd19', '#ffaf19', '#ff9823'],
     1,
   )
-  stamp(first + '/12 FIRST TRY', 375, 152, 2, white, 1)
+  stamp(first + '/12 FØRSTE FORSØK', 375, 152, 2, white, 1)
   px(277, 186, 196, 38, '#2d428f')
   frame(277, 186, 196, 38, 2, '#94deff')
-  stamp('PLAY AGAIN', 375, 198, 2, white, 1)
+  stamp('SPILL IGJEN', 375, 198, 2, white, 1)
 }
 
 function render() {
@@ -296,8 +296,8 @@ function render() {
         const w = Math.min(1, Math.max(0, 5 * a - i))
         for (const s of [1, -1]) px(375 + s * 34 * i, 215, s * 34 * w, 34, ink)
       }
-      stamp('ROW +200', 375, 224, 2, ink, 1, 2)
-      stamp('ROW +200', 375, 224, 2, '#ffe972', 1)
+      stamp('RAD +200', 375, 224, 2, ink, 1, 2)
+      stamp('RAD +200', 375, 224, 2, '#ffe972', 1)
     } else {
       const k = cleared ? (t - 340) / 110 : (t - 155) / 120
       pile(stack, cleared ? Math.round(-34 * (1 - k * k)) : 0)
@@ -320,8 +320,8 @@ function render() {
   }
   if (!active && attempts && hits < pieces.length && !anim) {
     px(205, 11, 340, 238, '#080819bb')
-    stamp('PAUSED', 375, 96, 3, white, 1)
-    stamp('CLICK TO RESUME', 375, 143, 2, '#87ecff')
+    stamp('PAUSE', 375, 96, 3, white, 1)
+    stamp('KLIKK FOR Å FORTSETTE', 375, 143, 2, '#87ecff')
   }
   c.restore()
   hud()
@@ -347,7 +347,7 @@ screen.addEventListener('click', () => {
 
 function syncControls() {
   guide.setAttribute('aria-pressed', String(settings.landingGuide))
-  guide.querySelector('span')!.textContent = settings.landingGuide ? 'On' : 'Off'
+  guide.querySelector('span')!.textContent = settings.landingGuide ? 'På' : 'Av'
   for (const b of packButtons) b.setAttribute('aria-pressed', String(b.dataset.pack === settings.keySet))
 }
 

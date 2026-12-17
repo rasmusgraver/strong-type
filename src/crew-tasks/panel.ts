@@ -27,7 +27,7 @@ function wires(run: CrewRun) {
 
 export function panel(run: CrewRun) {
   const display = [...run.code].map((key, i) => `<text x="${458 + (i - (run.code.length - 1) / 2) * 40}" y="70">${i < run.cursor ? key : '_'}</text>`).join('')
-  const keypad = [...'123456789-0/'].map((key, i) => {
+  const keypad = [...'123456789-0'].map((key, i) => {
     const lit = key === run.key
     return `<g transform="translate(${363 + i % 3 * 65} ${94 + Math.floor(i / 3) * 31})">
       <rect width="57" height="27" rx="4" fill="${lit ? '#d39331' : '#92919d'}"/>
@@ -37,7 +37,7 @@ export function panel(run: CrewRun) {
   }).join('')
   return `<svg viewBox="0 0 750 260" aria-hidden="true" text-anchor="middle" font-weight="700" font-size="21"
     fill="none" stroke="#11101b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <text x="245" y="50" fill="white" paint-order="stroke">${run.finished ? 'ONLINE' : 'WIRES'}</text>
+    <text x="245" y="50" fill="white" paint-order="stroke">${run.finished ? 'TILKOBLET' : 'LEDNINGER'}</text>
     <path d="M166 59H324"/>
     ${wires(run)}
     <rect x="361" y="36" width="194" height="48" rx="5" fill="#143429" stroke-width="4"/>

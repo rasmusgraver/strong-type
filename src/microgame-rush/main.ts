@@ -7,7 +7,7 @@ const host = document.querySelector<HTMLElement>('.rushHost')!
 const result = document.querySelector<HTMLElement>('.rushResult')!
 const practice = document.querySelector<HTMLButtonElement>('.rushPractice')!
 const reset = document.querySelector<HTMLButtonElement>('.rushReset')!
-let firstWord: Act[0] = 'slurp'
+let firstWord: Act[0] = 'slafs'
 let punchlineMs = 700
 let stop: (() => void) | undefined
 
@@ -35,12 +35,12 @@ function start(only?: Act, initial = false) {
   const art = document.createElement('div')
   art.className = 'rushArt'
   practice.hidden = result.hidden = true
-  reset.textContent = only ? 'Full run' : 'Restart'
+  reset.textContent = only ? 'Hele runden' : 'Start igjen'
   const deck = mountDeck(host, {
-    name: 'Microgame Rush',
+    name: 'Minispillrus',
     reference: 'WarioWare',
     content: art,
-    howTo: 'Each word earns 100 points. Finish it in five seconds for 50 more.',
+    howTo: 'Hvert ord gir 100 poeng. Fullfør det på fem sekunder for 50 mer.',
     onKey: press,
     onFocus: focus,
     // Each microgame's punchline matches its verb.
@@ -95,12 +95,12 @@ function start(only?: Act, initial = false) {
     host.querySelector('.prompt')!.textContent = `${score} pts`
     hint.hidden = true
     screen.setAttribute('aria-description', `Finished with ${score} points.${inRound() ? '' : ' Press Enter to play again.'}`)
-    reset.textContent = 'Play again'
+    reset.textContent = 'Spill igjen'
     if (firstMiss) {
       practice.hidden = false
-      practice.textContent = `Practice ${firstMiss[0]}`
+      practice.textContent = `Øv på ${firstMiss[0]}`
     }
-    result.textContent = `${only ? 'Practice · ' : ''}${firsts} of ${hit} letters right first time · ${quick} speed ${quick === 1 ? 'bonus' : 'bonuses'}`
+    result.textContent = `${only ? 'Øving · ' : ''}${firsts} av ${hit} bokstaver riktig på første forsøk · ${quick} ${quick === 1 ? 'fartsbonus' : 'fartsbonuser'}`
     result.hidden = false
   }
   function press(char: string) {

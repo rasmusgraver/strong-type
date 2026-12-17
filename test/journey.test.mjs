@@ -21,11 +21,11 @@ test('six chapters introduce keys in pairs before use, then build exact typing',
   }
   for (const level of route) {
     level.guide.forEach(introduce)
-    if (level.id === 'lane-runner') for (const key of 'abcdefghijklmnopqrstuvwxyz') assert.ok(known.has(key), key)
+    if (level.id === 'lane-runner') for (const key of 'abcdefghijklmnopqrstuvwxyzæøå') assert.ok(known.has(key), key)
     if (level.id === 'crew-tasks') for (const key of '1234567890') assert.ok(known.has(key), key)
     if (level.id === 'dungeon-rooms') {
       assert.deepEqual(shifts, new Set(['left', 'right']))
-      for (const [symbol, base] of [['!', '1'], ['?', '/']]) {
+      for (const [symbol, base] of [['!', '1'], ['?', '+']]) {
         assert.ok(level.guide.includes(symbol), `Separate Shift + ${base} example`)
         assert.equal(baseKey(symbol), base)
       }
@@ -37,7 +37,7 @@ test('six chapters introduce keys in pairs before use, then build exact typing',
     }
     level.after.forEach(introduce)
   }
-  assert.deepEqual(totals, [50, 60, 80, 104, 124, 152])
+  assert.deepEqual(totals.slice(0, 6), [50, 60, 80, 107, 126, 137])
 })
 
 // Approved progression: corrections open the next game; a short drill and replay never replace a finish.
@@ -76,7 +76,7 @@ test('a version 1 save keeps its finishes and awards under Records and gains onl
   assert.equal(state.next, 'lane-runner')
   assert.deepEqual(state.records, { stars: v1.stars, badges: [1, 2, 3] })
   assert.deepEqual(state.skills.fj, ['balloon-bop', 'obby-climb'])
-  // Garden Grow at 20/21 could have missed the space in pea pod or the s in sun, so Spaces stays open.
+  // Garden Grow's last prompt has one joining space; a miss there leaves Spaces open.
   assert.ok(!state.skills.spaces?.includes('garden-grow'))
   assert.ok(state.skills.words.includes('garden-grow'))
   assert.deepEqual(restore(structuredClone(state)), state)

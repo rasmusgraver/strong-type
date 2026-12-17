@@ -1,19 +1,10 @@
+import { baseKey, display, displayWhenShifted, fingerFor, homeKeys, needsShift, printable, rows, spaceKey, withShift, type PhysicalKey } from './layout.ts'
+
+export { baseKey, needsShift, fingerFor } from './layout.ts'
+
 const colours = ['#ff5d8f', '#ffa514', '#17c3a2', '#4d8dff', '#a685ff']
 const mirror = (finger: number) => Math.min(finger, 9 - finger)
 const colour = (finger: number) => colours[mirror(finger)]!
-const zones = ['`1qaz', '2wsx', '3edc', '45rtfgvb', '', ' ', '67yuhjnm', '8ik,', '9ol.', "0-=p[];'/\\"]
-export const fingerFor = (key: string) => zones.findIndex(zone => key.length === 1 && zone.includes(key))
-const shifted = '~!@#$%^&*()_+{}|:"<>?'
-const unshifted = "`1234567890-=[]\\;',./"
-export const baseKey = (key: string) => key && (unshifted[shifted.indexOf(key)] ?? key.toLowerCase())
-export const needsShift = (key: string) => key !== baseKey(key)
-const withShift = (key: string) => shifted[unshifted.indexOf(key)] ?? key.toUpperCase()
-const rows = [
-  ['', 0, '`1234567890-=', 'delete', 2],
-  ['tab', 1.5, 'qwertyuiop[]', '\\', 1.5],
-  ['caps', 1.75, "asdfghjkl;'", 'return', 2.25],
-  ['shift', 2.25, 'zxcvbnm,./', 'shift', 2.75],
-] as const
 
 type Point = { x: number; y: number }
 type Key = Point & { finger: number; group: SVGGElement }
@@ -31,36 +22,37 @@ export function keyboard(svg: SVGSVGElement, press: (character: string) => void,
   let exact = !!toggleShift
   let enter: SVGGElement | undefined
   const keys = new Map<string, Key>()
-  function key(x: number, y: number, units: number, label: string) {
-    const width = units * 48
-    const finger = fingerFor(label)
+  function key(x: number, y: number, item: PhysicalKey) {
+    const width = item.width * 48
+    const finger = item.finger
     const group = draw(svg, 'g', { class: finger < 0 ? 'modifier' : 'key' })
     draw(group, 'rect', { class: 'cap', x: x + 2, y: y + 2, width: width - 4, height: 43, rx: 8 })
     if (finger >= 0) {
-      keys.set(label, { group, finger, x: x + width / 2, y: y + 35 })
+      keys.set(item.unshifted, { group, finger, x: x + width / 2, y: y + 35 })
       group.style.setProperty('--finger', colour(finger))
       draw(group, 'rect', { x: x + 11, y: y + 38, width: width - 22, height: 3, rx: 1.5, fill: colour(finger) })
-      group.onclick = () => press(armed ? withShift(label) : label)
-    } else if (label === 'shift') {
+      group.onclick = () => press(armed ? withShift(item.unshifted) : item.unshifted)
+    } else if (item.unshifted === 'shift') {
       shifts.push(group)
       group.classList.toggle('shift-key', exact)
       group.onclick = () => { if (exact) toggleShift?.() }
-    } else if (label === 'return') enter = group
-    if (label === 'f' || label === 'j') {
+    } else if (item.unshifted === 'return') enter = group
+    if (item.unshifted === 'f' || item.unshifted === 'j') {
       draw(group, 'rect', { x: x + 19, y: y + 33, width: 10, height: 2, rx: 1, fill: '#26234788' })
     }
     draw(group, 'text', { x: x + width / 2, y: y + (finger < 0 ? 27 : 20) }).textContent =
-      finger < 0 ? label : label.toUpperCase()
+      display(item)
     return x + width
   }
-  rows.forEach(([left, start, letters, right, end], row) => {
-    const y = 8 + row * 48
-    let x = start ? key(15, y, start, left) : 15
-    for (const letter of letters) x = key(x, y, 1, letter)
-    key(x, y, end, right)
+  rows.forEach((row, index) => {
+    const y = 8 + index * 48
+    let x = 15
+    for (const item of row) x = key(x, y, item)
   })
   let x = 15
-  for (let i = 0; i < 8; i++) x = key(x, 200, i === 3 ? 6.25 : 1.25, i === 3 ? ' ' : '')
+  for (let i = 0; i < 8; i++) {
+    x = key(x, 200, i === 3 ? spaceKey : { id: `SPCE${i}`, unshifted: '', shifted: '', finger: -1, width: 1.25 })
+  }
 
   const move = gloves(svg, keys)
   let lit: Key | undefined
@@ -76,10 +68,11 @@ export function keyboard(svg: SVGSVGElement, press: (character: string) => void,
       armed = active
       for (const group of shifts) {
         group.classList.toggle('armed', armed)
-        group.querySelector('text')!.textContent = armed ? 'shift on' : 'shift'
+        group.querySelector('text')!.textContent = armed ? 'Shift på' : 'Shift'
       }
-      for (const symbol of unshifted) {
-        keys.get(symbol)!.group.querySelector('text')!.textContent = armed ? withShift(symbol) : symbol
+      for (const item of printable) {
+        keys.get(item.unshifted)!.group.querySelector('text')!.textContent =
+          armed ? displayWhenShifted(item) : display(item)
       }
     },
     get lit() { return !!lit },
@@ -125,8 +118,8 @@ function gloves(svg: SVGSVGElement, keys: Map<string, Key>) {
     const paths = [outer, inner, fill].map(layer => draw(layer, 'path', { 'stroke-width': width + (layer === outer ? 6 : 0) }))
     return (d: string) => paths.forEach(path => path.setAttribute('d', d))
   }
-  const fingers = Array.from('asdf  jkl;', (letter, index) => {
-    const home: Point = letter === ' ' ? { x: index === 4 ? 305 : 373, y: 228 } : keys.get(letter)!
+  const fingers = homeKeys.map((letter, index) => {
+    const home: Point = letter === '' ? { x: index === 4 ? 305 : 373, y: 228 } : keys.get(letter)!
     const shape = mirror(index)
     return {
       home, tip: { x: home.x, y: home.y }, target: home,

@@ -4,13 +4,12 @@ import { CrewRun } from '../src/crew-tasks/run.ts'
 
 test('Crew Tasks beginner route keeps each code and first-try count through repeated misses', () => {
   const run = new CrewRun()
-  for (const code of ['13', '56', '80', '4729', '47-2', '9/3']) {
+  for (const code of ['13', '56', '80', '4729', '47-2', '9-3']) {
     for (const [cursor, key] of [...code].entries()) {
       assert.equal(run.finished, false)
-      if (key === '-' || key === '/') {
-        const shifted = key === '-' ? '_' : '?'
-        run.press(shifted)
-        run.press(shifted)
+      if (key === '-') {
+        run.press('_')
+        run.press('_')
       }
       assert.equal(run.code, code)
       assert.equal(run.cursor, cursor)

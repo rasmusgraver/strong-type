@@ -54,7 +54,7 @@ function stagePieces(level: LevelId, practice: boolean, { hooks }: { hooks: Hook
     const fold = document.createElement('details')
     fold.className = 'round-options'
     const summary = document.createElement('summary')
-    summary.textContent = 'Options'
+    summary.textContent = 'Valg'
     const panel = document.createElement('div')
     panel.append(...found)
     fold.append(summary, panel)

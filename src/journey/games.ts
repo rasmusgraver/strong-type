@@ -18,7 +18,7 @@ function mount(level: Level, entry: string): Game {
     const script = document.createElement('script')
     script.type = 'module'
     script.src = entry
-    frame.srcdoc = `<!doctype html><html lang="en"><meta charset="utf-8"><main></main>${script.outerHTML}</html>`
+    frame.srcdoc = `<!doctype html><html lang="nb"><meta charset="utf-8"><main></main>${script.outerHTML}</html>`
     host.replaceChildren(frame)
     return () => {
       frame.round?.cleanup?.()

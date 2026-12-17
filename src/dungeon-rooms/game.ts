@@ -48,9 +48,9 @@ function resume() {
     since = performance.now()
 }
 const deck = mountDeck(main, {
-  name: 'Dungeon Rooms',
+  name: 'Fangehull',
   content: canvas,
-  howTo: 'Click the room to type, or tap the keys below it. Tap Shift before a capital or shifted symbol.',
+  howTo: 'Klikk i rommet og skriv, eller trykk på tastene under. Trykk Shift før en stor bokstav eller et shiftet tegn.',
   onKey: press,
   sound: 'dungeon-rooms',
   exact: {
@@ -118,12 +118,12 @@ function render(phase = 0, f = 0) {
 function focusCue() {
   const active = document.activeElement === screen
   hint.textContent = won
-    ? 'Play again'
+    ? 'Spill igjen'
     : !active
       ? attempts
-        ? 'Click to resume'
-        : 'Click to type'
-      : 'Type the lit key'
+        ? 'Klikk for å fortsette'
+        : 'Klikk for å skrive'
+      : 'Skriv den lysende tasten'
   hint.hidden = !won && (opening || (active && attempts > 0))
 }
 function redraw() {
@@ -132,21 +132,21 @@ function redraw() {
   main.querySelector<HTMLElement>('.deck')!.style.backgroundColor = hall().tint
   prompt.classList.toggle('bell-long', config.inscriptions === 'long' && !won)
   prompt.classList.toggle('bell-error', mistake)
-  const line = won ? 'Vault open' : phrase()
+  const line = won ? 'Hvelvet er åpent' : phrase()
   deck.show(line, won ? line.length : cursor, streak, hits, attempts)
-  main.querySelector('.name')!.textContent = `Dungeon Rooms · ${room + 1}/${route.length}`
-  restart.textContent = won ? 'Play again' : 'Restart'
+  main.querySelector('.name')!.textContent = `Fangehull · ${room + 1}/${route.length}`
+  restart.textContent = won ? 'Spill igjen' : 'Start igjen'
   const label = won
-    ? 'Vault open. ' + points + (inRound() ? ' points.' : ' points. Press Enter to replay.')
+    ? 'Hvelvet er åpent. ' + points + (inRound() ? ' poeng.' : ' poeng. Trykk Enter for å spille igjen.')
     : opening
-      ? 'Door open.'
-      : `${name}. ${phrase()} Next: ${k === ' ' ? 'space' : needsShift(k) ? 'Shift plus ' + baseKey(k) : k}.`
-  screen.setAttribute('aria-label', `Dungeon Rooms. Room ${room + 1} of ${route.length}. ${label}`)
+      ? 'Døren er åpen.'
+      : `${name}. ${phrase()} Neste: ${k === ' ' ? 'mellomrom' : needsShift(k) ? 'Shift + ' + baseKey(k) : k}.`
+  screen.setAttribute('aria-label', `Fangehull. Rom ${room + 1} av ${route.length}. ${label}`)
   screen.setAttribute(
     'aria-description',
     won ? 'Click to replay.' : 'Type each character exactly. Correct a miss in place. No time limit.',
   )
-  if (won || opening || mistake || cursor === 0) cue.textContent = (mistake ? 'Try again. ' : '') + label
+  if (won || opening || mistake || cursor === 0) cue.textContent = (mistake ? 'Prøv igjen. ' : '') + label
   if (won) {
     stats.textContent = `${clean}/${hits} first try`
   }

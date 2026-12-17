@@ -683,11 +683,11 @@ function hatch(n: number, win: boolean, miss: boolean) {
 }
 
 export const acts = [
-  ['slurp', slurp, pink, '#11c8d7', 'YUM', 'A punk frog reels ramen into its mouth.'],
-  ['chomp', chomp, sun, '#ff3887', 'YUM', 'Wind-up teeth snap shut on a running piece of toast.'],
-  ['pluck', pluck, '#fa465f', '#8adb58', 'POP', 'A sprout lifts off a bald head, revealing a tiny radish.'],
-  ['pump', pump, '#ffea38', '#fa4697', 'PUFF', 'Each stroke of the pump inflates a pufferfish.'],
-  ['hatch', hatch, '#6dfbfd', '#fc2e9a', 'HEY', 'A disco chick breaks out of a spotted egg.'],
+  ['slafs', slurp, pink, '#11c8d7', 'NAM', 'En punkfrøken slurper inn ramen.'],
+  ['tygg', chomp, sun, '#ff3887', 'KNAFS', 'Et par tannhjul glefser over en ristet skive.'],
+  ['plukk', pluck, '#fa465f', '#8adb58', 'PLOPP', 'En spire løftes av et blankt hode og avdekker en liten reddik.'],
+  ['pump', pump, '#ffea38', '#fa4697', 'PUST', 'Hvert tak i pumpen blåser opp en kulefisk.'],
+  ['klekk', hatch, '#6dfbfd', '#fc2e9a', 'HEI', 'En diskokylling bryter ut av et prikkete egg.'],
 ] as const
 export type Act = (typeof acts)[number]
 export type Phase = 'play' | 'cut' | 'result'

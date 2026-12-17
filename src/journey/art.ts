@@ -12,12 +12,12 @@ export const islands = [[.145, .78], [.382, .59], [.61, .775], [.853, .585]] as 
 export const islandOf = (level: Level) => islands[route.indexOf(level) % 4]!
 
 export const settings = [
-  { name: 'Floating keys', colors: ['#ff5d8f', '#ffa514', '#17c3a2', '#4d8dff', '#a685ff', '#ffe27c'], shapes: ['tape', 'block', 'streak'] },
-  { name: 'Music stage', colors: ['#ff6ad5', '#ffd23f', '#9b5de5', '#00f5d4', '#ff8fab', '#fff3b0'], shapes: ['note', 'tape', 'streak'] },
-  { name: 'Garden harbor', colors: ['#7bd389', '#ffd166', '#ef8354', '#4cc9f0', '#f7aef8', '#ffffff'], shapes: ['leaf', 'tape', 'drop'] },
-  { name: 'Neon city', colors: ['#4cc9f0', '#f72585', '#ffbe0b', '#80ffdb', '#b5179e', '#ffffff'], shapes: ['drop', 'streak', 'tape'] },
-  { name: 'Storybook', colors: ['#ffd60a', '#e0aaff', '#ff8fa3', '#9bf6ff', '#ffc6ff', '#fffbe6'], shapes: ['star', 'tape', 'streak'] },
-  { name: 'Race in the clouds', colors: ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#ffffff'], shapes: ['check', 'tape', 'streak'] },
+  { name: 'Flyvende taster', colors: ['#ff5d8f', '#ffa514', '#17c3a2', '#4d8dff', '#a685ff', '#ffe27c'], shapes: ['tape', 'block', 'streak'] },
+  { name: 'Musikkscenen', colors: ['#ff6ad5', '#ffd23f', '#9b5de5', '#00f5d4', '#ff8fab', '#fff3b0'], shapes: ['note', 'tape', 'streak'] },
+  { name: 'Hagehavnen', colors: ['#7bd389', '#ffd166', '#ef8354', '#4cc9f0', '#f7aef8', '#ffffff'], shapes: ['leaf', 'tape', 'drop'] },
+  { name: 'Neonbyen', colors: ['#4cc9f0', '#f72585', '#ffbe0b', '#80ffdb', '#b5179e', '#ffffff'], shapes: ['drop', 'streak', 'tape'] },
+  { name: 'Eventyrbok', colors: ['#ffd60a', '#e0aaff', '#ff8fa3', '#9bf6ff', '#ffc6ff', '#fffbe6'], shapes: ['star', 'tape', 'streak'] },
+  { name: 'Renn i skyene', colors: ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#ffffff'], shapes: ['check', 'tape', 'streak'] },
 ] satisfies { name: string; colors: string[]; shapes: Shape[] }[]
 
 export const settingOf = (level: Level) => settings[chapterOf(level)]!
@@ -25,30 +25,30 @@ export const settingOf = (level: Level) => settings[chapterOf(level)]!
 // The headline that lands with the emblem, in each game's own words. Landing is how long the
 // game's own ending plays before the stage dims it; impact is the scene's own flourish as it does.
 export const finales: Record<LevelId, { title: string; landing: number; impact: Impact; shape?: Shape }> = {
-  'balloon-bop': { title: 'All eight up!', landing: 650, impact: 'glint' },
-  'obby-climb': { title: 'Summit reached!', landing: 900, impact: 'rise', shape: 'block' },
-  'block-miner': { title: 'Gems mined!', landing: 600, impact: 'rain', shape: 'block' },
-  'tile-drop': { title: 'Tower built!', landing: 700, impact: 'rain', shape: 'block' },
-  'stage-beat': { title: 'Encore!', landing: 700, impact: 'rise', shape: 'note' },
-  'beat-jump': { title: 'Stuck the landing!', landing: 900, impact: 'rings' },
-  'rhythm-duel': { title: 'Duel won!', landing: 800, impact: 'rise', shape: 'note' },
-  'ninja-signs': { title: 'Wind move!', landing: 900, impact: 'trail' },
-  'garden-grow': { title: 'Garden in bloom!', landing: 800, impact: 'rise', shape: 'leaf' },
-  'critter-catch': { title: 'All caught!', landing: 700, impact: 'rings' },
-  'lawn-guard': { title: 'Lawn saved!', landing: 700, impact: 'rise', shape: 'leaf' },
-  'fishing-pier': { title: 'Big catch!', landing: 800, impact: 'rings' },
-  'lane-runner': { title: 'Finish line!', landing: 800, impact: 'trail' },
-  'four-elements': { title: 'Elements united!', landing: 800, impact: 'rings' },
-  'crew-tasks': { title: 'Tasks complete!', landing: 700, impact: 'glint' },
-  'ink-turf': { title: 'Turf painted!', landing: 800, impact: 'rain', shape: 'drop' },
-  'ring-rush': { title: 'Ring rush!', landing: 700, impact: 'rings' },
-  'spell-duel': { title: 'Spell cast!', landing: 900, impact: 'glint' },
-  'dungeon-rooms': { title: 'Dungeon cleared!', landing: 800, impact: 'rain', shape: 'star' },
-  'order-up': { title: 'Order up!', landing: 700, impact: 'rise', shape: 'drop' },
-  'microgame-rush': { title: 'Rush complete!', landing: 900, impact: 'rings' },
-  'kart-dash': { title: 'Checkered flag!', landing: 1100, impact: 'trail' },
-  'web-swing': { title: 'Swung home!', landing: 1000, impact: 'glint' },
-  'beam-clash': { title: 'Beam victory!', landing: 1100, impact: 'glint' },
+  'balloon-bop': { title: 'Alle åtte opp!', landing: 650, impact: 'glint' },
+  'obby-climb': { title: 'Toppen er nådd!', landing: 900, impact: 'rise', shape: 'block' },
+  'block-miner': { title: 'Alle edelstenene er ut!', landing: 600, impact: 'rain', shape: 'block' },
+  'tile-drop': { title: 'Tårnet står!', landing: 700, impact: 'rain', shape: 'block' },
+  'stage-beat': { title: 'Ekstranummer!', landing: 700, impact: 'rise', shape: 'note' },
+  'beat-jump': { title: 'Landingen sitter!', landing: 900, impact: 'rings' },
+  'rhythm-duel': { title: 'Duellen er vunnet!', landing: 800, impact: 'rise', shape: 'note' },
+  'ninja-signs': { title: 'Vindbevegelsen!', landing: 900, impact: 'trail' },
+  'garden-grow': { title: 'Hagen blomstrer!', landing: 800, impact: 'rise', shape: 'leaf' },
+  'critter-catch': { title: 'Alle er fanget!', landing: 700, impact: 'rings' },
+  'lawn-guard': { title: 'Plenen er reddet!', landing: 700, impact: 'rise', shape: 'leaf' },
+  'fishing-pier': { title: 'Full fangst!', landing: 800, impact: 'rings' },
+  'lane-runner': { title: 'Mållinjen!', landing: 800, impact: 'trail' },
+  'four-elements': { title: 'Elementene er samlet!', landing: 800, impact: 'rings' },
+  'crew-tasks': { title: 'Oppgavene er utført!', landing: 700, impact: 'glint' },
+  'ink-turf': { title: 'Blekket er lagt!', landing: 800, impact: 'rain', shape: 'drop' },
+  'ring-rush': { title: 'Ringrus!', landing: 700, impact: 'rings' },
+  'spell-duel': { title: 'Formelen er kastet!', landing: 900, impact: 'glint' },
+  'dungeon-rooms': { title: 'Fangehullet er klart!', landing: 800, impact: 'rain', shape: 'star' },
+  'order-up': { title: 'Bestillingen er klar!', landing: 700, impact: 'rise', shape: 'drop' },
+  'microgame-rush': { title: 'Ruset er over!', landing: 900, impact: 'rings' },
+  'kart-dash': { title: 'Målflagget!', landing: 1100, impact: 'trail' },
+  'web-swing': { title: 'Hjemme igjen!', landing: 1000, impact: 'glint' },
+  'beam-clash': { title: 'Strålen vant!', landing: 1100, impact: 'glint' },
 }
 
 export const icons = {

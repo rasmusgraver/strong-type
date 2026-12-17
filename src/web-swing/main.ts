@@ -8,11 +8,11 @@ const view = sheet(750, 260),
 screenArt.setAttribute('aria-hidden', 'true')
 const settings = { edition: 'day', blocks: 3 }
 const lines = [
-  'catch the wind.',
-  'fly past the train.',
-  'the rooftops glow.',
-  'sail over the bay.',
-  'we made it home.',
+  'ta vinden.',
+  'fly forbi toget.',
+  'takene gløder.',
+  'seil over bukta.',
+  'vi kom hjem.',
 ]
 const quiet = matchMedia('(prefers-reduced-motion: reduce)')
 let deck: ReturnType<typeof mountDeck>
@@ -97,8 +97,8 @@ function ribbon() {
   c.translate(482, 0)
   F('M0 0H268V31L-10 36Z')
   P('M5 -3H133L121 29L-6 33Z', sun, ink, 2)
-  words(`BLOCK ${Math.min(page + 1, settings.blocks)}/${settings.blocks}`, 61, 22, 18, ink, 108, 'center')
-  words(`${points} PTS`, 197, 22, 20, milk, 120, 'center')
+  words(`BLOKK ${Math.min(page + 1, settings.blocks)}/${settings.blocks}`, 61, 22, 18, ink, 108, 'center')
+  words(`${points} POENG`, 197, 22, 20, milk, 120, 'center')
   c.restore()
 }
 function balloon() {
@@ -158,10 +158,10 @@ function result() {
   F('M-132 -63L198 -63L182 82L-158 81Z')
   P('M-138 -72L191 -72L173 70L-163 71Z', sun, ink, 3)
   F('M-138 -66L184 -66L179 -35L-145 -35Z')
-  words('ACROSS TOWN', 16, -42, 24, milk, 274, 'center')
-  words(`${points} PTS`, 14, 9, 48, ink, 272, 'center')
-  words(`${settings.blocks} swings   /   +${bonus} speed`, 11, 35, 19, ink, 266, 'center')
-  words(`${clean} of ${hits} right first try`, 9, 57, 16, ink, 257, 'center', false)
+  words('OVER BYEN', 16, -42, 24, milk, 274, 'center')
+  words(`${points} POENG`, 14, 9, 48, ink, 272, 'center')
+  words(`${settings.blocks} svinger   /   +${bonus} fart`, 11, 35, 19, ink, 266, 'center')
+  words(`${clean} av ${hits} riktig på første forsøk`, 9, 57, 16, ink, 257, 'center', false)
   c.restore()
 }
 const ease = (t: number) => {
@@ -258,7 +258,7 @@ function paint(now = performance.now()) {
       c.fillStyle = red
       c.fillText('ZIIIP', 0, 12)
       F('M-56 27H66L60 52H-62Z')
-      words(`+${earned} SPEED`, 1, 45, 17, milk, 104, 'center')
+      words(`+${earned} FART`, 1, 45, 17, milk, 104, 'center')
       c.restore()
     }
   } else if (!done) {
@@ -324,7 +324,7 @@ function finishBlock(elapsed: number) {
   swing = performance.now()
   pulse = null
   if (done) {
-    restart.textContent = 'Play again'
+    restart.textContent = 'Spill igjen'
     root.classList.add('arrived')
     const message = `${points} points, including ${bonus} for speed. ${clean} of ${hits} right on the first try.`
     root.querySelector('.how-to')!.textContent = message
@@ -367,11 +367,11 @@ function start() {
   miss = done = false
   front = city(0, settings.edition === 'night')
   root.classList.remove('arrived')
-  restart.textContent = 'Restart'
+  restart.textContent = 'Start igjen'
   deck = mountDeck(root, {
-    name: 'Web Swing',
-    reference: 'Stage 6: Speed',
-    howTo: 'Type or tap the lit key. End with a period to swing. Speed adds points only.',
+    name: 'Nettspinn',
+    reference: 'Bane 6: Fart',
+    howTo: 'Skriv eller trykk den lysende tasten. Avslutt med punktum for å svinge. Fart gir bare poeng.',
     tint: '#1b2148',
     content: screenArt,
     onFocus: focus,

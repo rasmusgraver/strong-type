@@ -14,9 +14,9 @@ const ink = '#100f23',
   cx = 187
 export const halls = [
   {
-    name: 'Bell Hall',
-    short: 'Ring, Bell!',
-    long: 'Ring twice, Bell!',
+    name: 'Bjellehallen',
+    short: 'Ring, bjelle!',
+    long: 'Ring to ganger, bjelle!',
     stone: '1b2238 24354c 324960 49637a 71939e a6c2b4',
     tile: '2a4255 466776 557b83 668c8e 83aaa0',
     water: '102641 124977 167da2 2eafbd 72eee3',
@@ -25,9 +25,9 @@ export const halls = [
     tint: '#1e3047',
   },
   {
-    name: 'Ice Well',
-    short: 'Is it Dawn?',
-    long: 'Is the Well awake?',
+    name: 'Iskilden',
+    short: 'Er det dag?',
+    long: 'Er kilden våken?',
     stone: '192143 222758 363e77 4f67a0 74a1cf b7e5f9',
     tile: '2f4277 435994 546fa8 6484b7 8dbcd9',
     water: '0b1f47 123c92 236ed3 39bbeb a0fbff',
@@ -36,9 +36,9 @@ export const halls = [
     tint: '#202952',
   },
   {
-    name: 'Kiln',
-    short: 'Ash & Oak.',
-    long: 'Ash & Oak, rise.',
+    name: 'Ovnen',
+    short: 'Aske og eik.',
+    long: 'Aske og eik, stig.',
     stone: '2a1629 3e2136 5c3241 854748 b67252 d9ac76',
     tile: '3e2637 65404b 835355 965f59 c68666',
     water: '54132c 96252b ca4126 ff7c2b ffd863',
@@ -47,9 +47,9 @@ export const halls = [
     tint: '#421f36',
   },
   {
-    name: 'Lily Court',
-    short: 'Wake, Lily!',
-    long: "Lily, it's time!",
+    name: 'Liljegården',
+    short: 'Våkne, lilje!',
+    long: 'Lilje, det er tid!',
     stone: '182436 1d373c 2b5351 437467 79a471 bfcd86',
     tile: '284b4a 436957 58855c 74a468 9abb79',
     water: '122d44 155757 188071 33b983 8cfac3',
@@ -58,9 +58,9 @@ export const halls = [
     tint: '#153638',
   },
   {
-    name: 'Moon Vault',
-    short: 'Moon, shine!',
-    long: 'Moon, light the way!',
+    name: 'Månehvelvet',
+    short: 'Måne, skin!',
+    long: 'Måne, lys veien!',
     stone: '241a42 352554 49366a 6d5087 9779ab cca4bf',
     tile: '422958 624370 7c5984 966c95 c19fbe',
     water: '311b5e 422889 7643bc b873e0 efbfff',
@@ -1000,14 +1000,14 @@ function hud({ count, name, room, compact, points, won, opening, bonus, mistake,
   if (won) return
   const lift = needsShift(k)
   let note = opening
-    ? 'OPEN +' + bonus
+    ? 'ÅPEN +' + bonus
     : k === ' '
-      ? 'SPACE'
+      ? 'MELLOMROM'
       : lift && !armed
         ? 'SHIFT + ' + baseKey(k).toUpperCase()
-        : 'KEY  ' + k
-  if (armed && !lift) note = 'SHIFT OFF'
-  if (mistake && !compact) note = 'RETRY  ' + note.replace('KEY  ', '')
+        : 'TAST  ' + k
+  if (armed && !lift) note = 'SHIFT AV'
+  if (mistake && !compact) note = 'PRØV  ' + note.replace('TAST  ', '')
   const wid = note.length * 6 * unit + 11,
     Y = compact ? 102 : 110
   box(339 - wid, Y, wid, compact ? 24 : 16)
@@ -1047,12 +1047,12 @@ export function paint(view: View, phase = 0, f = 0) {
     star(cx - 3, 32, white, 3)
     if (compact) {
       box(17, 55, 135, 29)
-      text('VAULT OPEN', 25, 62, gold, 2)
+      text('HVELVET ÅPENT', 25, 62, gold, 2)
       box(222, 55, 135, 29)
       text(`${points} PTS`, 290 - (String(points).length + 4) * 6, 62, gold, 2)
     } else {
       box(47, 56, 95, 27)
-      text('VAULT OPEN', 65, 61, gold)
+      text('HVELV ÅPENT', 65, 61, gold)
       text(`${count}/${count} ROOMS`, 68, 71, white)
       box(235, 56, 95, 27)
       text(`${points} PTS`, 283 - Math.floor((String(points).length + 4) * 3), 61, gold)

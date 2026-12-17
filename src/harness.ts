@@ -17,22 +17,22 @@ export function mount(main: HTMLElement) {
     return
   }
   main.innerHTML = `
-    <h1>Local input check</h1>
-    <p>Enter a reference, then type it in the second field. Finish clears both fields and shows a run summary without the text.</p>
-    <p><label>Reference <input id="reference" autocomplete="off" spellcheck="false" disabled></label></p>
-    <p><label>Typing <input id="typing" autocomplete="off" spellcheck="false" disabled></label></p>
-    <button id="finish" disabled>Finish</button>
-    <button id="retry" disabled>Retry last save</button>
+    <h1>Lokal inndatatest</h1>
+    <p>Skriv en referanse, og skriv den i det andre feltet. Fullfør tømmer feltene og viser en oppsummering uten teksten.</p>
+    <p><label>Referanse <input id="reference" autocomplete="off" spellcheck="false" disabled></label></p>
+    <p><label>Skriving <input id="typing" autocomplete="off" spellcheck="false" disabled></label></p>
+    <button id="finish" disabled>Fullfør</button>
+    <button id="retry" disabled>Prøv siste lagring igjen</button>
     <pre aria-live="polite"></pre>
-    <h2>Private progress check</h2>
+    <h2>Test av privat progresjon</h2>
     <p id="totals"></p>
-    <p role="status">Checking local storage…</p>
-    <p>Storage can be temporary. Clearing site data or ending private browsing can erase progress. Anyone with a backup can read it.</p>
+    <p role="status">Sjekker lokal lagring…</p>
+    <p>Lagring kan være midlertidig. Sletting av nettsteddata eller avsluttet privat nettlesing kan fjerne progresjonen. Alle med en sikkerhetskopi kan lese den.</p>
     <fieldset disabled>
-      <legend>Local backup</legend>
-      <button id="export">Export progress</button>
-      <button id="reset">Reset progress</button>
-      <p><label>Restore from file <input type="file" accept=".json" id="restore"></label></p>
+      <legend>Lokal sikkerhetskopi</legend>
+      <button id="export">Eksporter progresjon</button>
+      <button id="reset">Nullstill progresjon</button>
+      <p><label>Gjenopprett fra fil <input type="file" accept=".json" id="restore"></label></p>
     </fieldset>
     `
   const input = (id: string) => main.querySelector<HTMLInputElement>('#' + id)!
@@ -52,7 +52,7 @@ export function mount(main: HTMLElement) {
 
   function show(progress: Progress, message: string) {
     const { metric, value, target, reached } = goalStatus(progress, rules)
-    totals.textContent = `Runs: ${progress.runs} · ${metric}: ${value}/${target}${reached ? ' (reached)' : ''} · Unlocks: ${progress.unlocked.join(', ') || 'none'}`
+    totals.textContent = `Runder: ${progress.runs} · ${metric}: ${value}/${target}${reached ? ' (nådd)' : ''} · Opplåst: ${progress.unlocked.join(', ') || 'ingen'}`
     status.textContent = message
   }
 
@@ -62,10 +62,10 @@ export function mount(main: HTMLElement) {
       await action()
     } catch (error) {
       status.textContent = error instanceof InvalidProgress
-        ? 'Invalid or incompatible progress. Nothing changed.'
+        ? 'Ugyldig eller inkompatibel progresjon. Ingenting er endret.'
         : savingRun
-          ? 'Run not saved. Retry before typing again or reloading. You can still practice.'
-          : 'Storage unavailable. Changes not saved. You can still practice.'
+          ? 'Runden ble ikke lagret. Prøv igjen før du skriver mer eller laster på nytt. Du kan fortsatt øve.'
+          : 'Lagring er utilgjengelig. Endringer er ikke lagret. Du kan fortsatt øve.'
     } finally {
       reference.disabled = backup.disabled = false
       typing.disabled = !reference.value
@@ -84,14 +84,14 @@ export function mount(main: HTMLElement) {
   }
   typing.oninput = () => {
     if (start === undefined) {
-      status.textContent = 'Run in progress. Checking local storage…'
+      status.textContent = 'Runden er i gang. Sjekker lokal lagring…'
       start = performance.now()
       backup.disabled = retry.disabled = reference.disabled = true
       pending = save.begin().then(id => {
-        status.textContent = 'Ready to save locally on Finish.'
+        status.textContent = 'Klar til å lagre lokalt ved Fullfør.'
         return id
       }).catch(() => {
-        status.textContent = 'Storage unavailable. This run will not be saved locally.'
+        status.textContent = 'Lagring er utilgjengelig. Runden blir ikke lagret lokalt.'
         return null
       })
     }
@@ -99,8 +99,8 @@ export function mount(main: HTMLElement) {
   }
   async function commit(summary: RunSummaryV1) {
     const { progress, applied, earned } = await save.complete(summary)
-    show(progress, !applied ? 'Already saved or no longer pending. Nothing added.' :
-      earned.length ? `Saved locally. New unlock: ${earned.join(', ')}.` : 'Saved locally.')
+    show(progress, !applied ? 'Allerede lagret eller ikke lenger ventende. Ingenting lagt til.' :
+      earned.length ? `Lagret lokalt. Ny opplåsing: ${earned.join(', ')}.` : 'Lagret lokalt.')
   }
   retry.onclick = () => perform(() => commit(last!), true)
   finish.onclick = () => {
@@ -134,23 +134,23 @@ export function mount(main: HTMLElement) {
     link.href = URL.createObjectURL(new Blob([JSON.stringify(progress)], { type: 'application/json' }))
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
-    show(progress, 'Backup requested.')
+    show(progress, 'Sikkerhetskopi forespurt.')
   })
   main.querySelector<HTMLButtonElement>('#reset')!.onclick = () => {
-    if (!confirm('Erase local progress and cancel all pending runs in this browser?')) return
+    if (!confirm('Slette lokal progresjon og avbryte alle ventende runder i denne nettleseren?')) return
     void perform(async () => {
-      show(await save.reset(), 'Progress reset.')
+      show(await save.reset(), 'Progresjonen er nullstilt.')
       clearRun()
     })
   }
   restore.onchange = () => {
     const file = restore.files?.[0]
     restore.value = ''
-    if (!file || !confirm('Replace local progress and cancel all pending runs in this browser?')) return
+    if (!file || !confirm('Erstatte lokal progresjon og avbryte alle ventende runder i denne nettleseren?')) return
     void perform(async () => {
-      show(await save.restore(file), 'Progress restored.')
+      show(await save.restore(file), 'Progresjonen er gjenopprettet.')
       clearRun()
     })
   }
-  void perform(async () => show(await save.load(), 'Local storage ready.'))
+  void perform(async () => show(await save.load(), 'Lokal lagring er klar.'))
 }

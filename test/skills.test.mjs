@@ -12,8 +12,8 @@ const finish = (game, missed = []) => ({ positions: game.positions, firstTries: 
 // STT-5's table: the first two games that can show each key, and how many games can.
 test('the twelve Skill Keys open in the games and counts the accepted table names', () => {
   const table = {
-    fj: ['balloon-bop', 'obby-climb', 7], home: ['tile-drop', 'stage-beat', 3], rows: ['block-miner', 'ninja-signs', 16],
-    double: ['balloon-bop', 'rhythm-duel', 10], words: ['garden-grow', 'critter-catch', 14],
+    fj: ['balloon-bop', 'obby-climb', 7], home: ['tile-drop', 'stage-beat', 3], rows: ['block-miner', 'ninja-signs', 17],
+    double: ['balloon-bop', 'rhythm-duel', 14], words: ['garden-grow', 'critter-catch', 13],
     three: ['fishing-pier', 'lane-runner', 7], numbers: ['four-elements', 'crew-tasks', 4],
     spaces: ['garden-grow', 'ink-turf', 9], punctuation: ['ring-rush', 'spell-duel', 7],
     capitals: ['dungeon-rooms', 'order-up', 3], long: ['order-up', 'kart-dash', 4], mixed: ['order-up', 'beam-clash', 2],
@@ -26,8 +26,8 @@ test('the twelve Skill Keys open in the games and counts the accepted table name
   for (const game of route) assert.ok(eligible(game).length > 0, game.id)
 })
 
-// STT-5's Garden Grow example: both rounds score 20/21, but only joining pea pod cleanly shows Spaces.
-test('Garden Grow credits Spaces for a clean pea pod, not for a corrected space', () => {
+// STT-5's Garden Grow example: only joining "så frø" cleanly shows Spaces.
+test('Garden Grow credits Spaces for a clean "så frø", not for a corrected space', () => {
   const garden = level('garden-grow')
   const space = garden.prompts.join('').indexOf(' ')
   const corrected = evaluate(garden, marks(garden, [space]))
@@ -40,7 +40,7 @@ test('Garden Grow credits Spaces for a clean pea pod, not for a corrected space'
 // Fishing Pier serves its fish in mixed order; letter drills such as vbnm are not words.
 test('reordered prompts still count and drills or mismatched traces earn nothing', () => {
   const pier = level('fishing-pier')
-  const shuffled = ['snapper', 'ray', 'bass', 'tuna', 'puffer'].flatMap(word => [...word].map(target => ({ target, first: true })))
+  const shuffled = ['ørret', 'steinbit', 'sei', 'torsk', 'laks'].flatMap(word => [...word].map(target => ({ target, first: true })))
   assert.deepEqual(evaluate(pier, shuffled), eligible(pier))
   assert.ok(evaluate(pier, shuffled).includes('three'))
   assert.ok(!eligible(level('four-elements')).includes('three'))

@@ -6,13 +6,13 @@ import vivi from './vivi.png'
 import mosslet from './mosslet.png'
 import './style.css'
 
-const portraits = { pip, moss, coco, vivi, mosslet }
-const names = ['pip', 'moss', 'coco', 'vivi'] as const
+const portraits = { mus: pip, katt: moss, rev: coco, ulv: vivi, mosslet }
+const names = ['mus', 'katt', 'rev', 'ulv'] as const
 const bonusBook = [...names, 'mosslet'] as const
-const instructions = 'Copy each name to catch a critter and fill a page.'
+const instructions = 'Kopier hvert navn for å fange en kryp og fylle en side.'
 const reaches: Record<string, string> = {
-  c: 'Left middle finger: reach down from D to C.',
-  v: 'Left index finger: reach down from F to V.',
+  c: 'Venstre langfinger: strekk ned fra D til C.',
+  v: 'Venstre pekefinger: strekk ned fra F til V.',
 }
 
 type Hooks = {
@@ -36,16 +36,16 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   const creatures = scene.querySelectorAll('img')
   const bubble = scene.querySelector<HTMLElement>('.cc-bubble')!
   const deck = mountDeck(game, {
-    name: 'Critter Catch', tint: '#263755', content: scene,
+    name: 'Krypfangst', tint: '#263755', content: scene,
     howTo: instructions, onKey, sound: 'critter-catch',
   })
   const screen = game.querySelector<HTMLElement>('.screen')!
   const message = game.querySelector('.how-to')!
   message.setAttribute('role', 'status')
   const book = document.createElement('ol')
-  book.setAttribute('aria-label', 'Collection book')
+  book.setAttribute('aria-label', 'Samlebok')
   const actions = document.createElement('div')
-  actions.innerHTML = '<button>Play again</button> <button>Practice mosslet</button>'
+  actions.innerHTML = '<button>Spill igjen</button> <button>Øv på Mosslet</button>'
   const [replay, bonusButton] = actions.querySelectorAll('button')
   replay!.onclick = () => start(false)
   bonusButton!.onclick = () => start(true)
@@ -90,18 +90,18 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     scene.querySelector('strong')!.textContent = name.toUpperCase()
     scene.querySelector('span')!.textContent = `Lv. ${done ? caught : caught + 1}`
     scene.querySelector('i')!.style.width = `${100 * cursor / name.length}%`
-    scene.querySelector('.cc-count')!.textContent = `Book ${caught}/${pages().length}`
+    scene.querySelector('.cc-count')!.textContent = `Bok ${caught}/${pages().length}`
     creatures.forEach((image, i) => { image.hidden = bonusBook[i] !== name })
     deck.show(name, cursor, streak, hits, attempts)
     game.classList.toggle('cc-done', done)
     if (done) {
-      message.textContent = practice ? 'Mosslet caught! Bonus page complete.' : 'All four caught! Your book is complete.'
+      message.textContent = practice ? 'Mosslet fanget! Bonussiden er full.' : 'Alle fire er fanget! Boken er full.'
       actions.hidden = false
       bonusButton!.hidden = false
     } else if (misses) {
-      message.textContent = `Try ${key.toUpperCase()} again. ${reaches[key] ?? 'Follow the lit finger.'}`
+      message.textContent = `Prøv ${key.toUpperCase()} igjen. ${reaches[key] ?? 'Følg den lysende fingeren.'}`
     } else {
-      message.textContent = reaches[key] ?? (practice ? 'Bonus page · Copy mosslet.' : instructions)
+      message.textContent = reaches[key] ?? (practice ? 'Bonusside · Kopier Mosslet.' : instructions)
     }
   }
 

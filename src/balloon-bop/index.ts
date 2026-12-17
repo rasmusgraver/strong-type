@@ -20,8 +20,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     </div>
     <div class="bop-play"></div>
     <div class="bop-actions">
-      <button type="button">Show me</button>
-      <button type="button">Practice</button>
+      <button type="button">Vis meg</button>
+      <button type="button">Øv</button>
     </div>`
   root.replaceChildren(game)
   const cue = game.querySelector('strong')!
@@ -39,8 +39,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   let active = true
   let press: Animation | undefined
   const deck = mountDeck(game.querySelector('.bop-play')!, {
-    content, name: 'Balloon Bop', tint: '#385876', onKey, sound: 'balloon-bop',
-    howTo: 'Feel the bumps. Left index on F, right index on J. Type or tap the lit key, then lift. No Shift needed.',
+    content, name: 'Ballongbop', tint: '#385876', onKey, sound: 'balloon-bop',
+    howTo: 'Kjenn prikkene. Venstre pekefinger på F, høyre pekefinger på J. Skriv eller trykk den lysende tasten, og løft. Ingen Shift.',
     onFocus(focused) {
       if (hits === round.length && !drill) return
       for (const motion of game.getAnimations({ subtree: true })) {
@@ -56,12 +56,12 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     const key = target()
     const prompt = key || round
     deck.show(prompt.toUpperCase(), key ? 0 : hits, streak, hits, attempts)
-    count.textContent = drill ? `Practice · ${practiced}/2` : `${hits} / ${round.length} bops`
+    count.textContent = drill ? `Øving · ${practiced}/2` : `${hits} / ${round.length} støt`
     const done = hits === round.length && !drill
-    action.textContent = done ? 'Play again' : 'Show me'
-    practice.textContent = drill ? (hits === round.length ? 'Back to result' : 'Back to game') : 'Practice'
-    cue.textContent = done ? `All eight up · ${firstTries} of 8 on the first try.` :
-      message || `${key === 'f' ? 'Left' : 'Right'} index · Tap ${key.toUpperCase()}, then lift.`
+    action.textContent = done ? 'Spill igjen' : 'Vis meg'
+    practice.textContent = drill ? (hits === round.length ? 'Til resultatet' : 'Til spillet') : 'Øv'
+    cue.textContent = done ? `Alle åtte opp · ${firstTries} av 8 på første forsøk.` :
+      message || `${key === 'f' ? 'Venstre' : 'Høyre'} pekefinger · Trykk ${key.toUpperCase()}, og løft.`
   }
 
   function move(key: string, example = false, drop = false) {
@@ -110,8 +110,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
       misses++
       streak = 0
       move(key, misses >= 2, true)
-      show(misses < 2 ? `Try ${key.toUpperCase()} again. Your balloon is safe.` :
-        `${key === 'f' ? 'Left' : 'Right'} index · Tap ${key.toUpperCase()} or try Practice.`)
+      show(misses < 2 ? `Prøv ${key.toUpperCase()} igjen. Ballongen er trygg.` :
+        `${key === 'f' ? 'Venstre' : 'Høyre'} pekefinger · Trykk ${key.toUpperCase()} eller velg Øv.`)
       if (misses === 2) hooks.onRepeatedMiss?.(key)
       return
     }
@@ -120,7 +120,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     hits++
     streak++
     move(key)
-    show(target() === key ? `Lift, then tap ${key.toUpperCase()} again.` : '')
+    show(target() === key ? `Løft, og trykk ${key.toUpperCase()} igjen.` : '')
     if (hits === 1) hooks.onFirstUse?.('j')
     if (hits === round.length) {
       deck.payoff()

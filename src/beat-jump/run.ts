@@ -1,4 +1,4 @@
-const songs = { 8: 'fjdksla;jfkdls;a', 4: 'fjdkjfkdffjjddkk' }
+const songs = { 8: 'fjdkslaøjfkdlsøa', 4: 'fjdkjfkdffjjddkk' }
 
 // Advance the prompt on input, never on landing: a second key can arrive mid-jump.
 export class CourseRun {

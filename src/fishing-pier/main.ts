@@ -4,9 +4,9 @@ import cove from './cove.png'
 import shoal from './shoal.png'
 import './style.css'
 
-const mixed = ['tuna', 'puffer', 'ray', 'snapper', 'bass', 'marlin', 'cod', 'grouper', 'tang']
+const mixed = ['torsk', 'laks', 'steinbit', 'sei', 'ørret', 'marlin', 'skate', 'tang', 'uer']
 const shortest = [...mixed].sort((a, b) => a.length - b.length || a.localeCompare(b, 'en'))
-const directions = 'A miss keeps the fish in place. Type the highlighted letter to keep reeling.'
+const directions = 'En feil holder fisken på plass. Skriv den markerte bokstaven for å fortsette å hale.'
 const reduce = matchMedia('(prefers-reduced-motion: reduce)')
 const scene = document.querySelector<HTMLElement>('.fpScene')!
 const again = document.querySelector<HTMLButtonElement>('.fpAgain')!
@@ -68,8 +68,8 @@ function focused(active: boolean) {
   if (active && game.clock === null && (game.pos || game.miss)) game.clock = now
 }
 const deck = mountDeck(document.querySelector<HTMLElement>('.fpMount')!, {
-  name: 'Fishing Pier',
-  reference: 'Stage 3',
+  name: 'Fiskebrygge',
+  reference: 'Bane 3',
   tint: '#164650',
   content: scene,
   howTo: directions,
@@ -91,8 +91,8 @@ function expose() {
   paint()
   if (!finished()) return
   again.hidden = false
-  notice.textContent = `Round complete. ${game.words.join(', ')}. ${game.score} points. ${game.clean} of ${game.attempted} letters right on the first try.${inRound() ? '' : ' Press Enter to cast again.'}`
-  instructions.textContent = `${game.score} points · ${game.clean} of ${game.attempted} letters right on the first try. Cast again to replay.`
+  notice.textContent = `Runden er ferdig. ${game.words.join(', ')}. ${game.score} poeng. ${game.clean} av ${game.attempted} bokstaver riktig på første forsøk.${inRound() ? '' : ' Trykk Enter for å kaste igjen.'}`
+  instructions.textContent = `${game.score} poeng · ${game.clean} av ${game.attempted} bokstaver riktig på første forsøk. Kaste igjen for å spille på nytt.`
 }
 function type(ch: string) {
   const word = game.words[game.index]
@@ -133,7 +133,7 @@ function type(ch: string) {
   // Advance before the reveal so even the very next key acts on the new fish.
   sync()
   screen.classList.toggle('fpDone', finished())
-  notice.textContent = `Caught a ${word}. ${points} points. ${game.index} of ${game.words.length} fish.`
+  notice.textContent = `Fanget en ${word}. ${points} poeng. ${game.index} av ${game.words.length} fisk.`
   play({ kind: 'win', name: word, points })
   hideCatch = window.setTimeout(expose, reduce.matches ? 950 : 1340)
 }

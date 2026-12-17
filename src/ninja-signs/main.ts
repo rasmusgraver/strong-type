@@ -29,8 +29,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   let run = new Signs()
   let live = true
   const deck = mountDeck(host, {
-    name: 'Ninja Signs', tint: '#223636', content: scene,
-    howTo: 'Type or tap one lit key at a time. Each pair makes one sign. No spaces or timer.',
+    name: 'Ninjategn', tint: '#223636', content: scene,
+    howTo: 'Skriv eller trykk én lysende tast om gangen. Hvert par gir ett tegn. Ingen mellomrom eller tidsfrist.',
     onKey: press,
     sound: 'ninja-signs',
     onFocus(active) { game.classList.toggle('paused', !active && run.position < route.length) },
@@ -59,22 +59,22 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     }))
     scene.classList.toggle('released', done)
     action.hidden = !warming && (!done || !!hooks.onFinish)
-    action.textContent = warming ? 'Skip warm-up' : 'Replay'
+    action.textContent = warming ? 'Hopp over oppvarming' : 'Spill igjen'
     if (warming) {
       deck.show(cue, practice, 0, 0, 0)
-      status.textContent = 'Warm-up · Right index finger: start on J, reach down to N, then return to J.'
+      status.textContent = 'Oppvarming · Høyre pekefinger: start på J, strekk ned til N, og tilbake til J.'
       return
     }
     const pair = pairs[Math.min(completed, pairs.length - 1)]!
     deck.show(pair, done ? pair.length : position % 2, streak, position, attempts)
     if (done) {
-      status.textContent = `Wind move released · 6 signs · ${firstTries}/12 letters right on the first try.`
+      status.textContent = `Vindbevegelsen er løst · 6 tegn · ${firstTries}/12 bokstaver riktig på første forsøk.`
       return
     }
     const next = route[position]!.toUpperCase()
     const hint = misses ? `Try ${next} again.` : `Type ${next}.`
     const help = misses >= 2 ? ' Follow the lit fingertip.' : ''
-    status.textContent = `Sign ${completed + 1} of 6 · ${position % 2 ? pair[0]!.toUpperCase() + ' is set. ' : ''}${hint}${help}`
+    status.textContent = `Tegn ${completed + 1} av 6 · ${position % 2 ? pair[0]!.toUpperCase() + ' er satt. ' : ''}${hint}${help}`
   }
 
   function feedback(key: string, correct: boolean) {

@@ -64,7 +64,7 @@ for (const [name, width, height] of windows) {
       await check('map')
       await page.key('Enter')
       await page.until(`document.querySelector('.sky-deck .deck')`)
-      assert.match((await check('warm-up')).title, /Balloon Bop/)
+      assert.match((await check('warm-up')).title, /Ballongbop/)
       await page.key('Enter')
       await page.until(`document.querySelector('.sky-ready')`)
       const played = await check('play')
@@ -77,12 +77,12 @@ for (const [name, width, height] of windows) {
       // The first Enter only completes the reveal; the second presses Next.
       await page.key('Enter')
       await delay(100)
-      assert.match(await page.eval(`document.querySelector('.sky-title').textContent`), /Complete/)
+      assert.match(await page.eval(`document.querySelector('.sky-title').textContent`), /Fullført/)
       await page.key('Enter')
       // Leaving the finish unfolds the keyboard again while the flight plays in the picture area.
       await page.until(`document.querySelector('.sky-passage') && Math.round(document.querySelector('.sky-kb').getBoundingClientRect().height) === ${reference[3]}`)
       await check('next stop')
-      await page.until(`/Obby Climb/.test(document.querySelector('.sky-title').textContent) && document.querySelector('.sky-deck .deck') && !document.querySelector('.sky-passage')`)
+      await page.until(`/Obby-klatring/.test(document.querySelector('.sky-title').textContent) && document.querySelector('.sky-deck .deck') && !document.querySelector('.sky-passage')`)
       await check('game 2 warm-up')
 
       // Every game's warm-up and play, from a save with 23 finishes.
@@ -99,7 +99,7 @@ for (const [name, width, height] of windows) {
           await page.eval(`document.querySelector('${shown < chapter ? '.sky-next' : '.sky-prev'}').click()`)
           await page.until(settled)
         }
-        await page.eval(`[...document.querySelectorAll('.sky-station')].find(stop => stop.getAttribute('aria-label').startsWith('Game ${index + 1},')).click()`)
+        await page.eval(`[...document.querySelectorAll('.sky-station')].find(stop => stop.getAttribute('aria-label').startsWith('Spill ${index + 1},')).click()`)
         await page.until(`document.querySelector('.sky-deck .deck') && ${settled}`)
         assert.match((await check(`${level.id} warm-up`)).title, new RegExp(level.name))
         await page.eval(`document.querySelector('.sky-actions .sky-primary').click()`)
@@ -120,7 +120,7 @@ for (const [name, width, height] of windows) {
       }
       await page.eval(`document.querySelector('.sky-back').click()`)
       await page.until(`document.querySelector('.sky-mapview') && ${settled}`)
-      await page.eval(`[...document.querySelectorAll('.sky-link')].find(link => link.textContent === 'Keyboard check').click()`)
+      await page.eval(`[...document.querySelectorAll('.sky-link')].find(link => link.textContent === 'Tastatursjekk').click()`)
       await page.until(`document.querySelector('.sky-deck .deck') && ${settled}`)
       await check('keyboard check')
       assert.deepEqual(page.errors, [])

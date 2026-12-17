@@ -215,24 +215,24 @@ export function soundControl(className = '') {
   const group = document.createElement('div')
   group.className = `sound-control ${className}`.trim()
   group.setAttribute('role', 'group')
-  group.setAttribute('aria-label', 'Sound')
+  group.setAttribute('aria-label', 'Lyd')
   const toggle = document.createElement('button')
   toggle.type = 'button'
   toggle.className = 'sound-toggle'
-  toggle.setAttribute('aria-label', 'Sound')
+  toggle.setAttribute('aria-label', 'Lyd')
   const slider = document.createElement('input')
   slider.type = 'range'
   slider.min = '0'
   slider.max = '100'
   slider.step = '5'
   slider.className = 'sound-volume'
-  slider.setAttribute('aria-label', 'Sound volume')
+  slider.setAttribute('aria-label', 'Lydvolum')
   group.append(toggle, slider)
   const reflect = () => {
     const on = !sound.muted
     toggle.innerHTML = speaker(on)
     toggle.setAttribute('aria-pressed', String(on))
-    toggle.title = on ? 'Sound on' : 'Sound off'
+  toggle.title = on ? 'Lyd på' : 'Lyd av'
     slider.value = String(Math.round(sound.volume * 100))
     group.classList.toggle('sound-off', !on)
   }

@@ -1,4 +1,4 @@
-const bursts = ['go', 'your power', 'Go, team!', 'We win, 2 to 1!']
+export const bursts = ['gå', 'din kraft', 'Gå, lag!', 'Vi vinner, 2-1!']
 export const positions = bursts.join('').length
 
 export class Round {

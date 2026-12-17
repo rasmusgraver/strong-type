@@ -5,7 +5,7 @@ import './course.css'
 const prompts = {
   inner: 'fjdkjfkdfkjdjkfd',
   pair: 'fjjfjffjfjfjfjjf',
-  home: 'fjdksla;djfs;lak',
+  home: 'fjdkslaødjfsølak',
 }
 const pool = document.querySelector<HTMLSelectElement>('#pool')!
 const count = document.querySelector<HTMLSelectElement>('#count')!
@@ -39,11 +39,11 @@ let attempts = 0,
   lastFrame = 0
 let previous: number | undefined
 const deck = mountDeck(game, {
-  name: 'Obby Climb',
+  name: 'Obby-klatring',
   tint: '#162c52',
   content: canvas,
   howTo:
-    'Click the course and type the marked key, or tap it on the deck. There’s no timer. Speed only adds points.',
+    'Klikk på banen og skriv den markerte tasten, eller trykk på den i tastaturet. Ingen tidsfrist. Fart gir bare poeng.',
   onKey,
   sound: 'obby-climb',
   onFocus(active) {
@@ -104,11 +104,11 @@ function update(now: number) {
     }
   }
   if (!wasDone && state.travel === state.text.length) {
-    screen.setAttribute('aria-description', `Summit.${inRound() ? '' : ' Press Enter to play again.'}`)
-    restart.textContent = 'Play again'
+    screen.setAttribute('aria-description', `Toppen.${inRound() ? '' : ' Trykk Enter for å spille igjen.'}`)
+    restart.textContent = 'Spill igjen'
     restart.classList.add('again')
     hint.hidden = true
-    notice.textContent = `Summit. ${state.points} points. ${state.first} of ${state.hits} right on the first try.${inRound() ? '' : ' Press Enter to play again.'}`
+    notice.textContent = `Toppen. ${state.points} poeng. ${state.first} av ${state.hits} riktig på første forsøk.${inRound() ? '' : ' Trykk Enter for å spille igjen.'}`
   }
   art.render(now)
   if (
@@ -124,13 +124,13 @@ function reset(focus = true) {
   frame = attempts = streak = 0
   previous = undefined
   Object.assign(state, fresh())
-  restart.textContent = 'Restart'
+  restart.textContent = 'Start igjen'
   restart.classList.remove('again')
   deck.show(state.text, 0, 0, 0, 0)
-  notice.textContent = 'Type f.'
+  notice.textContent = 'Skriv f.'
   if (focus) screen.focus({ preventScroll: true })
   hint.hidden = document.activeElement === screen
-  hint.textContent = 'Click here, then type'
+  hint.textContent = 'Klikk her, og skriv'
   art.layOut()
   art.render(performance.now())
 }

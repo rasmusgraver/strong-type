@@ -1,4 +1,4 @@
-export const codes = ['13', '56', '80', '4729', '47-2', '9/3']
+export const codes = ['13', '56', '80', '4729', '47-2', '9-3']
 export const positions = codes.join('').length
 
 export class CrewRun {

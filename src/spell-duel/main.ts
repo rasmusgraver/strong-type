@@ -11,7 +11,7 @@ const feedback = scene.querySelector<HTMLElement>('.incant')!,
   summary = scene.querySelector<HTMLElement>('.outcome')!
 const button = document.querySelector<HTMLElement>('.restart')!
 const spellbooks = {
-  phrases: ['aurell.', 'niva lux.', 'vestra, soar.', 'silven vale.', 'orrel, shine.'],
+  phrases: ['aurell.', 'niva lux.', 'vestra, stig.', 'silven vale.', 'orrel, stig.'],
   words: ['aurell', 'niva', 'vestra', 'silven', 'orrel'],
 }
 const opts: { spellbook: keyof typeof spellbooks; spellsPerDuel: number } = {
@@ -39,11 +39,11 @@ function clock(active: boolean) {
   if (active && attempts && !won && firstAt === null) firstAt = now()
 }
 const deck = mountDeck(main, {
-  name: 'Spell Duel',
-  reference: 'Stage 5',
+  name: 'Trylleduell',
+  reference: 'Bane 5',
   tint: '#192238',
   content: scene,
-  howTo: 'Type or tap the keys. A miss holds your place. No time limit. Speed only adds points.',
+  howTo: 'Skriv eller trykk tastene. En feil holder plassen din. Ingen tidsfrist. Fart gir bare poeng.',
   onKey: input,
   onFocus: clock,
   sound: 'spell-duel',
@@ -73,10 +73,10 @@ function cue() {
   hint.textContent = won
     ? ''
     : document.activeElement === screen
-      ? 'Type the lit key to start'
+      ? 'Skriv den lysende tasten for å starte'
       : attempts
-        ? 'Paused. Click here to keep typing'
-        : 'Click here, then type'
+        ? 'Pause. Klikk her for å skrive videre'
+        : 'Klikk her, og skriv'
   hint.hidden = won || !!(attempts && document.activeElement === screen)
 }
 screen.addEventListener('focus', cue)
@@ -94,7 +94,7 @@ screen.addEventListener('keydown', (e) => {
 function show(event: Effect, previous = '') {
   const word = promptText()
   deck.show(won ? '' : word, at, streak, hits, attempts)
-  title.textContent = won ? 'All spells cast' : `Spell ${spell + 1} of ${opts.spellsPerDuel}`
+  title.textContent = won ? 'Alle formler er kastet' : `Formel ${spell + 1} av ${opts.spellsPerDuel}`
   gems.replaceChildren(
     ...Array.from({ length: opts.spellsPerDuel }, (_, i) => {
       const gem = document.createElement('i')
@@ -106,20 +106,20 @@ function show(event: Effect, previous = '') {
   const want = word[at]
   feedback.textContent =
     event === 'miss'
-      ? `Try ${want === ' ' ? 'Space' : want === ',' ? 'comma' : want === '.' ? 'period' : `“${want}”`} again`
+      ? `Prøv ${want === ' ' ? 'mellomrom' : want === ',' ? 'komma' : want === '.' ? 'punktum' : `«${want}»`} igjen`
       : event === 'cast'
         ? `${previous.replace(/\.$/, '')} cast`
         : ''
   feedback.classList.toggle('miss', event === 'miss')
   summary.hidden = !won
-  button.textContent = won ? 'Play again' : 'Restart'
+  button.textContent = won ? 'Spill igjen' : 'Start igjen'
   if (won) {
     const points = hits * 10 + clean * 5 + bonus
     summary.querySelector<HTMLElement>('.points')!.textContent = `${points} points · ${clean}/${hits} first try`
     summary.querySelector<HTMLElement>('.replay')!.textContent = `+${bonus} for pace · Click to play again`
     screen.setAttribute(
       'aria-description',
-      `Duel won. ${points} points. ${clean} of ${hits} right on the first try.${inRound() ? '' : ' Press Enter to play again.'}`,
+      `Duellen er vunnet. ${points} poeng. ${clean} av ${hits} riktig på første forsøk.${inRound() ? '' : ' Trykk Enter for å spille igjen.'}`,
     )
     if (!inRound()) main.querySelector<HTMLElement>('.prompt span')!.textContent = 'Enter to replay'
   }

@@ -1,4 +1,4 @@
-export const phrases = ['pack my box', 'with five dozen', 'square glass jars']
+export const phrases = ['jeg pakker med meg', 'fem blå bøker', 'og en seilbåt']
 export const sentence = phrases.join(' ')
 
 export class InkRun {

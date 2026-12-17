@@ -3,16 +3,16 @@ import { g, use, path, oval, text, bunch, rn, center, px, wx, paint, wordSign } 
 import './style.css'
 
 const banks = {
-  3: ['bud', 'bee', 'sun', 'sky', 'dew', 'elm', 'fly', 'bug', 'pot', 'dig'],
-  4: ['mint', 'pear', 'root', 'leaf', 'rain', 'snug', 'worm', 'seed', 'plum', 'grow'],
-  5: ['sprig', 'snail', 'bloom', 'honey', 'grass', 'fruit', 'berry', 'petal', 'green', 'spray'],
+  3: ['bær', 'bie', 'sol', 'sky', 'alm', 'orm', 'egg', 'lov', 'tre', 'eik'],
+  4: ['blad', 'pære', 'bønn', 'regn', 'lønn', 'furu', 'mose', 'berg', 'skog', 'myra'],
+  5: ['mynte', 'erter', 'torsk', 'ørret', 'fjell', 'gress', 'bjørk', 'havre', 'lilje', 'karse'],
 }
 const order = [2, 0, 3, 1, 4]
 
 function mountLawn(main: HTMLElement) {
   const stage = document.createElement('div')
   stage.className = 'lg-stage'
-  stage.innerHTML = `<svg class="lg-art" viewBox="0 0 750 260" xmlns="http://www.w3.org/2000/svg" width="100%" role="img" aria-label="Five garden rows. Type the gold word to send a shell walker back." stroke-linecap="round" stroke-linejoin="round">${paint()}</svg><div class="lg-finish" hidden><strong></strong><span></span><div><button type="button" class="lg-again">Play again</button><button type="button" class="lg-practice">Practice misses</button></div></div>`
+  stage.innerHTML = `<svg class="lg-art" viewBox="0 0 750 260" xmlns="http://www.w3.org/2000/svg" width="100%" role="img" aria-label="Fem hagerader. Skriv det gylne ordet for å sende en skallvandrer tilbake." stroke-linecap="round" stroke-linejoin="round">${paint()}</svg><div class="lg-finish" hidden><strong></strong><span></span><div><button type="button" class="lg-again">Spill igjen</button><button type="button" class="lg-practice">Øv på feil</button></div></div>`
 
   let letters: keyof typeof banks = 4,
     count = 5
@@ -35,10 +35,10 @@ function mountLawn(main: HTMLElement) {
     drill: boolean,
     cleared: number
   const board = mountDeck(main, {
-    name: 'Lawn Guard',
-    reference: 'Stage 3',
+    name: 'Plenvakt',
+    reference: 'Bane 3',
     howTo:
-      'Type the gold word or pick another walker before the first key. Correct a miss right where it happened.',
+      'Skriv det gylne ordet eller velg en annen vandrer før første tast. Rett en feil der den skjedde.',
     content: stage,
     onKey: play,
     sound: 'lawn-guard',
@@ -123,7 +123,7 @@ function mountLawn(main: HTMLElement) {
     board.show(current, cursor, streak, correct, tries)
     const prompt = find('.prompt')
     if (ended) {
-      prompt.querySelector('span')!.textContent = 'All clear'
+      prompt.querySelector('span')!.textContent = 'Alt klart'
     }
   }
   function animate(node: Element, frames: Keyframe[], duration: number) {
@@ -216,8 +216,8 @@ function mountLawn(main: HTMLElement) {
     piece('effects').replaceChildren()
     nextSet()
     caption.textContent = list.length === 1
-      ? `Type “${remaining[lane]}” to practice. A miss holds your place.`
-      : `Type “${remaining[lane]}” or click another walker before the first key. A miss holds your place.`
+      ? `Skriv «${remaining[lane]}» for å øve. En feil holder plassen din.`
+      : `Skriv «${remaining[lane]}» eller klikk en annen vandrer før første tast. En feil holder plassen din.`
     render()
   }
   function end() {
@@ -225,11 +225,11 @@ function mountLawn(main: HTMLElement) {
     lane = 2
     stage.classList.add('over')
     finish.hidden = false
-    finish.querySelector('strong')!.textContent = drill ? 'Practice clear' : 'Lawn saved'
+    finish.querySelector('strong')!.textContent = drill ? 'Øvingen er klar' : 'Plenen er reddet'
     finish.querySelector('span')!.textContent =
-      `${points} points · ${first}/${correct} first try · +${bonus} for speed`
+      `${points} poeng · ${first}/${correct} første forsøk · +${bonus} for fart`
     find('.lg-practice').hidden = !missed.size
-    caption.textContent = `${cleared} ${cleared === 1 ? 'word' : 'words'} cleared. ${tries - correct} ${tries - correct === 1 ? 'correction' : 'corrections'}. ${missed.size ? 'Practice the words you missed or play the whole round again.' : 'Every letter right on the first try.'}`
+    caption.textContent = `${cleared} ${cleared === 1 ? 'ord' : 'ord'} klare. ${tries - correct} ${tries - correct === 1 ? 'korrigering' : 'korrigeringer'}. ${missed.size ? 'Øv på ordene du bommet på, eller spill hele runden igjen.' : 'Alle bokstaver riktig på første forsøk.'}`
   }
   function play(ch: string) {
     if (ended) return
@@ -251,7 +251,7 @@ function mountLawn(main: HTMLElement) {
         235,
       )
       missed.add(w)
-      caption.textContent = `Try “${w[cursor]}” again. You’re still on letter ${cursor + 1} of ${w.length}.`
+      caption.textContent = `Prøv «${w[cursor]}» igjen. Du er fortsatt på bokstav ${cursor + 1} av ${w.length}.`
       return
     }
     correct++
@@ -265,19 +265,19 @@ function mountLawn(main: HTMLElement) {
     }
     last = now
     const clearedWord = ++cursor === w.length
-    caption.textContent = 'Keep typing. The other walkers wait for you.'
+    caption.textContent = 'Fortsett å skrive. De andre vandrerne venter på deg.'
     if (clearedWord) {
       board.payoff()
       remaining[r] = ''
       cleared++
       cursor = last = 0
       locked = false
-      caption.textContent = 'Walker stopped. Type the gold word or pick another walker.'
+      caption.textContent = 'Vandreren stoppet. Skriv det gylne ordet eller velg en annen vandrer.'
       if (remaining.some(Boolean)) lane = order.find((i) => remaining[i])!
       else if (cleared < list.length) {
         wave++
         nextSet()
-        caption.textContent = 'Five stopped. Clear the second lawn at your own pace.'
+        caption.textContent = 'Fem stoppet. Klar den andre plenen i ditt eget tempo.'
       } else end()
     }
     render()
@@ -287,7 +287,7 @@ function mountLawn(main: HTMLElement) {
     const row = e.target instanceof Element && e.target.closest<SVGGElement>('[data-row]')
     if (!row || locked || ended) return
     lane = Number(row.dataset.row)
-    caption.textContent = `Type “${remaining[lane]}” to stop this walker. A miss holds your place.`
+    caption.textContent = `Skriv «${remaining[lane]}» for å stoppe denne vandreren. En feil holder plassen din.`
     render()
     screen.focus({ preventScroll: true })
   })

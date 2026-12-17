@@ -77,15 +77,15 @@ export function mount(
   const logo = $('rd-logo')
   logo.innerHTML =
     `<g stroke="#100916" stroke-linejoin="round" stroke-width="5"><path d="M260 17l61 13 4-25 39 20 30-18 16 19 61-19-11 19 43-3-35 42 21 17-41 3 15 24-33-1-27 17-30-17-34 19 1-16-61 15 19-29-42 9 22-25-34-15 34-8Z" fill="#27e8d3"/><path fill="#fe418f" d="M276 36L354 11L389 35L455 14L451 37L483 30L452 80L459 104L382 112L302 115L286 72Z"/><path d="M246 56l5 11 14-4-9 11 6 9-10-2-10 11 1-13-10-4 12-6ZM479 79l5 8 13-1-10 8 3 12-10-6-12 8 5-14-8-4 13-3Z" fill="#fff448" stroke-width="3"/></g>` +
-    word('RHYTHM', 373, 38, 208, 41, '#ff438a', '#100817', -6, 4.5, '#9b2071', 1.55) +
-    word('DUEL', 376, 84, 158, 47, '#fffcde', '#0d0815', -4, 4, '#49e7ee', 1.85) +
+    word('RYTME', 373, 38, 208, 41, '#ff438a', '#100817', -6, 4.5, '#9b2071', 1.55) +
+    word('DUELL', 376, 84, 158, 47, '#fffcde', '#0d0815', -4, 4, '#49e7ee', 1.85) +
     `<path fill="none" stroke="#fff4d1" stroke-width="3" stroke-linecap="round" d="M273 33l8-2M321 30l2 3M388 20l8-2M466 11l5-1"/><use href="#rstar" transform="translate(298 77) rotate(15) scale(.8)"/><use href="#rstar" transform="translate(450 96) scale(.9)"/>`
   function actionWord(text: string) {
     $('rd-action-word').innerHTML = word(
       text,
       376,
       158,
-      text === 'PLAY' ? 96 : 115,
+      text === 'SPILL' ? 96 : 115,
       26,
       '#130d1a',
       '#130d1a',
@@ -156,11 +156,11 @@ export function mount(
   const ready = () => ['ready', 'paused', 'done'].includes(phase)
   const silentMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
   const deck = mountDeck($('rd-mount'), {
-    name: 'Rhythm Duel',
+    name: 'Rytmeduell',
     tint: '#29193d',
     content: art,
     howTo:
-      'Use Play, Enter or Space to start. Listen to four notes. Answer with the lit keys. Mistakes wait for a correction.',
+      'Bruk Spill, Enter eller mellomrom for å starte. Hør fire noter. Svar med de lysende tastene. Feil venter på en korrigering.',
     onKey: (key) => answer(key),
   })
   const screen = main.querySelector<HTMLElement>('.screen')!
@@ -398,9 +398,9 @@ export function mount(
       )
   }
   function score() {
-    $('rd-meter').setAttribute('aria-label', `${hits} of ${total()} notes complete`)
+    $('rd-meter').setAttribute('aria-label', `${hits} av ${total()} noter fullført`)
     $('rd-count').textContent =
-      (practice ? 'Practice' : `Riff ${round + 1} / ${songs.length}`) + '   ·   ' + points + ' pts'
+      (practice ? 'Øving' : `Riff ${round + 1} / ${songs.length}`) + '   ·   ' + points + ' poeng'
     const x = phase === 'ready' ? 377 : Math.max(267, 488 - (221 * hits) / total())
     $('rd-earned').setAttribute('d', `M${x} 227L488 226L488 238L${x} 240Z`)
     deck.show(phrase(), cursor, streak, hits, tries, phase !== 'reply')
@@ -412,20 +412,20 @@ export function mount(
     main
       .querySelectorAll<HTMLButtonElement>('#rhythm [data-keys]')
       .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.keys === settings.homeKeys)))
-    sound.textContent = audioFailed ? 'Visual only' : settings.soundOn ? 'Sound on' : 'Sound off'
+    sound.textContent = audioFailed ? 'Bare visuelt' : settings.soundOn ? 'Lyd på' : 'Lyd av'
     sound.setAttribute('aria-pressed', String(settings.soundOn && !audioFailed))
     sound.disabled = audioFailed
     start.textContent =
-      phase === 'ready' ? 'Play' : phase === 'done' ? 'Replay' : phase === 'paused' ? 'Resume' : 'Pause'
-    again.textContent = phase === 'done' ? (practice ? 'Result' : 'Practice') : 'Hear again'
+      phase === 'ready' ? 'Spill' : phase === 'done' ? 'Spill igjen' : phase === 'paused' ? 'Fortsett' : 'Pause'
+    again.textContent = phase === 'done' ? (practice ? 'Resultat' : 'Øv') : 'Hør igjen'
     again.disabled = phase === 'ready' || phase === 'break'
     show('rd-logo', phase === 'ready')
     show('rd-hud', phase !== 'ready')
     show('rd-action', phase === 'ready' || phase === 'paused')
     show('rd-pips', phase !== 'done')
     show('rd-readout', phase === 'done')
-    if (phase === 'paused') actionWord('RESUME')
-    if (phase === 'ready') actionWord('▶ PLAY')
+    if (phase === 'paused') actionWord('FORTSETT')
+    if (phase === 'ready') actionWord('▶ SPILL')
   }
 
   function apply(value: typeof settings) {
@@ -460,9 +460,9 @@ export function mount(
     const gap = beat(),
       lead = performance.now() + gap,
       tones = songs[round]!
-    banner('LISTEN', '#ff458c', 138)
+    banner('LYTT', '#ff458c', 138)
     $('rd-pips').replaceChildren()
-    notice.textContent = `Zip plays ${phrase().toUpperCase().split('').join(' · ')}. Listen for four beats.`
+    notice.textContent = `Zip spiller ${phrase().toUpperCase().split('').join(' · ')}. Hør etter fire slag.`
     rise(0, tones[0]!, gap)
     note(0, 0, 0.09, 0.13, 'noise', 0, 6400)
     for (let j = 0; j < 4; j++)
@@ -477,7 +477,7 @@ export function mount(
         if (j < 3) rise(0, tones[j + 1]!, gap)
         else {
           rise(1, tones[cursor]!, gap)
-          notice.textContent = 'Your turn starts on the next beat.'
+          notice.textContent = 'Din tur starter på neste slag.'
         }
       })
     grid = lead + gap * 4
@@ -493,11 +493,11 @@ export function mount(
   function ask() {
     const i = songs[round]![cursor]!,
       k = phrase().charAt(cursor).toUpperCase()
-    banner(miss ? 'RETRY ' + k : 'YOUR TURN', miss ? '#ff6957' : '#1ee7c0', miss ? 141 : 177)
+    banner(miss ? 'PRØV ' + k : 'DIN TUR', miss ? '#ff6957' : '#1ee7c0', miss ? 141 : 177)
     center(i, miss)
     notice.textContent = miss
-      ? `Try ${k} again. You’re still on note ${cursor + 1} of 4.`
-      : `Your turn · ${cursor + 1} of 4. Type or tap ${k}. Take as long as you like.`
+      ? `Prøv ${k} igjen. Du er fortsatt på note ${cursor + 1} av 4.`
+      : `Din tur · ${cursor + 1} av 4. Skriv eller trykk ${k}. Ta deg tid.`
   }
   function pulse() {
     if (phase !== 'reply') return
@@ -512,7 +512,7 @@ export function mount(
     else
       schedule(beat(), () => {
         if (phase === 'reply' && beatIndex === 12)
-          notice.textContent = `Still your turn. Type ${phrase().charAt(cursor).toUpperCase()} to continue or choose Hear again.`
+          notice.textContent = `Fortsatt din tur. Skriv ${phrase().charAt(cursor).toUpperCase()} for å gå videre, eller velg Hør igjen.`
       })
   }
   function answer(key: string) {
@@ -566,7 +566,7 @@ export function mount(
       ask()
       const fx = document.createElementNS('http://www.w3.org/2000/svg', 'g')
       fx.innerHTML = word(
-        timely ? 'SYNC' : 'HIT',
+        timely ? 'TAKT' : 'TREFF',
         468,
         179,
         timely ? 82 : 54,
@@ -589,10 +589,10 @@ export function mount(
     } else {
       phase = 'break'
       reflect()
-      banner(timely ? 'IN SYNC' : 'NICE', '#ffdd32', 135)
+      banner(timely ? 'I TAKT' : 'BRA', '#ffdd32', 135)
       $('rd-grade').innerHTML = '<use href="#rflash" transform="translate(375 160) scale(1.66)"/>'
       notice.textContent =
-        hits === total() ? 'You finished every note.' : 'Riff complete. Zip plays the next four notes.'
+        hits === total() ? 'Du fullførte alle notene.' : 'Riffet er ferdig. Zip spiller de neste fire notene.'
       schedule(beat() * 0.95, () => {
         if (hits === total()) {
           finish()
@@ -610,12 +610,12 @@ export function mount(
     awaken()
     score()
     reflect()
-    banner('ALL CLEAR', '#5ee3ae', 173)
-    $('rd-hitcount').textContent = `${firsts}/${total()} first try`
-    $('rd-ontime').textContent = `${onBeat}/${total()} on beat`
+    banner('ALT KLART', '#5ee3ae', 173)
+    $('rd-hitcount').textContent = `${firsts}/${total()} på første forsøk`
+    $('rd-ontime').textContent = `${onBeat}/${total()} på slaget`
     notice.textContent = practice
-      ? 'Practice complete. Result returns to the full duel.'
-      : `You finished all ${total()} notes. Practice replays riff ${fumbles.indexOf(Math.max(...fumbles)) + 1} without changing your score.`
+      ? 'Øvingen er ferdig. Resultat går tilbake til hele duellen.'
+      : `Du fullførte alle ${total()} notene. Øv spiller riff ${fumbles.indexOf(Math.max(...fumbles)) + 1} igjen uten å endre poengsummen.`
     note(392, 392, 0.26, 0.19, 'triangle')
     note(523.25, 523.25, 0.38, 0.17, 'triangle', 0.108)
     note(783.99, 783.99, 0.55, 0.12, 'triangle', 0.21)
@@ -649,8 +649,8 @@ export function mount(
     phase = 'paused'
     reflect()
     score()
-    banner('PAUSED', '#c89af4', 129)
-    notice.textContent = 'Resume repeats the call and keeps your place.'
+    banner('PAUSE', '#c89af4', 129)
+    notice.textContent = 'Fortsett spiller kallet igjen og beholder plassen din.'
   }
   function primary() {
     if (phase === 'ready' || phase === 'done') begin()

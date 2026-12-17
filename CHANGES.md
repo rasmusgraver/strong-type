@@ -39,3 +39,13 @@ Spillet, alle 24 banene, progresjon, Skill Keys og lyd er uendret.
 - Public leaderboard er borte. Det var opt-in og av som standard i originalen, så spillopplevelsen er lik.
 - Ingen Cloudflare-konto, D1, `RANKING_KEY` eller cron trengs.
 - `public/privacy.html` og `public/_headers` er fortsatt Cloudflare-spesifikke og må tilpasses faktisk host før deploy. Se `TODO.md`.
+
+## Norsk tilpasning
+
+Forken er også gjort norsk:
+
+- Egen norsk tastaturlayout i `src/layout.ts` (Bokmål, Windows/macOS): æ, ø, å, ¨, `'`, `<`, `+`, `?`, `\`, `§` og riktige Shift-par. US-layouten er fjernet.
+- GUI-tastaturet tegner norsk geometri med ISO-`<`, `'` til høyre, norske keycaps, Shift-par, fingerveiledning og aria-label på norsk.
+- Hele læringsreisen er på norsk: kapittelnavn, 24 nivånavn, tips, oppgaver, skjermtekster, resultater, hjelp, innstillinger og personvern.
+- Norsk tegnprogresjon: hjemmerad med ø, æ og å i kapittel 3, komma/punktum/bindestrek i kapittel 4, store bokstaver og `!`/`?` i kapittel 5. Semikolon og skråstrek er ikke lenger med.
+- Norske ord og setninger i alle spill, med samme vanskelighetsgrad som originalen. Sangtekster, fisk, planter, koder, bilag og innskripsjoner er oppdatert.

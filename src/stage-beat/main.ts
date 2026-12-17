@@ -1,10 +1,10 @@
 import { mountDeck } from '../deck'
 import './stage.css'
 
-const phrases = ['fjdk', 'sla;', 'fjdksla;']
+const phrases = ['fjdk', 'slaø', 'fjdkslaø']
 const reaches = ['frf', 'juj']
 const positions = phrases.join('').length
-const lanes = 'asdfjkl;'
+const lanes = 'asdfjklø'
 const period = 1000 // 60 BPM, independent of audio and frame rate
 
 type Hooks = {
@@ -61,15 +61,15 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   }
 
   const deck = mountDeck(game, {
-    name: 'Stage Beat', tint: '#24104e', content: stage, onKey: press, onFocus: focus, sound: 'stage-beat',
-    howTo: 'Click the stage and type the gold key, or tap the keyboard. Late works too. The beat only adds a bonus.',
+    name: 'Scenetakt', tint: '#24104e', content: stage, onKey: press, onFocus: focus, sound: 'stage-beat',
+    howTo: 'Klikk på scenen og skriv den gylne tasten, eller trykk på tastaturet. Det går bra å være sent. Slaget gir bare bonus.',
   })
   const screen = game.querySelector<HTMLElement>('.screen')!
   const status = document.createElement('p')
   status.setAttribute('role', 'status')
   const controls = document.createElement('div')
   controls.className = 'encore'
-  controls.innerHTML = '<button type="button">Practice reaches</button><button type="button">Replay</button>'
+  controls.innerHTML = '<button type="button">Øv på strekkene</button><button type="button">Spill igjen</button>'
   const drill = controls.querySelector('button')!
   drill.onclick = () => reset(true)
   controls.querySelectorAll('button')[1]!.onclick = () => reset(false)
@@ -84,14 +84,14 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
       pad.classList.toggle('live', active.includes(lanes[i]!))
       pad.classList.toggle('gold', lanes[i] === key)
     })
-    stage.querySelector('strong')!.textContent = practice ? 'Practice' : `${hits} / ${positions}`
-    stage.querySelector('em')!.textContent = practice ? 'No beat' : `${bonuses} bonus`
+    stage.querySelector('strong')!.textContent = practice ? 'Øving' : `${hits} / ${positions}`
+    stage.querySelector('em')!.textContent = practice ? 'Ingen takt' : `${bonuses} bonus`
     deck.show(text(), cursor, streak, hits, attempts)
     screen.classList.toggle('complete', !key)
     controls.hidden = !!key
     status.textContent = message
     if (practice && key) {
-      status.textContent += ` ${phrase ? 'Right' : 'Left'} index: ${cursor === 1 ? 'reach up to' : 'rest on'} ${key.toUpperCase()}.`
+      status.textContent += ` ${phrase ? 'Høyre' : 'Venstre'} pekefinger: ${cursor === 1 ? 'strekk opp til' : 'hviler på'} ${key.toUpperCase()}.`
     }
   }
 
@@ -99,7 +99,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     practice = drill
     phrase = cursor = hits = attempts = streak = misses = firstTries = bonuses = elapsed = 0
     lastBonus = -1
-    show(practice ? 'No beat.' : '60 BPM · Follow the gold key. Every note waits.')
+    show(practice ? 'Ingen takt.' : '60 BPM · Følg den gylne tasten. Hver note venter.')
     screen.focus({ preventScroll: true })
     focus(true)
     hooks.onCue?.(target())
@@ -117,7 +117,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     if (!correct) {
       streak = 0
       misses++
-      show(practice ? 'Try again.' : `Take your time. Try ${key === ';' ? 'semicolon' : key.toUpperCase()} again.`)
+      show(practice ? 'Prøv igjen.' : `Ta deg tid. Prøv ${key.toUpperCase()} igjen.`)
       if (misses === 2) hooks.onRepeatedMiss?.(key)
       return
     }
@@ -139,11 +139,11 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     }
     if (!target()) {
       focus(false)
-      show(practice ? 'Both reaches complete.' : `Show complete! ${firstTries} of ${positions} on the first try. Try F–R–F and J–U–J without a beat.`)
+      show(practice ? 'Begge strekkene er ferdige.' : `Showet er over! ${firstTries} av ${positions} på første forsøk. Prøv F–R–F og J–U–J uten takt.`)
       if (!practice) hooks.onFinish?.({ positions, firstTries })
       return
     }
-    show(practice ? 'Good!' : bonus ? 'On beat! +1 bonus' : 'Got it! Every note counts, even late.')
+    show(practice ? 'Bra!' : bonus ? 'På slaget! +1 bonus' : 'Riktig! Hver note teller, også sent.')
     if (!cursor || practice) hooks.onCue?.(target())
   }
 
@@ -151,7 +151,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   const pause = () => { screen.blur(); focus(false) }
   window.addEventListener('blur', pause)
   document.addEventListener('visibilitychange', sync)
-  show('60 BPM · Start with F. Every note waits.')
+  show('60 BPM · Start med F. Hver note venter.')
   hooks.onCue?.(target())
   return () => {
     window.removeEventListener('blur', pause)

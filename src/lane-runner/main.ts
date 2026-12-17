@@ -4,20 +4,20 @@ import './style.css'
 
 const root = document.getElementById('lrRoot')!
 const find = (selector: string) => root.querySelector<HTMLElement>(selector)!
-const settings = { lettersPerRun: 26, light: 'day' }
+const settings = { lettersPerRun: 29, light: 'day' }
 const choices = root.querySelectorAll<HTMLButtonElement>('[data-choice]')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const opening = 'kxavhurmjfqobtedwzigyncspl'
+const opening = 'kxavhurmjfqobtedwzigyncsplæøå'
 let frame = 0
 let last: number | null = null
 let run: ReturnType<typeof newRun>
 
 const deck = mountDeck(find('.lrGame'), {
-  name: 'Lane Runner',
-  reference: 'Stage 4',
+  name: 'Baneløper',
+  reference: 'Bane 4',
   tint: '#19305a',
   content: canvas,
-  howTo: 'Type or tap the lit key. Correct misses in place. There’s no timer, and speed only adds points.',
+  howTo: 'Skriv eller trykk den lysende tasten. Rett feil der de skjer. Ingen tidsfrist, og fart gir bare poeng.',
   onKey: type,
   sound: 'lane-runner',
   onFocus(active) {
@@ -65,7 +65,7 @@ function restart(first = false) {
   result.hidden = true
   if (!first) screen.focus({ preventScroll: true })
   hint.hidden = document.activeElement === screen
-  hint.textContent = 'Click here, then type'
+  hint.textContent = 'Klikk her, og skriv'
   update()
   render(run)
 }
@@ -106,15 +106,15 @@ function update() {
   const { seq, pos, route, streak, clean, dirty } = run
   const start = Math.max(0, pos - 3)
   deck.show(seq.slice(start, pos + 4), pos - start, streak, clean, pos + Number(dirty))
-  stats.textContent = stats.textContent!.replace('% right', '% first try')
+  stats.textContent = stats.textContent!.replace('% riktig', '% første forsøk')
   notice.hidden = !dirty
-  notice.textContent = dirty ? `Try ${seq[pos]!.toUpperCase()} again` : ''
+  notice.textContent = dirty ? `Prøv ${seq[pos]!.toUpperCase()} igjen` : ''
   hint.style.left = route[pos] === -1 ? 'auto' : '2%'
   hint.style.right = route[pos] === -1 ? '2%' : 'auto'
   find('.lrReset').hidden = pos === seq.length
   find('.lrGame').classList.toggle('lrFinished', pos === seq.length)
   if (pos === seq.length) {
-    find('.prompt i').textContent = 'Finish'
+    find('.prompt i').textContent = 'Mål'
     find('.prompt').scrollLeft = 0
   }
 }
@@ -123,8 +123,8 @@ function finishRun() {
   const { pos, seq, points, clean, fast } = run
   if (pos !== seq.length || !result.hidden) return
   result.hidden = false
-  result.innerHTML = `<strong>Route complete</strong><b>${points.toLocaleString('en-US')} points</b>
-    <span>${clean} / ${pos} first try · ${fast} speed points</span><button type="button">Run again</button>`
+  result.innerHTML = `<strong>Ruten er fullført</strong><b>${points.toLocaleString('nb-NO')} poeng</b>
+    <span>${clean} / ${pos} første forsøk · ${fast} fartspoeng</span><button type="button">Kjør igjen</button>`
   find('.guidance').textContent = result.textContent
   result.querySelector('button')!.onclick = () => restart()
 }

@@ -10,21 +10,20 @@ type Hooks = {
 }
 
 const reaches: Record<string, string> = {
-  '1': 'Left little finger from A', '3': 'Left middle finger from D',
-  '5': 'Left index finger from F', '6': 'Right index finger from J',
-  '8': 'Right middle finger from K', '0': 'Right little finger from ;',
-  '4': 'Left index finger from F', '7': 'Right index finger from J',
-  '2': 'Left ring finger from S', '9': 'Right ring finger from L',
-  '-': 'Right little finger, just right of 0', '/': 'Right little finger, just left of Shift',
+  '1': 'Venstre lillefinger fra A', '3': 'Venstre langfinger fra D',
+  '5': 'Venstre pekefinger fra F', '6': 'Høyre pekefinger fra J',
+  '8': 'Høyre langfinger fra K', '0': 'Høyre lillefinger fra Ø',
+  '4': 'Venstre pekefinger fra F', '7': 'Høyre pekefinger fra J',
+  '2': 'Venstre ringfinger fra S', '9': 'Høyre ringfinger fra L',
+  '-': 'Høyre lillefinger, rett til høyre for 0',
 }
 
 function lesson(run: CrewRun) {
-  if (run.finished) return `All wires connected · ${run.firstTries} of ${positions} right on the first try`
+  if (run.finished) return `Alle ledninger er koblet · ${run.firstTries} av ${positions} riktig på første forsøk`
   const key = run.key!
-  if (run.misses >= 2) return `Take it slowly. ${reaches[key]}. Find ${key}, then tap once.`
-  if (run.misses) return `Try ${key} again · ${reaches[key]}`
-  if (run.index === 4 && run.cursor <= 2) return `Tap ${key} · Hyphen (-) is right of 0. No Shift.`
-  if (run.index === 5 && run.cursor <= 1) return `Tap ${key} · Slash (/) is left of right Shift. No Shift.`
+  if (run.misses >= 2) return `Ta det sakte. ${reaches[key]}. Finn ${key}, og trykk én gang.`
+  if (run.misses) return `Prøv ${key} igjen · ${reaches[key]}`
+  if (run.index === 4 && run.cursor <= 2) return `Trykk ${key} · Bindestrek (-) er rett til høyre for 0. Ingen Shift.`
   return `${reaches[key]} → ${key}`
 }
 
@@ -37,7 +36,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   const stage = document.createElement('div')
   const replay = document.createElement('button')
   replay.type = 'button'
-  replay.textContent = 'Play again'
+  replay.textContent = 'Spill igjen'
   wrapper.append(coach, stage, replay)
   root.append(wrapper)
   let active = true
@@ -47,8 +46,8 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     const content = document.createElement('div')
     content.className = 'crew-panel'
     const deck = mountDeck(stage, {
-      name: 'Crew Tasks', tint: '#30293e', content, sound: 'crew-tasks',
-      howTo: 'Type the lit key or tap it on the keyboard. Finish all six codes to connect the wires.',
+      name: 'Mannskapskoder', tint: '#30293e', content, sound: 'crew-tasks',
+      howTo: 'Skriv den lysende tasten eller trykk på den. Fullfør alle seks kodene for å koble ledningene.',
       onKey(key) {
         if (!active || !content.isConnected) return
         const index = run.index
@@ -73,7 +72,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     function render() {
       content.innerHTML = panel(run)
       deck.show(run.code, run.cursor, run.streak, run.hits, run.attempts)
-      coach.textContent = `${run.finished ? 'Crew ready' : `Code ${run.index + 1} of ${codes.length}`} · ${lesson(run)}`
+      coach.textContent = `${run.finished ? 'Mannskapet er klart' : `Kode ${run.index + 1} av ${codes.length}`} · ${lesson(run)}`
       wrapper.classList.toggle('complete', run.finished)
       replay.hidden = !run.finished || !!hooks.onFinish
     }

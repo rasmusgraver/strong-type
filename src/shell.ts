@@ -10,8 +10,8 @@ export function mount(main: HTMLElement, keys?: Keys) {
   const text = 'strong type'
   let cursor = 0, streak = 0, hits = 0, attempts = 0
   const deck = mountDeck(main, {
-    name: 'Keyboard check',
-    howTo: 'Follow the coloured fingertip. Type on your keyboard or click the keys above.',
+    name: 'Tastatursjekk',
+    howTo: 'Følg den fargede fingertuppen. Skriv på tastaturet eller trykk på tastene ovenfor.',
     content: title,
     keys,
     onKey(character) {

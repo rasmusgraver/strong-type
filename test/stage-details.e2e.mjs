@@ -75,8 +75,8 @@ test('the stage keyboard, Enter in play, options and announcements at 1470 × 84
     // Free practice folds the game's own options into one pill over the picture.
     await page.eval(`document.querySelector('.sky-back').click()`)
     await page.until(`document.querySelector('.sky-mapview') && ${settled}`)
-    await page.eval(`[...document.querySelectorAll('.sky-actions button')].find(button => button.textContent.includes('Free practice')).click()`)
-    await page.until(`/Free practice/.test(document.querySelector('.sky-title').textContent) && document.querySelector('.sky-ready') && ${settled}`)
+    await page.eval(`[...document.querySelectorAll('.sky-actions button')].find(button => button.textContent.includes('Fri øving')).click()`)
+    await page.until(`/Fri øving/.test(document.querySelector('.sky-title').textContent) && document.querySelector('.sky-ready') && ${settled}`)
     assert.equal(await page.eval(`${frameDoc}.querySelectorAll('.screen .round-options summary').length`), 1, 'one options pill')
     const options = await page.eval(`(() => {
       const fold = ${frameDoc}.querySelector('.round-options')
@@ -119,7 +119,7 @@ test('reduced motion cuts every swap, and a finish is announced once', { timeout
     await delay(1500)
     const said = await page.eval(`window.__said`)
     assert.equal(said.length, 1, `one announcement: ${JSON.stringify(said)}`)
-    assert.match(said[0], /Balloon Bop complete/)
+    assert.match(said[0], /Ballongbop fullført/)
     // The game's own status lines sit in its hidden body, so a screen reader hears only the stage.
     assert.equal(await page.eval(`(() => {
       const frame = document.querySelector('.sky-view iframe')

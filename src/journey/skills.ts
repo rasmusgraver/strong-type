@@ -5,33 +5,33 @@ import type { Level, LevelId } from './route.ts'
 export type Mark = { target: string; first: boolean }
 
 export const skills = [
-  { id: 'fj', name: 'F & J', rule: 'Type fj or jf.', goal: 'Type f then j without a correction.' },
-  { id: 'home', name: 'Home row', rule: 'Type six different home-row keys in a row. Semicolon counts.', goal: 'Type six different home-row keys in a row without a correction.' },
-  { id: 'rows', name: 'Row changes', rule: 'Type two adjacent letters, one on the home row and one above or below it.', goal: 'Reach from the home row to the next letter without a correction.' },
-  { id: 'double', name: 'Double letters', rule: 'Type the same letter twice in a row, lifting between taps.', goal: 'Lift and tap a double letter without a correction.' },
-  { id: 'words', name: 'Whole words', rule: 'Type a whole word of four or more letters. Only real word prompts count.', goal: 'Type one whole word of four or more letters without a correction.' },
-  { id: 'three', name: 'Three rows', rule: 'Type five consecutive letters that use all three letter rows.', goal: 'Type five letters across all three rows without a correction.' },
-  { id: 'numbers', name: 'Numbers', rule: 'Get two digit positions right on the first try anywhere in the round.', goal: 'Get two digits right on the first try.' },
-  { id: 'spaces', name: 'Spaces', rule: 'Type a letter, Space and the next letter together.', goal: 'Join two words with Space without a correction.' },
-  { id: 'punctuation', name: 'Punctuation', rule: 'Type two marks from . , ! ? anywhere in the round.', goal: 'Get two punctuation marks right on the first try.' },
-  { id: 'capitals', name: 'Capitals', rule: 'Get two capital-letter targets right on the first try anywhere in the round.', goal: 'Get two capital letters right on the first try.' },
-  { id: 'long', name: 'Long lines', rule: 'Type a full prompt of at least 15 characters, including spaces and a final period, question mark or exclamation point.', goal: 'Type one whole long line without a correction.' },
-  { id: 'mixed', name: 'Mixed typing', rule: 'In one prompt, get at least one capital, one digit and the final sentence mark right.', goal: 'In one line, get a capital, a digit and the final mark right on the first try.' },
+  { id: 'fj', name: 'F og J', rule: 'Skriv fj eller jf.', goal: 'Skriv f og deretter j uten en korrigering.' },
+  { id: 'home', name: 'Hjemmerad', rule: 'Skriv seks ulike hjemmeradtaster etter hverandre. Ø og Æ teller.', goal: 'Skriv seks ulike hjemmeradtaster etter hverandre uten en korrigering.' },
+  { id: 'rows', name: 'Radskift', rule: 'Skriv to nabobokstaver, én på hjemmeraden og én over eller under.', goal: 'Strekk deg fra hjemmeraden til neste bokstav uten en korrigering.' },
+  { id: 'double', name: 'Doble bokstaver', rule: 'Skriv samme bokstav to ganger etter hverandre, og løft mellom trykkene.', goal: 'Løft og trykk en dobbel bokstav uten en korrigering.' },
+  { id: 'words', name: 'Hele ord', rule: 'Skriv et helt ord med fire eller flere bokstaver. Bare ekte ord teller.', goal: 'Skriv ett helt ord med fire eller flere bokstaver uten en korrigering.' },
+  { id: 'three', name: 'Tre rader', rule: 'Skriv fem bokstaver etter hverandre som bruker alle tre bokstavradene.', goal: 'Skriv fem bokstaver over alle tre radene uten en korrigering.' },
+  { id: 'numbers', name: 'Tall', rule: 'Få to tallsiffer riktig på første forsøk hvor som helst i runden.', goal: 'Få to siffer riktig på første forsøk.' },
+  { id: 'spaces', name: 'Mellomrom', rule: 'Skriv en bokstav, mellomrom og neste bokstav sammen.', goal: 'Bind sammen to ord med mellomrom uten en korrigering.' },
+  { id: 'punctuation', name: 'Tegnsetting', rule: 'Skriv to tegn fra . , ! ? hvor som helst i runden.', goal: 'Få to tegn riktig på første forsøk.' },
+  { id: 'capitals', name: 'Store bokstaver', rule: 'Få to store bokstaver riktig på første forsøk hvor som helst i runden.', goal: 'Få to store bokstaver riktig på første forsøk.' },
+  { id: 'long', name: 'Lange linjer', rule: 'Skriv en hel oppgave med minst 15 tegn, med mellomrom og et avsluttende punktum, spørsmålstegn eller utropstegn.', goal: 'Skriv én hel lang linje uten en korrigering.' },
+  { id: 'mixed', name: 'Blandet skriving', rule: 'I én oppgave: få minst én stor bokstav, ett siffer og det avsluttende tegnsettingsmerket riktig.', goal: 'I én linje: få en stor bokstav, et siffer og sluttmerket riktig på første forsøk.' },
 ] as const
 export type SkillId = typeof skills[number]['id']
 export const skillIds: readonly SkillId[] = skills.map(skill => skill.id)
 
-const top = 'qwertyuiop', home = 'asdfghjkl', bottom = 'zxcvbnm'
+const top = 'qwertyuiopå', home = 'asdfghjkløæ', bottom = 'zxcvbnm'
 const row = (c: string) => [top, home, bottom].findIndex(letters => letters.includes(c.toLowerCase()))
-const letter = (c: string | undefined) => !!c && /^[a-z]$/i.test(c)
-const capital = (c: string) => /^[A-Z]$/.test(c)
+const letter = (c: string | undefined) => !!c && /^[a-zæøå]$/i.test(c)
+const capital = (c: string) => /^[A-ZÆØÅ]$/.test(c)
 const digit = (c: string) => /^[0-9]$/.test(c)
 const mark = (c: string | undefined) => !!c && '.?!'.includes(c)
 
 // Invented spells and critter names are prompts, not words; letter drills such as vbnm never count.
-const words = new Set(`seed mint moss root leaf pear rain tuna puffer snapper bass pour dash pack with five dozen
-  square glass jars streak soar ring bell dawn moon shine milk pies kelp fries salt slurp chomp pluck pump hatch
-  kart fast past gate catch wind train rooftops glow your power team`.split(/\s+/))
+const words = new Set(`sol frø ert mynte erter mus katt rev ulv rot blad pære regn torsk laks sild sei ørret
+  vann jord ild rekke gå rød ring pakker med meg fem blå bøker og en seilbåt melk paier tangfries ikke salt
+  slafs tygg plukk pump klekk kjører fort passerer mål vinden fly forbi toget takene gløder kraft lag vinner`.split(/\s+/))
 
 type Span = [start: number, end: number]
 // Spans are inclusive position ranges inside one prompt; a pattern never joins separate prompts.
@@ -42,7 +42,7 @@ function windows(prompt: string): Partial<Record<SkillId, Span[]>> {
     const [a, b, c] = [prompt[i]!, prompt[i + 1], prompt[i + 2]]
     if (b && (a + b === 'fj' || a + b === 'jf')) add('fj', i, i + 1)
     const six = prompt.slice(i, i + 6)
-    if (six.length === 6 && [...six].every(key => 'asdfghjkl;'.includes(key)) && new Set(six).size === 6) add('home', i, i + 5)
+    if (six.length === 6 && [...six].every(key => 'asdfghjkløæ'.includes(key)) && new Set(six).size === 6) add('home', i, i + 5)
     if (letter(a) && letter(b)) {
       const rows = [row(a), row(b!)]
       if (rows.includes(1) && rows.some(r => r === 0 || r === 2)) add('rows', i, i + 1)
@@ -52,7 +52,7 @@ function windows(prompt: string): Partial<Record<SkillId, Span[]>> {
     if (five.length === 5 && [...five].every(letter) && new Set([...five].map(row)).size === 3) add('three', i, i + 4)
     if (letter(a) && b === ' ' && letter(c)) add('spaces', i, i + 2)
   }
-  for (const word of prompt.matchAll(/[a-z]+/gi)) {
+  for (const word of prompt.matchAll(/[a-zæøå]+/gi)) {
     if (word[0].length >= 4 && words.has(word[0].toLowerCase())) add('words', word.index, word.index + word[0].length - 1)
   }
   if (prompt.length >= 15 && mark(prompt.at(-1))) add('long', 0, prompt.length - 1)
