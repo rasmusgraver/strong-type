@@ -49,3 +49,7 @@ Forken er også gjort norsk:
 - Hele læringsreisen er på norsk: kapittelnavn, 24 nivånavn, tips, oppgaver, skjermtekster, resultater, hjelp, innstillinger og personvern.
 - Norsk tegnprogresjon: hjemmerad med ø, æ og å i kapittel 3, komma/punktum/bindestrek i kapittel 4, store bokstaver og `!`/`?` i kapittel 5. Semikolon og skråstrek er ikke lenger med.
 - Norske ord og setninger i alle spill, med samme vanskelighetsgrad som originalen. Sangtekster, fisk, planter, koder, bilag og innskripsjoner er oppdatert.
+
+## Deploy
+
+GitHub Pages bygger og deployer `dist/` via `.github/workflows/pages.yml`. `vite.config.ts` bruker `base: './'` slik at prosjektstien `/strong-type/` fungerer. Live: <https://rasmusgraver.github.io/strong-type/>.
