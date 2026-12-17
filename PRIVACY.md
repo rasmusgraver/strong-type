@@ -4,5 +4,5 @@ The [privacy notice](public/privacy.html) describes the release site, not the lo
 
 ## Hosting
 
-This fork has no server code, database, API or request logging in the app. The static host chosen for a deployment receives request details, including IP addresses, to deliver the site. That host may also keep request or security history and set a security cookie after a check; its privacy and processing terms apply.
-Check the host's policy and the served page for unexpected scripts, cookies, requests or storage after deployment. Update the notice if these data flows change, and review any future save changes or uploads separately before enabling them.
+This fork has no server code, database, API or request logging in the app. GitHub Pages delivers the site; GitHub receives request details, including IP addresses, to deliver and protect it. See [GitHub's Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement) for retention and processing terms. The app sets no cookies and has no analytics.
+Check the served page for unexpected scripts, cookies, requests or storage after deployment. Update the notice if these data flows change, and review any future save changes or uploads separately before enabling them.

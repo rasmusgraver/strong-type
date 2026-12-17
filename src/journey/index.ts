@@ -181,7 +181,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
   function cueReturn() {
     const cued = !!enter && !keys.lit
     returnKey.classList.toggle('sky-enter-cue', cued)
-    returnLabel.textContent = cued ? enter!.word : 'return'
+    returnLabel.textContent = cued ? enter!.word : 'Enter'
   }
   function setEnter(value?: Enter) {
     enter = value
@@ -368,14 +368,14 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     const next = levelOf(progress.next)
     const finished = !next
     const shown = chapter ?? (next ? chapterOf(next) : chapters.length - 1)
-    heading(`Chapter ${shown + 1} / 6`, chapters[shown]!, true)
+    heading(`Kapittel ${shown + 1} / 6`, chapters[shown]!, true)
     const element = node('div', '', 'sky-mapview')
     element.dataset.chapter = String(shown)
     const scene = node('div', '', 'sky-map')
     if (finished) element.classList.add('sky-complete')
     const art = node('img', '', 'sky-art')
     art.src = chapterArt(shown)
-    art.alt = `${settingOf(route[shown * 4]!).name}: four floating keycap islands joined by a trail`
+    art.alt = `${settingOf(route[shown * 4]!).name}: fire flytende tastaturøyer forbundet med en sti`
     art.decoding = 'async'
     scene.append(art)
     const stops = route.slice(shown * 4, shown * 4 + 4)
@@ -421,7 +421,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     const cue = row('sky-cue-map', lead, node('span', finished ? `24 av 24 spill · ${skillCount(progress)} av 12 ferdighetsnøkler` :
       goal ? `${goal.name} · ${goal.goal}` : focus.tip, 'sky-muted'))
     const privacy = node('a', 'Personvern', 'sky-link')
-    privacy.href = '/privacy'
+    privacy.href = 'privacy.html'
     const links = side('sky-left', button('Tastatursjekk', checkKeyboard, 'sky-link'), privacy)
     const go = next
       ? primary(Object.keys(progress.best).length ? 'Fortsett' : 'Start', tapped(() => lesson(next, 'push')), 'play', Object.keys(progress.best).length ? 'continue' : 'start')
@@ -539,7 +539,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
       if (generation !== token) return
       reveal()
       frame()?.remove()
-      loading.replaceChildren(node('p', `Could not load ${level.name}.`))
+      loading.replaceChildren(node('p', `Kunne ikke laste ${level.name}.`))
       const retry = primary('Prøv igjen', () => play(level, free), 'retry', 'retry')
       loading.append(row('sky-loading-actions', retry.item, button('Kart', () => map(), 'sky-act', 'map')))
       loading.classList.add('sky-failed')
@@ -796,7 +796,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     setTimeout(cleanupHurry, t + 2200)
     setEnter({ word: advance.enter.word, run: () => revealing ? finishNow() : advance.enter.run() })
     const nextText = next ? ` Neste: ${next.name}.` : ' Alle seks kapitler er fullført.'
-    announce(`${level.name} complete. ${result.firstTries} of ${total} first tries. Best ${best}. ${spoken}${opened && next ? ` ${next.name} is open.` : ''}${nextText}`)
+    announce(`${level.name} er fullført. ${result.firstTries} av ${total} på første forsøk. Rekord ${best}. ${spoken}${opened && next ? ` ${next.name} er åpnet.` : ''}${nextText}`)
     victory.focus({ preventScroll: true })
     if (hurried) finishNow()
     into()
@@ -849,7 +849,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     const changes = route[route.indexOf(level) - 1] && chapterOf(route[route.indexOf(level) - 1]!) !== chapter
     if (changes) {
       const card = node('p', '', 'sky-chapter-card')
-      card.append(node('small', `Chapter ${chapter + 1}`), chapters[chapter]!)
+      card.append(node('small', `Kapittel ${chapter + 1}`), chapters[chapter]!)
       passage.append(card)
       animate(card, [{ opacity: 0, scale: '.6' }, { opacity: 1, scale: '1.05', offset: .4 }, { opacity: 1, scale: '1', offset: .8 }, { opacity: 0 }], 900, 80, spring)
     }
