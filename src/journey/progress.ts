@@ -4,7 +4,7 @@ import { privateRecord } from '../private-record.ts'
 import { eligible, evaluate, guaranteed, skillIds } from './skills.ts'
 import type { Mark, SkillId, Skills } from './skills.ts'
 
-export type Finish = { positions: number; firstTries: number; marks?: readonly Mark[] }
+export type Finish = { positions: number; firstTries: number; late: number; marks: readonly Mark[] }
 type Best = Partial<Record<LevelId, number>>
 type ProgressV1 = { version: 1; best: Best; next: LevelId | null; stars: LevelId[]; badges: number[] }
 export type Progress = {
@@ -16,24 +16,36 @@ export type Progress = {
   // Stars and chapter badges earned before Skill Keys, kept as they were and never extended.
   records: { stars: LevelId[]; badges: number[] }
 }
-export type Outcome = { progress: Progress; earned: SkillId[]; advanced: SkillId[] }
+export type Outcome = { progress: Progress; earned: SkillId[]; advanced: SkillId[]; passed: boolean }
 
 export function validFinish(level: Level, result: Finish) {
-  return result?.positions === level.positions && Number.isInteger(result.firstTries) &&
-    result.firstTries >= 0 && result.firstTries <= result.positions
+  if (!result || result.positions !== level.positions ||
+      !Number.isInteger(result.firstTries) || result.firstTries < 0 || result.firstTries > result.positions ||
+      !Number.isInteger(result.late) || result.late < 0 || result.late > result.positions) return false
+  const marks = result.marks
+  return Array.isArray(marks) && marks.length === result.positions &&
+    marks.every(item => item && typeof item.target === 'string' && typeof item.first === 'boolean' && typeof item.late === 'boolean') &&
+    marks.filter(item => item.first).length === result.firstTries &&
+    marks.filter(item => item.late).length === result.late
 }
 
 const nextOf = (best: Best) => route.find(level => best[level.id] === undefined)?.id ?? null
 const levelOf = (id: string) => route.find(level => level.id === id)
 export const skillCount = (progress: Progress) => skillIds.filter(id => progress.skills[id]?.length === 2).length
+export const neededClean = (positions: number) => Math.ceil(positions * 9 / 10)
+// A position is clean only when it was right on the first key and inside the level's pace.
+export const cleanCount = (result: Finish) => result.marks.filter(item => item.first && !item.late).length
+export const passedFinish = (result: Finish) => cleanCount(result) >= neededClean(result.positions)
 
 function validBest(best: unknown): Best {
   if (!best || typeof best !== 'object' || Array.isArray(best)) throw Error('Unknown journey')
   const saved = best as Best
   const count = Object.keys(saved).length
   // The contiguous prefix is the route. Derive resume from it, never from a run count.
-  if (count > route.length || !route.slice(0, count).every(level =>
-    validFinish(level, { positions: level.positions, firstTries: saved[level.id]! }))) throw Error('Invalid finishes')
+  if (count > route.length || !route.slice(0, count).every(level => {
+    const value = saved[level.id]
+    return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= level.positions
+  })) throw Error('Invalid finishes')
   return { ...saved }
 }
 
@@ -97,18 +109,16 @@ export function restore(raw: unknown): Progress {
   return { version: 2, best, next: v2.next, skills: validSkills(v2.skills, best), records: validRecords(v2.records, best) }
 }
 
-// Credit needs a full default round whose per-position trace matches the reported finish.
-function credit(level: Level, result: Finish) {
-  const marks = result.marks
-  if (!marks || marks.length !== result.positions ||
-      marks.filter(item => item.first).length !== result.firstTries) return []
-  return evaluate(level, marks)
-}
+// Credit needs a full default round whose validated trace holds each position in typed order.
+const credit = (level: Level, result: Finish) => evaluate(level, result.marks)
 
 export function complete(progress: Progress, level: Level, result: Finish): Outcome | null {
   const best = progress.best[level.id]
   if (!validFinish(level, result) || (best === undefined && progress.next !== level.id)) return null
-  const scores = { ...progress.best, [level.id]: Math.max(best ?? 0, result.firstTries) }
+  const clean = cleanCount(result)
+  // A round below 90 % clean tees up the same level again; it never advances or earns a key.
+  if (!passedFinish(result)) return { progress, earned: [], advanced: [], passed: false }
+  const scores = { ...progress.best, [level.id]: Math.max(best ?? 0, clean) }
   const skills: Skills = Object.fromEntries(Object.entries(progress.skills).map(([id, games]) => [id, [...games]]))
   const earned: SkillId[] = [], advanced: SkillId[] = []
   for (const id of credit(level, result)) {
@@ -119,7 +129,7 @@ export function complete(progress: Progress, level: Level, result: Finish): Outc
   }
   return {
     progress: { version: 2, best: scores, next: nextOf(scores), skills, records: progress.records },
-    earned, advanced,
+    earned, advanced, passed: true,
   }
 }
 
@@ -135,7 +145,7 @@ export function session() {
           const change = level && finish ? complete(latest, level, finish) : null
           // Persist a version 1 migration once; otherwise a read changes nothing.
           if (!change) return { state: (raw as { version?: number } | undefined)?.version === 1 ? latest : undefined,
-            result: { progress: latest, earned: [], advanced: [] } }
+            result: { progress: latest, earned: [], advanced: [], passed: false } }
           return { state: change.progress, result: change }
         })
         progress = outcome.progress
@@ -147,21 +157,22 @@ export function session() {
     }
     const change = level && finish ? complete(progress, level, finish) : null
     if (change) progress = change.progress
-    return change ?? { progress, earned: [], advanced: [] }
+    return change ?? { progress, earned: [], advanced: [], passed: false }
   }
   return { update, get saved() { return local } }
 }
 
 export function positionScore() {
-  let positions = 0, firstTries = 0, misses = 0
+  let positions = 0, firstTries = 0, misses = 0, late = 0
   return {
-    attempt(correct: boolean) {
+    attempt(correct: boolean, lateHit = false) {
       if (!correct) return ++misses === 2
       if (!misses) firstTries++
+      if (lateHit) late++
       positions++
       misses = 0
       return false
     },
-    result: () => ({ positions, firstTries }),
+    result: () => ({ positions, firstTries, late }),
   }
 }

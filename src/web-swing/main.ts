@@ -371,7 +371,7 @@ function start() {
   deck = mountDeck(root, {
     name: 'Nettspinn',
     reference: 'Bane 6: Fart',
-    howTo: 'Skriv eller trykk den lysende tasten. Avslutt med punktum for å svinge. Fart gir bare poeng.',
+    howTo: 'Skriv eller trykk den lysende tasten. Avslutt med punktum for å svinge. For sene taster teller som feil.',
     tint: '#1b2148',
     content: screenArt,
     onFocus: focus,

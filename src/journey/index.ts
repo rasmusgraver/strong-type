@@ -1,6 +1,6 @@
-import { chapters, chapterOf, exact, route } from './route.ts'
+import { chapters, chapterOf, exact, paceLabel, route } from './route.ts'
 import type { Level, LevelId } from './route.ts'
-import { session, skillCount, validFinish } from './progress.ts'
+import { cleanCount, neededClean, session, skillCount, validFinish } from './progress.ts'
 import type { Finish, Outcome, Progress } from './progress.ts'
 import { example, goalFor, nextOpportunity, opportunities, skills } from './skills.ts'
 import type { SkillId } from './skills.ts'
@@ -458,7 +458,8 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     const chip = node('p', '', 'sky-goal')
     chip.innerHTML = icon(goal ? 'key' : 'coach')
     chip.append(goal ? `${goal.name} · ${goal.goal}` : level.tip)
-    const cue = row('sky-cue-lesson', chip, node('span', level.settings, 'sky-muted'))
+    const settingsText = [level.settings, '90 % uten feil', paceLabel(level)].filter(Boolean).join(' · ')
+    const cue = row('sky-cue-lesson', chip, node('span', settingsText, 'sky-muted'))
     const host = node('div', '', 'sky-deck')
     const bridge = route[index - 1]?.after ?? []
     // The previous game's follow-up lesson opens this stop, so it never covers that game's landing.
@@ -636,7 +637,11 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     const total = level.positions
     const previous = before.best[level.id]
     const setting = settingOf(level)
-    heading(`Spill ${index + 1} · Fullført`, level.name)
+    const typos = total - result.firstTries
+    const late = result.late
+    const clean = cleanCount(result)
+    const need = neededClean(total)
+    heading(`Spill ${index + 1} · ${outcome.passed ? 'Fullført' : 'Ikke klart'}`, level.name)
     wallet(skillCount(before))
 
     // Keep the scene; its prompt strip steps away and the keyboard retracts to give the medal room.
@@ -649,6 +654,46 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     keys.clear()
     stage.classList.add('sky-retract')
     if (current) current.retract = true
+
+    if (!outcome.passed) {
+      const missed = node('div', '', 'sky-won sky-missed')
+      const shade = node('div', '', 'sky-shade')
+      const content = node('div', '', 'sky-won-content')
+      const title = node('h2', 'Ikke klart ennå', 'sky-victory')
+      title.tabIndex = -1
+      const score = node('p', '', 'sky-scoreline')
+      const value = node('span', '', 'sky-val')
+      score.append(value, ` av ${total} uten feil`, node('span', `Trenger ${need} av ${total}`, 'sky-best'))
+      const facts = node('p', '', 'sky-scoreline sky-facts')
+      facts.append(node('span', `Feil tast: ${typos}`, 'sky-fact'))
+      if (level.paceMs !== undefined) facts.append(node('span', `For sen: ${late}`, `sky-fact${late ? ' sky-late' : ''}`))
+      facts.append(node('span', '90 % uten feil', 'sky-fact'))
+      const retry = primary('Prøv igjen', () => play(level), 'retry', 'retry')
+      const actions = row('sky-actions-won', button('Kart', () => map(), 'sky-act', 'map'),
+        button('Øv', () => lesson(level), 'sky-act', 'coach'), retry.item)
+      const opener = node('strong', `${level.name} er ikke klart.`, 'sky-up')
+      const cue = row('sky-cue-won', opener, node('span', `Målet er ${need} av ${total} uten feil.`, 'sky-muted'),
+        node('span', `${clean} / ${total}`, 'sky-pill'))
+      content.append(title, score, facts)
+      missed.append(shade, content)
+      scene.append(missed)
+      rows(cue, actions)
+      value.textContent = `${clean}`
+      if (motion()) {
+        animate(shade, [{ opacity: 0 }, { opacity: 1 }], 280)
+        animate(title, [{ translate: '0 26%', scale: '.6', opacity: 0 }, { translate: '0 0', scale: '1', opacity: 1 }], 330, 160, spring)
+        animate(score, [{ opacity: 0, translate: '0 30%' }, { opacity: 1, translate: '0 0' }], 260, 250)
+        animate(facts, [{ opacity: 0, translate: '0 24%' }, { opacity: 1, translate: '0 0' }], 260, 310)
+        animate(actions, [{ translate: '0 60%', opacity: 0 }, { translate: '0 0', opacity: 1 }], 260, 165)
+        animate(retry.item, [{ scale: '1' }, { scale: '1.06' }, { scale: '1' }], 310, 620)
+      }
+      const lateText = level.paceMs !== undefined ? `, ${late} for sen` : ''
+      announce(`${level.name} er ikke klart. ${clean} av ${total} uten feil. ${typos} feil tast${typos === 1 ? '' : 'er'}${lateText}. Målet er ${need} av ${total}.`)
+      setEnter({ word: retry.enter.word, run: retry.enter.run })
+      title.focus({ preventScroll: true })
+      into()
+      return
+    }
 
     const won = node('div', '', 'sky-won')
     const shade = node('div', '', 'sky-shade')
@@ -663,10 +708,14 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     const score = node('p', '', 'sky-scoreline')
     const value = node('span', '', 'sky-val')
     const best = progress.best[level.id]!
-    score.append(value, ' første forsøk', node('span', `Rekord ${best} / ${total}`, 'sky-best'))
+    score.append(value, ' uten feil', node('span', `Rekord ${best} / ${total}`, 'sky-best'))
+    const facts = node('p', '', 'sky-scoreline sky-facts')
+    facts.append(node('span', `Feil tast: ${typos}`, 'sky-fact'))
+    if (level.paceMs !== undefined) facts.append(node('span', `For sen: ${late}`, `sky-fact${late ? ' sky-late' : ''}`))
+    facts.append(node('span', `Krav ${need} av ${total}`, 'sky-fact'))
     const reward = node('div', '', 'sky-reward')
     const content = node('div', '', 'sky-won-content')
-    content.append(medal, victory, score, reward)
+    content.append(medal, victory, score, facts, reward)
     won.append(shade, rays, halo, content)
 
     // One reward: a new key first (the pre-play goal wins a tie), else one partial gain, else a best or a tip.
@@ -688,12 +737,12 @@ export async function mountJourney(root: HTMLElement, games: Games) {
       ribbons.push(node('span', `${skill.name} · 1/2`, 'sky-ribbon'))
       if (where) ribbons.push(node('span', where, 'sky-ribbon sky-blue'))
       spoken = `${skill.name}: 1 av 2. ${where}.`
-    } else if (previous !== undefined && result.firstTries > previous) {
-      ribbons.push(node('span', 'Ny rekord', 'sky-ribbon'), node('span', `${previous} → ${result.firstTries} første forsøk`, 'sky-ribbon sky-blue'))
-      spoken = `Ny rekord: ${result.firstTries}.`
+    } else if (previous !== undefined && clean > previous) {
+      ribbons.push(node('span', 'Ny rekord', 'sky-ribbon'), node('span', `${previous} → ${clean} uten feil`, 'sky-ribbon sky-blue'))
+      spoken = `Ny rekord: ${clean}.`
     } else {
       const tip = difficult ? `Neste gang: ${movement(difficult).replace(/\. (Løft mellom hvert trykk|Slipp Shift)\.$/, '')}` :
-        result.firstTries === total ? 'Alle taster på første forsøk' : 'Hver korrigering teller'
+        clean === total ? 'Alle taster uten feil' : 'Hver korrigering og sen tast teller'
       ribbons.push(node('span', tip, 'sky-ribbon sky-blue'))
       spoken = `${tip}.`
     }
@@ -721,7 +770,7 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     // The medal's sounds follow the choreography below; the score counts silently.
     for (const cue of medalCues(!!key, motion())) sound.play(cue.score, { tag: 'finish', delay: cue.at })
     const stop: (() => void)[] = []
-    stop.push(count(500, t + 420, k => { value.textContent = `${Math.round(result.firstTries * k)} / ${total}` }))
+    stop.push(count(500, t + 420, k => { value.textContent = `${Math.round(clean * k)} / ${total}` }))
     if (motion()) {
       animate(shade, [{ opacity: 0 }, { opacity: 1 }], 330, t - 55)
       animate(rays, [{ opacity: 0, rotate: '-24deg', scale: '.38' }, { opacity: .97, rotate: '-8deg', scale: '1', offset: .47 }, { opacity: 1, rotate: '0deg', scale: '1' }], 1460, t, 'ease-out')
@@ -796,7 +845,8 @@ export async function mountJourney(root: HTMLElement, games: Games) {
     setTimeout(cleanupHurry, t + 2200)
     setEnter({ word: advance.enter.word, run: () => revealing ? finishNow() : advance.enter.run() })
     const nextText = next ? ` Neste: ${next.name}.` : ' Alle seks kapitler er fullført.'
-    announce(`${level.name} er fullført. ${result.firstTries} av ${total} på første forsøk. Rekord ${best}. ${spoken}${opened && next ? ` ${next.name} er åpnet.` : ''}${nextText}`)
+    const lateText = level.paceMs !== undefined ? `, ${late} for sen` : ''
+    announce(`${level.name} er fullført. ${clean} av ${total} uten feil. ${typos} feil tast${typos === 1 ? '' : 'er'}${lateText}. Rekord ${best}. ${spoken}${opened && next ? ` ${next.name} er åpnet.` : ''}${nextText}`)
     victory.focus({ preventScroll: true })
     if (hurried) finishNow()
     into()

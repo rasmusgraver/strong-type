@@ -40,7 +40,7 @@ function start(only?: Act, initial = false) {
     name: 'Minispillrus',
     reference: 'WarioWare',
     content: art,
-    howTo: 'Hvert ord gir 100 poeng. Fullfør det på fem sekunder for 50 mer.',
+    howTo: 'Hvert ord gir 100 poeng. Fullfør det på fem sekunder for 50 mer. For sene taster teller som feil.',
     onKey: press,
     onFocus: focus,
     // Each microgame's punchline matches its verb.

@@ -43,7 +43,7 @@ const deck = mountDeck(main, {
   reference: 'Bane 5',
   tint: '#192238',
   content: scene,
-  howTo: 'Skriv eller trykk tastene. En feil holder plassen din. Ingen tidsfrist. Fart gir bare poeng.',
+  howTo: 'Skriv eller trykk tastene. En feil holder plassen din. For sene taster teller som feil.',
   onKey: input,
   onFocus: clock,
   sound: 'spell-duel',

@@ -29,7 +29,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     tint: '#30234a',
     sound: 'beam-clash',
     content: arena,
-    howTo: 'Skriv de fire bølgene eller trykk på tastene nedenfor. Ta deg tid. Raske treff gir bonuspoeng.',
+    howTo: 'Skriv de fire bølgene eller trykk på tastene nedenfor. For sene taster teller som feil. Raske treff gir bonuspoeng.',
     exact: { onShift(active) {
       armed = active
       if (active && round.won) deck.clearShift()

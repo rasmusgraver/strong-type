@@ -90,7 +90,28 @@ export async function start(frame: RoundFrame) {
   // Each accepted position in typed order with whether it was right first, for the shared skill evaluator.
   const marks: Mark[] = []
   let expected = '', missed = false
-  function finish(result: ReturnType<typeof score.result>) {
+  // Per-key pace counts only active typing time: a blurred or hidden tab pauses the clock.
+  const paceMs = level.paceMs
+  let pauses = 0, pausedAt: number | null = null, pausedMs = 0
+  const pauseClock = () => { if (pauses++ === 0) pausedAt = performance.now() }
+  const resumeClock = () => {
+    if (pauses > 0 && --pauses === 0 && pausedAt !== null) {
+      pausedMs += performance.now() - pausedAt
+      pausedAt = null
+    }
+  }
+  const onVisibility = () => { if (document.hidden) pauseClock(); else resumeClock() }
+  const clockNow = () => performance.now() - pausedMs
+  const stopClock = () => {
+    window.removeEventListener('blur', pauseClock)
+    window.removeEventListener('focus', resumeClock)
+    document.removeEventListener('visibilitychange', onVisibility)
+  }
+  window.addEventListener('blur', pauseClock)
+  window.addEventListener('focus', resumeClock)
+  document.addEventListener('visibilitychange', onVisibility)
+  let positionStartedAt = clockNow()
+  function finish(result: { positions: number; firstTries: number; late?: number }) {
     if (finished || practice) return
     finished = true
     // The journey owns what follows the last key: games' own Enter-to-replay stays out of a round,
@@ -101,7 +122,8 @@ export async function start(frame: RoundFrame) {
       event.stopImmediatePropagation()
       if (!event.repeat) hooks.onEnter?.()
     }, true)
-    hooks.onFinish({ ...result, marks: [...marks] })
+    hooks.onFinish({ positions: result.positions, firstTries: result.firstTries,
+      late: result.late ?? score.result().late, marks: [...marks] })
   }
   // Only fixed, full-length standalone courses use the deck as their finish signal.
   // Mounted games keep their own completion callbacks, including any built-in drills.
@@ -114,6 +136,7 @@ export async function start(frame: RoundFrame) {
         misses = 0
         marks.length = 0
         missed = false
+        positionStartedAt = clockNow()
       }
       if (!key) {
         inactive = true
@@ -126,19 +149,23 @@ export async function start(frame: RoundFrame) {
       if (key !== current) misses = 0
       current = expected = key
       inactive = false
+      positionStartedAt = clockNow()
       hooks.onPosition(key)
       if (misses >= 2) hooks.onMiss(2)
     },
     attempt(correct) {
       if (finished) return
-      score.attempt(correct)
+      const now = clockNow()
+      const late = correct && paceMs !== undefined && now - positionStartedAt > paceMs
+      score.attempt(correct, late)
       if (!correct) {
         missed = true
         return hooks.onMiss(++misses)
       }
-      marks.push({ target: expected, first: !missed })
+      marks.push({ target: expected, first: !missed, late })
       missed = false
       current = ''
+      positionStartedAt = now
     },
   })
   const options = practice ? {} : { onFinish: finish }
@@ -175,7 +202,7 @@ export async function start(frame: RoundFrame) {
     }
   }
   const cleanup = await load()
-  if (!frame.isConnected) return cleanup?.()
+  if (!frame.isConnected) { stopClock(); return cleanup?.() }
   // The stage sizes the frame to its picture and prompt strip; the strip's height follows the stage's.
   const lane = () => document.documentElement.style.setProperty('--lane', frame.ownerDocument.defaultView!.getComputedStyle(frame).getPropertyValue('--lane'))
   const resize = new ResizeObserver(lane)
@@ -186,11 +213,13 @@ export async function start(frame: RoundFrame) {
   const pause = () => document.querySelector<HTMLElement>('.screen')?.blur()
   window.addEventListener('blur', pause)
   round.cleanup = () => {
+    stopClock()
     resize.disconnect()
     unpiece()
     window.removeEventListener('blur', pause)
     cleanup?.()
   }
   screen.focus({ preventScroll: true })
+  positionStartedAt = clockNow()
   hooks.onReady?.()
 }

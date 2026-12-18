@@ -50,7 +50,7 @@ function resume() {
 const deck = mountDeck(main, {
   name: 'Fangehull',
   content: canvas,
-  howTo: 'Klikk i rommet og skriv, eller trykk på tastene under. Trykk Shift før en stor bokstav eller et shiftet tegn.',
+  howTo: 'Klikk i rommet og skriv, eller trykk på tastene under. Trykk Shift før en stor bokstav eller et shiftet tegn. For sene taster teller som feil.',
   onKey: press,
   sound: 'dungeon-rooms',
   exact: {

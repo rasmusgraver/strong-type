@@ -256,6 +256,10 @@ button.sky-tally.sky-warning, .sky-warning { color: #ffe0b8; background: #8c3900
 .sky-scoreline { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: .4em; margin: .5em 0 .45em; font-size: clamp(14px, 2.5cqw, 21px); font-weight: 600; text-shadow: 0 2px #251346; }
 .sky-val { display: inline-block; font-size: 1.55em; color: #ffe886; font-weight: 700; }
 .sky-best { font-size: .85em; margin-left: .4em; padding-left: .8em; border-left: 1px solid #eedfff7a; }
+.sky-facts { gap: .45em; margin: -.1em 0 .5em; font-size: clamp(12px, 2cqw, 18px); }
+.sky-fact { padding: .12em .7em; border-radius: 99px; background: #2c1d5bb8; }
+.sky-late { color: #ffd6c9; background: #7a233dcc; }
+.sky-missed .sky-victory { color: #fff4ea; text-shadow: 0 .08em #a44c6c, 0 .15em #4a2050, 0 .19em .12em #291346; }
 .sky-reward { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .sky-ribbon {
   display: inline-flex; align-items: center; gap: .4em; border: 0; border-radius: 99px; padding: .4em 1.1em;

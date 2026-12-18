@@ -38,7 +38,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   let motion: Animation | undefined
   const deck = mountDeck(host, {
     content: field, name: 'Kartdash', tint: '#15386c', sound: 'kart-dash',
-    howTo: 'Skriv hver runde med små bokstaver, med mellomrom og punktum. Rene ord gir boost. Ta deg tid!',
+    howTo: 'Skriv hver runde med små bokstaver, med mellomrom og punktum. Rene ord gir boost. For sene taster teller som feil.',
     exact: { onShift: armed => field.classList.toggle('shifted', armed && positions < distance) },
     onKey: drive,
     onFocus: focused => {

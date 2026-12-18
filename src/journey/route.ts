@@ -1,12 +1,12 @@
 export const chapters = [
   'Finn tastene', 'Finn en rytme', 'Bygg ord', 'Bruk hele tastaturet',
-  'Skriv presist', 'Bygg fart uten tidsfrist',
+  'Skriv presist', 'Bygg fart',
 ]
 
 // Only prompts count toward a finish. Each guide string is a separate, untimed exercise.
 function level<const ID extends string>(id: ID, name: string, prompts: string[], guide: string[],
-  tip: string, settings: string, after: string[] = []) {
-  return { id, name, prompts, guide, tip, settings, after, positions: prompts.join('').length }
+  tip: string, settings: string, after: string[] = [], paceMs?: number) {
+  return { id, name, prompts, guide, tip, settings, after, paceMs, positions: prompts.join('').length }
 }
 
 export const route = [
@@ -43,23 +43,25 @@ export const route = [
   level('ink-turf', 'Blekkmørje', ['jeg pakker med meg fem blå bøker og en seilbåt'], ['jeg pakker med meg', 'fem blå bøker', 'og en seilbåt'],
     'Bind sammen de tre delene med mellomrom. Rivalens blekk kan ikke slette arbeidet.', '3 deler · 46 tegn'),
   level('ring-rush', 'Ringrus', ['gå', 'rekke', 'gå.', 'gå, gå.', 'rød ring.'], ['gå', '.,'],
-    'Kopier små bokstaver presist. Slå av Caps Lock. Bare rekken kan sprekke.', '5 oppgaver'),
+    'Kopier små bokstaver presist. Slå av Caps Lock. Bare rekken kan sprekke.', '5 oppgaver', [], 1200),
   level('spell-duel', 'Trylleduell', ['aurell.', 'niva lux.', 'vestra, stig.'], ['aurell.', 'niva lux.', 'vestra, stig.'],
-    'Kopier trylleformelen du ser, med mellomrom og tegnsetting.', '3 formler · fraser'),
+    'Kopier trylleformelen du ser, med mellomrom og tegnsetting.', '3 formler · fraser', [], 1200),
   level('dungeon-rooms', 'Fangehull', ['Ring, bjelle!', 'Er det dag?', 'Måne, skin!'], ['rRr', 'iIi', '!', '?'],
-    'Hold motsatt Shift, trykk, og slipp. På skjermen: trykk Shift én gang per tegn.', '3 rom · korte inskripsjoner'),
+    'Hold motsatt Shift, trykk, og slipp. På skjermen: trykk Shift én gang per tegn.', '3 rom · korte inskripsjoner', [], 1300),
   level('order-up', 'Bestilling', ['Melk?', '2 paier.', '2 Tangfries, ikke salt!'], ['Melk?', '2 paier.', '2 Tangfries,', ' ikke salt!'],
-    'Pause ved kommaet. Behold mellomrommet etter.', '3 bilag'),
+    'Pause ved kommaet. Behold mellomrommet etter.', '3 bilag', [], 1250),
   level('microgame-rush', 'Minispillrus', ['slafs', 'tygg', 'plukk', 'pump', 'klekk'], ['slafs'],
-    'Fem sekunder gir bare bonuspoeng. Ordet venter.', 'Slafs først · 700 ms poenglinje'),
+    'Fem sekunder gir bare bonuspoeng. Ordet venter.', 'Slafs først · 700 ms poenglinje', [], 1400),
   level('kart-dash', 'Kartdash', ['rød kart.', 'vi kjører fort.', 'vi passerer mål.'], ['rød kart.'],
-    'Rene ord gir boost. Fortsett å skrive gjennom en skrens.', '3 runder'),
+    'Rene ord gir boost. Fortsett å skrive gjennom en skrens.', '3 runder', [], 1000),
   level('web-swing', 'Nettspinn', ['ta vinden.', 'fly forbi toget.', 'takene gløder.'], ['ta vinden.'],
-    'Avslutt hver blokk med punktum. Ta pause eller skriv gjennom svingen.', 'Dag · 3 blokker'),
+    'Avslutt hver blokk med punktum. Hold rytmen gjennom svingen.', 'Dag · 3 blokker', [], 900),
   level('beam-clash', 'Strålekamp', ['gå', 'din kraft', 'Gå, lag!', 'Vi vinner, 2-1!'], ['gå', 'Gå, lag!', '2-1!'],
-    'Hver bølge teller. Siste riktige tegn vinner uansett fart.', '4 bølger'),
+    'Hver bølge teller. Siste riktige tegn vinner uansett fart.', '4 bølger', [], 800),
 ]
 export type Level = typeof route[number]
 export type LevelId = Level['id']
 export const chapterOf = (level: Level) => Math.floor(route.indexOf(level) / 4)
 export const exact = (level: Level) => chapterOf(level) >= 4
+export const paceLabel = (level: Level) => level.paceMs === undefined ? '' :
+  `maks ${(level.paceMs / 1000).toFixed(1).replace('.', ',')} s per tast`

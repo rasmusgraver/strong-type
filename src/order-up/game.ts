@@ -42,7 +42,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
     tint: '#085063',
     sound: 'order-up',
     content: diner,
-    howTo: 'Kopier hvert bilag presist. Hold Shift for den lysende tasten, eller trykk Shift én gang på tastaturet.',
+    howTo: 'Kopier hvert bilag presist. Hold Shift for den lysende tasten, eller trykk Shift én gang på tastaturet. For sene taster teller som feil.',
     exact: { onShift(active) {
       shifted = active
       if (orders[index]) guide()

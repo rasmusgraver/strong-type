@@ -41,7 +41,7 @@ export function mount(root: HTMLElement, hooks: Hooks = {}) {
   const seen = new Set<string>()
   const deck = mountDeck(game, {
     name: 'Ringrus', tint: '#1b267d', content: field, sound: 'ring-rush',
-    howTo: 'Kopier hver ring med små bokstaver. Ta deg tid. En feil nuller bare rekken.',
+    howTo: 'Kopier hver ring med små bokstaver. For sene taster teller som feil. En feil nuller bare rekken.',
     exact: { onShift(active) { shifted = active; guide() } },
     onKey: type,
     onFocus(active) {

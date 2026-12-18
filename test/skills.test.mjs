@@ -6,8 +6,11 @@ import { eligible, evaluate, guaranteed, opportunities, skillIds } from '../src/
 
 const level = id => route.find(item => item.id === id)
 // A full round typed in authored order, with a miss before each listed position.
-const marks = (game, missed = []) => [...game.prompts.join('')].map((target, i) => ({ target, first: !missed.includes(i) }))
-const finish = (game, missed = []) => ({ positions: game.positions, firstTries: game.positions - missed.length, marks: marks(game, missed) })
+const marks = (game, missed = [], late = []) => [...game.prompts.join('')].map((target, i) => ({
+  target, first: !missed.includes(i), late: late.includes(i),
+}))
+const finish = (game, missed = [], late = []) => ({ positions: game.positions, firstTries: game.positions - missed.length,
+  late: late.length, marks: marks(game, missed, late) })
 
 // STT-5's table: the first two games that can show each key, and how many games can.
 test('the twelve Skill Keys open in the games and counts the accepted table names', () => {
@@ -66,25 +69,29 @@ test('a key needs two different games and repeats never duplicate or remove cred
   assert.deepEqual(outcome.earned, ['fj'])
   assert.deepEqual(outcome.progress.skills.fj, ['balloon-bop', 'obby-climb'])
   assert.equal(skillCount(outcome.progress), 1)
-  assert.equal(complete(state, level('obby-climb'), { positions: 12, firstTries: 12 }).earned.length, 0)
-  assert.equal(complete(state, level('obby-climb'), { positions: 12, firstTries: 11, marks: marks(level('obby-climb')) }).earned.length, 0)
-  assert.equal(complete(state, level('obby-climb'), { positions: 4, firstTries: 4, marks: marks(level('obby-climb')).slice(0, 4) }), null)
+  state = outcome.progress
+  assert.equal(play('obby-climb', []).earned.length, 0)
+  assert.equal(play('obby-climb', [0, 1]).earned.length, 0)
+  assert.equal(complete(state, level('obby-climb'), { positions: 4, firstTries: 4, late: 0,
+    marks: marks(level('obby-climb')).slice(0, 4) }), null)
 })
 
-// STT-5: all-correct play reaches every key by the last game; all-corrected play still finishes with none.
-test('perfect play earns twelve keys and corrected play finishes all 24 games with none', () => {
-  let clean = restore(), corrected = restore()
+// STT-5: all-correct play reaches every key by the last game; corrected play cannot leave the first game.
+test('perfect play earns twelve keys and all-corrected play stays on the first level with none', () => {
+  let clean = restore()
   const keysAt = {}
   for (const [i, game] of route.entries()) {
     clean = complete(clean, game, finish(game)).progress
-    corrected = complete(corrected, game, finish(game, [...Array(game.positions).keys()])).progress
     keysAt[i + 1] = skillCount(clean)
   }
   assert.equal(keysAt[2], 1)
   assert.equal(keysAt[16], 8)
   assert.equal(keysAt[24], 12)
-  assert.equal(corrected.next, null)
-  assert.deepEqual(corrected.skills, {})
+  const corrected = complete(restore(), route[0], finish(route[0], [...Array(route[0].positions).keys()]))
+  assert.equal(corrected.passed, false)
+  assert.equal(corrected.progress.next, route[0].id)
+  assert.deepEqual(corrected.progress.best, {})
+  assert.deepEqual(corrected.progress.skills, {})
 })
 
 // Formal verification, bounded check: migrated credit holds for every placement of the missed positions.
@@ -115,7 +122,7 @@ test('every sequence of three finishes keeps at most two distinct valid games pe
   const games = route.slice(0, 12)
   const outcomes = games.flatMap(game => [finish(game), finish(game, [...Array(game.positions).keys()]), finish(game, [1])])
   let start = restore()
-  for (const game of games) start = complete(start, game, { positions: game.positions, firstTries: 0 }).progress
+  for (const game of games) start = complete(start, game, finish(game)).progress
   const choices = games.flatMap((game, g) => outcomes.slice(g * 3, g * 3 + 3).map(result => [game, result]))
   let cases = 0
   const walk = (state, depth) => {

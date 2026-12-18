@@ -2,7 +2,7 @@ import { route } from './route.ts'
 import type { Level, LevelId } from './route.ts'
 
 // One accepted position of a full round, in the order it was typed.
-export type Mark = { target: string; first: boolean }
+export type Mark = { target: string; first: boolean; late?: boolean }
 
 export const skills = [
   { id: 'fj', name: 'F og J', rule: 'Skriv fj eller jf.', goal: 'Skriv f og deretter j uten en korrigering.' },

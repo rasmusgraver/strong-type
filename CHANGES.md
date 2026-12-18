@@ -53,3 +53,13 @@ Forken er også gjort norsk:
 ## Deploy
 
 GitHub Pages bygger og deployer `dist/` via `.github/workflows/pages.yml`. `vite.config.ts` bruker `base: './'` slik at prosjektstien `/strong-type/` fungerer. Live: <https://rasmusgraver.github.io/strong-type/>.
+
+## Strengere nivåkrav (18.12)
+
+- Et nivå er bestått når minst 90 % av posisjonene er uten feil (`ceil(9 * positions / 10)`, samme 90 %-grense som de gamle stjernene). Under grensen blir samme nivå stående som neste spill; verken neste nivå eller ferdighetsnøkler låses opp.
+- `Finish` bærer nå `late` og `marks` med `late` per posisjon. `validFinish` validerer hele posisjonssporet; ressurser fra gamle v1/v2-lagringer beholdes som de er.
+- Kapittel 5 og 6 har tidskrav per tastetrykk (`paceMs`): Ringrus 1200, Trylleduell 1200, Fangehull 1300, Bestilling 1250, Minispillrus 1400, Kartdash 1000, Nettspinn 900, Strålekamp 800 ms. Kravet vises i oppvarmingen; kapittel 6 heter nå «Bygg fart».
+- Tiden måles bare mens vinduet er aktivt (blur/skjult fane pauser klokka). Et for sent trykk teller som egen feiltype `late` og som tapt ren posisjon.
+- Oppsummeringen etter brettet viser «uten feil», antall feil tast og antall for sene trykk, og sier tydelig om nivået er klart eller ikke. Ved ikke bestått: «Prøv igjen» i stedet for «Neste», og målet (f.eks. 24 av 26) vises.
+- Relevante `howTo`-tekster lover ikke lenger «ingen tidsfrist» på nivåer med tidskrav.
+- Tester: `journey.test.mjs` og `skills.test.mjs` oppdatert for 90 %-port, tidsfeil og streng finish-validering. `npm run check` = 31/31 tester og `tsc --noEmit` clean.
