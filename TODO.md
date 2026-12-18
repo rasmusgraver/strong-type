@@ -7,7 +7,7 @@ Backend, D1, Wrangler og public leaderboard er fjernet. Spillet er nå en ren st
 - [x] **Velg host** — GitHub Pages, statisk deploy av `dist/` via Actions.
 - [x] **Bytt personverntekst** — `public/privacy.html` og `PRIVACY.md` beskriver GitHub Pages.
 - [ ] **Headers** — `public/_headers` ignoreres av GitHub Pages. Vurder meta-CSP eller aksepter at GitHub Pages ikke setter sikkerhetsheadere.
-- [ ] **Navn og merking** — ikke bruk navnet/logoet «Strong Type» som om dette er originalsiden. Behold `LICENSE` og legg inn en kort «Based on Strong Type by Kun Chen, MIT-licensed»-attribusjon i footer/about.
+- [x] **Navn og merking** — fork-en heter Tifingre i UI og titler; README har «Based on Strong Type by Kun Chen, MIT-licensed», og `LICENSE` er beholdt.
 - [x] **Norsk tilpasning** — norsk tastatur, norske ord/setninger og full norsk UI er gjort.
 - [x] **Deploy-workflow** — `.github/workflows/pages.yml` bygger og deployer `dist/` til GitHub Pages.
 - [x] **Aktiver Pages** — GitHub Pages er aktivert med Source: GitHub Actions.

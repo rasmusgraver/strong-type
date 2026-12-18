@@ -6,8 +6,8 @@ import type { Keys } from './keyboard'
 export function mount(main: HTMLElement, keys?: Keys) {
   const title = document.createElement('h1')
   title.className = 'wordmark'
-  title.textContent = 'Strong Type'
-  const text = 'strong type'
+  title.textContent = 'Tifingre'
+  const text = 'tifingre'
   let cursor = 0, streak = 0, hits = 0, attempts = 0
   const deck = mountDeck(main, {
     name: 'Tastatursjekk',

@@ -86,7 +86,7 @@ export function mountDeck(main: HTMLElement, scene: Scene) {
   let started = false
   let previousAttempts: number | undefined
   function focus(active: boolean) {
-    hint.textContent = active ? 'Skriv den lysende tasten for å starte' : started ? 'Pause. Klikk her for å skrive videre' : 'Klikk her, og skriv'
+    hint.textContent = active ? 'Skriv den lysende tasten for å starte' : started ? 'Pause. Klikk her for å skrive videre' : 'Klikk her og skriv'
     hint.toggleAttribute('hidden', (active && started) || cue === '')
     scene.onFocus?.(active)
   }

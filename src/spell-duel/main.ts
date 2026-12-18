@@ -76,7 +76,7 @@ function cue() {
       ? 'Skriv den lysende tasten for å starte'
       : attempts
         ? 'Pause. Klikk her for å skrive videre'
-        : 'Klikk her, og skriv'
+        : 'Klikk her og skriv'
   hint.hidden = won || !!(attempts && document.activeElement === screen)
 }
 screen.addEventListener('focus', cue)

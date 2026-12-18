@@ -82,8 +82,12 @@ for (const [name, width, height] of windows) {
       // Leaving the finish unfolds the keyboard again while the flight plays in the picture area.
       await page.until(`document.querySelector('.sky-passage') && Math.round(document.querySelector('.sky-kb').getBoundingClientRect().height) === ${reference[3]}`)
       await check('next stop')
-      await page.until(`/Obby-klatring/.test(document.querySelector('.sky-title').textContent) && document.querySelector('.sky-deck .deck') && !document.querySelector('.sky-passage')`)
-      await check('game 2 warm-up')
+      // The flight lands on the journey map with the new stop lit, not in the next game.
+      await page.until(`document.querySelector('.sky-mapview') && document.querySelector('.sky-mapview [data-up]')?.textContent.includes('Obby-klatring') && !document.querySelector('.sky-passage') && ${settled}`)
+      await check('map between games')
+      await page.key('Enter')
+      await page.until(`document.querySelector('.sky-deck .deck') && ${settled}`)
+      assert.match((await check('game 2 warm-up')).title, /Obby-klatring/)
 
       // Every game's warm-up and play, from a save with 23 finishes.
       const best = Object.fromEntries(route.slice(0, 23).map(level => [level.id, 0]))

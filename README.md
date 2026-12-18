@@ -1,13 +1,13 @@
-<h1 align="center">Strong Type</h1>
+<h1 align="center">Tifingre</h1>
 
 <h3 align="center">Learn to touch type by playing 24 small games.</h3>
 
-<p align="center"><a href="https://strongtype.org">strongtype.org</a></p>
+<p align="center"><a href="https://tifingre.no">tifingre.no</a></p>
 
 ## What it is
 
 Most typing tutors drill letters until you quit.
-Strong Type teaches the keyboard through a guided journey of 24 short games, each one a small scene with its own art and rules, that start from the first F and J cues and end at full sentences.
+Tifingre teaches the keyboard through a guided journey of 24 short games, each one a small scene with its own art and rules, that start from the first F and J cues and end at full sentences.
 
 It runs in your browser with no account, no ads and no rankings.
 Your keystrokes and results never leave the tab.
@@ -17,7 +17,7 @@ Finished games, best first-try counts and Skill Keys are saved in your browser's
 
 - **A guided journey** - six illustrated chapters of four games each, played on one game stage. Finish four games to open the next chapter, and each finish flies you along the trail to the next warm-up.
 - **One steady stage** - the map, warm-ups, games and finishes share one full-height layout with the keyboard always in the same place, and Enter presses the main button, such as Play now or Next.
-- **Slow and untimed first** - clock pressure only ever earns bonus points. A word waits for you, so you can take your time and correct as you go.
+- **A clear pass bar** - 90 % of positions must be right on the first key to open the next game. From chapter 5 a per-key time limit applies; slow keys count as their own error in the round summary.
 - **Coaching where you stumble** - warm-ups and every game show the full keyboard with both guide hands, light the next key and name the finger to use, and a second miss at the same position opens a short drill.
 - **Skill Keys** - twelve keys, from F & J to Mixed typing. Get a key's pattern right on the first try in two different games to earn it; each warm-up names one key to aim for. Stars and badges earned before Skill Keys stay under Records.
 - **A celebration for every finish** - the game's own ending plays, then a winged medal, first-try count and one reward land together. Any key or tap skips ahead, and reduced motion shows the same result at once.
@@ -35,11 +35,11 @@ Finished games, best first-try counts and Skill Keys are saved in your browser's
 | 3. Build words | Short words and upper and lower rows | Garden Grow, Critter Catch, Lawn Guard, Fishing Pier |
 | 4. Use the whole keyboard | Every letter, numbers, hyphen and slash | Lane Runner, Four Elements, Crew Tasks, Ink Turf |
 | 5. Type exactly | Punctuation, capitals and Shift | Ring Rush, Spell Duel, Dungeon Rooms, Order Up |
-| 6. Build speed without a deadline | Sentences at a comfortable pace | Microgame Rush, Kart Dash, Web Swing, Beam Clash |
+| 6. Build speed | Sentences at a comfortable pace | Microgame Rush, Kart Dash, Web Swing, Beam Clash |
 
 ## Quick Start
 
-Play at [strongtype.org](https://strongtype.org), or run it locally. You need Node 24, npm and a POSIX shell. No account, domain or backend is needed.
+Play at [tifingre.no](https://tifingre.no), or run it locally. You need Node 24, npm and a POSIX shell. No account, domain or backend is needed.
 
 ```sh
 npm ci
@@ -74,3 +74,5 @@ GitHub Actions runs `npm run check` on pull requests and pushes to `main`.
 ## License
 
 [MIT](LICENSE)
+
+Based on [Strong Type](https://github.com/kunchenguid/strong-type) by Kun Chen, MIT-licensed.

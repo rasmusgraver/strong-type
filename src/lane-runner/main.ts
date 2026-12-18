@@ -65,7 +65,7 @@ function restart(first = false) {
   result.hidden = true
   if (!first) screen.focus({ preventScroll: true })
   hint.hidden = document.activeElement === screen
-  hint.textContent = 'Klikk her, og skriv'
+  hint.textContent = 'Klikk her og skriv'
   update()
   render(run)
 }

@@ -107,10 +107,10 @@ export async function mountJourney(root: HTMLElement, games: Games) {
   let skip: (() => void) | undefined
 
   const stage = node('section', '', 'sky sky-arriving')
-  stage.setAttribute('aria-label', 'Strong Type på norsk')
+  stage.setAttribute('aria-label', 'Tifingre på norsk')
   stage.innerHTML = `
     <header class="sky-band">
-      <div class="sky-start"><span class="sky-brand"><span class="sky-bolt">S</span>Strong Type</span></div>
+      <div class="sky-start"><span class="sky-brand"><span class="sky-bolt" aria-hidden="true">T</span>Tifingre</span></div>
       <h1 class="sky-title" tabindex="-1"><small></small><span></span></h1>
       <div class="sky-wallet">
         <span class="sky-tally sky-warning" role="note" title="Spiller bare i denne fanen. Hold den åpen for å beholde plassen."
@@ -853,13 +853,13 @@ export async function mountJourney(root: HTMLElement, games: Games) {
   }
 
   // ---- Next stop ----
-  // Pull back to the trail, light the new segment, then dive through the next key into its warm-up.
+  // Pull back to the trail, light the new segment, then land on the map so the journey stays visible.
   // The flight plays in the picture area; the band, cue and buttons stay where they are.
   function travel(level: Level) {
     // Ignore a second Next press: the outgoing view takes no input once the move starts.
     if (current) current.actions.inert = true
     sound.play(controls.travel)
-    if (!motion()) return lesson(level, 'none')
+    if (!motion()) return map(chapterOf(level), 'none')
     skip?.()
     fx.clear()
     setEnter()
@@ -918,19 +918,19 @@ export async function mountJourney(root: HTMLElement, games: Games) {
       { transform: 'scale(1)', offset: .6 },
       { transform: 'scale(1.9)' }], { duration: 1000, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' })
     animate(spot, [{ scale: '0', opacity: 0 }, { scale: '0', opacity: 0, offset: .3 }, { scale: '1.4', opacity: 1, offset: .62 }, { scale: '6', opacity: 0 }], 1000, 0, 'ease-out')
-    // The warm-up mounts under the dive; Enter, any other key or a tap lands there at once.
+    // The map mounts under the flight; Enter, any other key or a tap lands there at once.
     let entered = false
-    const enterLesson = () => {
+    const enterMap = () => {
       if (entered) return
       entered = true
-      lesson(level, 'none')
-      // The warm-up's own swap is instant, so keep the flight on top until it ends.
+      map(chapter, 'none')
+      // The map's own swap is instant, so keep the flight on top until it ends.
       view.append(passage)
     }
-    const timer = setTimeout(enterLesson, 560)
+    const timer = setTimeout(enterMap, 560)
     const done = () => {
       clearTimeout(timer)
-      enterLesson()
+      enterMap()
       passage.remove()
       window.removeEventListener('keydown', interrupt, true)
       stage.removeEventListener('pointerdown', interrupt, true)
@@ -1021,10 +1021,10 @@ export async function mountJourney(root: HTMLElement, games: Games) {
   }
 
   async function checkKeyboard() {
-    heading('Strong Type', 'Tastatursjekk')
+    heading('Tifingre', 'Tastatursjekk')
     const host = node('div', '', 'sky-deck')
     const howTo = 'Følg den fargede fingertuppen. Skriv på tastaturet eller trykk på tastene nedenfor.'
-    const reveal = show({ area: host, cue: row('sky-cue-check', node('strong', 'Skriv strong type, én tast om gangen.', 'sky-up')),
+    const reveal = show({ area: host, cue: row('sky-cue-check', node('strong', 'Skriv tifingre, én tast om gangen.', 'sky-up')),
       actions: row('sky-actions-play', side('sky-left', node('span', howTo, 'sky-howto'))) }, undefined, 'fade', undefined, true)
     const token = generation
     const { mount } = await import('../shell')

@@ -53,11 +53,19 @@ main { max-width: 770px; margin: auto; padding: clamp(10px, 5vh, 48px) 10px 0; }
   position: absolute;
   bottom: 7%;
   border-radius: 99px;
-  padding: 1.35cqw 2.5cqw;
+  padding: 1.5cqw 2.8cqw;
   background: white;
   color: #1d1b3f;
-  font: 600 clamp(12px, 2.2cqw, 16px)/1 Fredoka, sans-serif;
-  box-shadow: 0 4px #00000059;
+  font: 650 clamp(13px, 2.4cqw, 17px)/1 Fredoka, sans-serif;
+  box-shadow: 0 4px #00000059, 0 0 0 2px #ffffffa6;
+  animation: focus-bob 1.6s ease-in-out infinite;
+}
+@keyframes focus-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-.5em); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-hint { animation: none; }
 }
 .lane {
   display: grid;

@@ -1,6 +1,6 @@
 # Development notes
 
-Technical reference for working on Strong Type: local setup, the journey adapter contract, private progress storage and the release checklist. For an overview, see the [README](../README.md).
+Technical reference for working on Tifingre: local setup, the journey adapter contract, private progress storage and the release checklist. For an overview, see the [README](../README.md).
 
 The main entry has a six-chapter typing journey and a separate keyboard check. No account, domain, backend or hosting login is needed. Use Node 24 and npm in a POSIX shell.
 

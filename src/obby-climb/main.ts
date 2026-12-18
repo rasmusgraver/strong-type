@@ -130,7 +130,7 @@ function reset(focus = true) {
   notice.textContent = 'Skriv f.'
   if (focus) screen.focus({ preventScroll: true })
   hint.hidden = document.activeElement === screen
-  hint.textContent = 'Klikk her, og skriv'
+  hint.textContent = 'Klikk her og skriv'
   art.layOut()
   art.render(performance.now())
 }

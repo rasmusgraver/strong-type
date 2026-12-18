@@ -63,3 +63,15 @@ GitHub Pages bygger og deployer `dist/` via `.github/workflows/pages.yml`. `vite
 - Oppsummeringen etter brettet viser «uten feil», antall feil tast og antall for sene trykk, og sier tydelig om nivået er klart eller ikke. Ved ikke bestått: «Prøv igjen» i stedet for «Neste», og målet (f.eks. 24 av 26) vises.
 - Relevante `howTo`-tekster lover ikke lenger «ingen tidsfrist» på nivåer med tidskrav.
 - Tester: `journey.test.mjs` og `skills.test.mjs` oppdatert for 90 %-port, tidsfeil og streng finish-validering. `npm run check` = 31/31 tester og `tsc --noEmit` clean.
+
+## Navn og tastatursjekk (18.12)
+
+- Merkenavnet er byttet fra «Strong Type» til «Tifingre» i UI, fanetitler, wordmark, personvernside, README og utviklingsdokumentasjon. `LICENSE` og historikken i `CHANGES.md` beholder originalnavnet; README har attribusjon til Strong Type (MIT). Interne lagringsnøkler (`strong-type-sound`, Four Elements) er uendret så gamle innstillinger virker.
+- Nytt T-ikon i `public/favicon.svg`, `favicon.png` og `apple-touch-icon.png`, og T i headermerket.
+- Tastatursjekken skriver nå `tifingre` i stedet for `strong type`.
+- Fokus-hintet «Klikk her og skriv» er gjort tydeligere (større, hvit ring) og dupper forsiktig opp og ned når skjermen ikke har fokus. Animeringen stopper med `prefers-reduced-motion`.
+
+## Kartet mellom hvert brett (18.12)
+
+- Etter et fullført brett lander «Neste»-flyvningen nå på reisekartet med den nye stoppet tent, i stedet for direkte i neste oppvarming. Fra kartet starter «Fortsett» neste spill. Redusert bevegelse hopper rett til kartet.
+- E2E-flyten i `test/stage.e2e.mjs` er oppdatert for kartet mellom brett 1 og 2.
