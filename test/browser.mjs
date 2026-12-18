@@ -38,7 +38,7 @@ export async function serve(root = 'dist') {
 
 export async function launch({ reducedMotion = false } = {}) {
   if (!chrome) throw Error('No Chrome found; set CHROME to its path')
-  const profile = await mkdtemp(join(tmpdir(), 'strong-type-chrome-'))
+  const profile = await mkdtemp(join(tmpdir(), 'tifingre-chrome-'))
   const child = spawn(chrome, ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`,
     '--no-first-run', '--no-default-browser-check', '--disable-gpu', '--hide-scrollbars', '--mute-audio',
     '--autoplay-policy=no-user-gesture-required', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), 'about:blank'],

@@ -9,7 +9,7 @@ import './control.css'
 type Settings = { muted: boolean; volume: number }
 type Voice = { source: AudioBufferSourceNode; gain: GainNode; tag: string; start: number }
 
-const storage = 'strong-type-sound'
+const storage = 'tifingre-sound'
 // The volume slider starts here; existing game music plays at its own level at this setting.
 export const defaultVolume = .7
 // New cues sit under the music games' existing voices.
@@ -156,7 +156,7 @@ function create() {
 }
 export type Engine = ReturnType<typeof create>
 
-const shared = '__strongTypeSound'
+const shared = '__tifingreSound'
 function engine(): Engine {
   try {
     const parent = window.parent as unknown as Record<string, Engine | undefined>

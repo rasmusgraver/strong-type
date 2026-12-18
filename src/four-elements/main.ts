@@ -664,7 +664,7 @@ function start(focus = false) {
   if (focus) screen.focus({ preventScroll: true })
   update()
 }
-const storageKey = 'strong-type:four-elements'
+const storageKey = 'tifingre:four-elements'
 function choose(value: typeof prefs) {
   prefs = value
   start(true)

@@ -4,7 +4,7 @@ Status: implementert. Milepæl 1–4 er gjort; QA er kjørt med enhetstester og 
 
 ## Mål
 
-Gjøre Strong Type korrekt på norsk tastatur (Bokmål, standard Windows/macOS): riktige fysiske taster, riktige keycaps, riktig Shift-veiledning og egne oppgaver for æ, ø og å. Spillet skal fortsatt fungere uten backend og uten nettverkskall.
+Gjøre Tifingre korrekt på norsk tastatur (Bokmål, standard Windows/macOS): riktige fysiske taster, riktige keycaps, riktig Shift-veiledning og egne oppgaver for æ, ø og å. Spillet skal fortsatt fungere uten backend og uten nettverkskall.
 
 ## Funn: dette er hardkodet til US i dag
 

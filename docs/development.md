@@ -42,7 +42,7 @@ IndexedDB `typing-progress/private` keeps a separate `journey` record, schema 2:
 - Scene frames borrow the stage's engine, so there is one audio context and one mute. Disposing a frame (`games.ts`) stops its sounds and any notes its music already scheduled. Blurring the scene drops its pending cues.
 - The stage plays a tap on map and Skill Key selections, two plucks when a warm-up or drill finishes, a swish when travelling to the next stop and a quiet tap each time the keyboard check title repeats. Free practice plays the scene's cues but never the medal.
 - When the result appears, the medal sounds start at 300 ms (lift), 481 ms (emblem burst), 580 ms (confetti) and 1,050 ms (first ribbon), matching `celebrate()`. Only an earned key adds the ping at 1,500 ms as it reaches the wallet. With reduced motion one resolved note plays at 300 ms instead. Skip, Replay, Map, leaving the stage, a lost window focus and a hidden tab cancel pending sounds without replaying them; muting also fades ringing ones.
-- Audio starts on the first deliberate key or tap. The `strong-type-sound` local storage entry keeps only `{ muted, volume }`; it is separate from progress, and unavailable storage or audio never blocks play. Standalone pages show their own Sound control under the scene.
+- Audio starts on the first deliberate key or tap. The `tifingre-sound` local storage entry keeps only `{ muted, volume }`; it is separate from progress, and unavailable storage or audio never blocks play. Standalone pages show their own Sound control under the scene.
 
 ## Rhythm Duel (local stage 2 prototype)
 

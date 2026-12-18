@@ -31,7 +31,7 @@ Spillet, alle 24 banene, progresjon, Skill Keys og lyd er uendret.
 ## Lagring (uendret fra originalen)
 
 - IndexedDB `typing-progress/private`: `journey` (fullførte spill, beste first-try, Skill Keys, neste spill, records) og `current` (diagnose).
-- localStorage: `strong-type-sound` og Four Elements-preferanser.
+- localStorage: `tifingre-sound` og `tifingre:four-elements` (omdøpt fra `strong-type-sound` / `strong-type:four-elements` 18.12; ingen aktive spillere, så ingen migrering).
 - Ingen tekst, tastetrykk eller timinger lagres; ingenting sendes til server.
 
 ## Konsekvenser
@@ -66,7 +66,7 @@ GitHub Pages bygger og deployer `dist/` via `.github/workflows/pages.yml`. `vite
 
 ## Navn og tastatursjekk (18.12)
 
-- Merkenavnet er byttet fra «Strong Type» til «Tifingre» i UI, fanetitler, wordmark, personvernside, README og utviklingsdokumentasjon. `LICENSE` og historikken i `CHANGES.md` beholder originalnavnet; README har attribusjon til Strong Type (MIT). Interne lagringsnøkler (`strong-type-sound`, Four Elements) er uendret så gamle innstillinger virker.
+- Merkenavnet er byttet fra «Strong Type» til «Tifingre» i UI, fanetitler, wordmark, personvernside, README og utviklingsdokumentasjon. `LICENSE` og historikken i `CHANGES.md` beholder originalnavnet; README har attribusjon til Strong Type (MIT). Interne lagringsnøkler og globale navn er også omdøpt: `tifingre-sound`, `tifingre:four-elements`, `__tifingreSound`.
 - Nytt T-ikon i `public/favicon.svg`, `favicon.png` og `apple-touch-icon.png`, og T i headermerket.
 - Tastatursjekken skriver nå `tifingre` i stedet for `strong type`.
 - Fokus-hintet «Klikk her og skriv» er gjort tydeligere (større, hvit ring) og dupper forsiktig opp og ned når skjermen ikke har fokus. Animeringen stopper med `prefers-reduced-motion`.
